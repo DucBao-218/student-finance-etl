@@ -1,0 +1,43 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_demo_only
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/001_databases.sql:/docker-entrypoint-initdb.d/001_databases.sql:ro
+      - ./sql/002_source.sql:/docker-entrypoint-initdb.d/002_source.sql:ro
+      - ./sql/003_seed.sql:/docker-entrypoint-initdb.d/003_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot_demo_only"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: runtime
+    environment:
+      SOURCE_DATABASE_URL: mysql+pymysql://etl_reader:reader_demo@mysql:3306/finance_source?charset=utf8mb4
+      TARGET_DATABASE_URL: mysql+pymysql://etl_writer:writer_demo@mysql:3306/integration_target?charset=utf8mb4
+      STORAGE_DIR: /workspace/storage
+      ARTIFACTS_DIR: /workspace/artifacts
+      MAX_UPLOAD_BYTES: "${MAX_UPLOAD_BYTES:-2097152}"
+      DB_CONNECT_TIMEOUT: "${DB_CONNECT_TIMEOUT:-5}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    volumes:
+      - ./storage:/workspace/storage
+      - ./artifacts:/workspace/artifacts
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Finance · ETL Workspace</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">SF</span><span>Student Finance<small>ETL WORKSPACE</small></span></a>
+    <nav aria-label="Điều hướng chính">
+      <a href="#overview">Tổng quan</a><a href="#sources">Nguồn dữ liệu</a>
+      <a href="#pipeline">Chạy ETL</a><a href="#results">Kết quả & lịch sử</a>
+      <a href="#target">Dữ liệu tổng hợp</a>
+    </nav>
+    <div class="sidebar-note">CHỦ ĐỀ 02<p>Tích hợp và chuẩn hóa<br>dữ liệu bằng Python</p><span>Dữ liệu demo giả lập</span></div>
+  </aside>
+  <main>
+    <header id="overview">
+      <div><p class="eyebrow">KHÔNG GIAN LÀM VIỆC NHÓM</p><h1>Từ dữ liệu rời rạc<br>đến kết quả thống nhất.</h1>
+        <p class="subtitle">CSV sinh viên và MySQL thanh toán · Theo dõi từng bước xử lý.</p></div>
+      <span class="environment">Môi trường cục bộ</span>
+    </header>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="metrics" aria-label="Thống kê dữ liệu đích">
+      <article><span>Sinh viên ở đích</span><strong id="student-count">—</strong><small>Sau các lần nạp thành công</small></article>
+      <article><span>Giao dịch ở đích</span><strong id="payment-count">—</strong><small>Mỗi mã giao dịch là duy nhất</small></article>
+      <article><span>Tổng đã thanh toán</span><strong id="total-amount">—</strong><small>Đơn vị VND · Không tính nghĩa vụ học phí</small></article>
+    </section>
+
+    <section id="sources" class="section">
+      <div class="section-title"><div><p class="eyebrow">ĐẦU VÀO</p><h2>Hai nguồn, một quy trình</h2></div><span id="health" class="tag">Đang kiểm tra kết nối…</span></div>
+      <div class="source-grid">
+        <article class="card"><span class="source-label">NGUỒN 01 · CSV</span><h3>Danh sách sinh viên</h3>
+          <p>Chọn tệp có student_code, full_name, birth_date, email, updated_at. Tối đa 2 MB.</p>
+          <form id="upload-form"><label for="csv-file">Tệp CSV sinh viên</label><input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button type="submit">Tải lên & kiểm tra</button></form><p id="upload-info" class="muted">Có sẵn tệp mẫu tại data/samples/students.csv.</p>
+        </article>
+        <article class="card"><span class="source-label">NGUỒN 02 · MYSQL</span><h3>Giao dịch thanh toán</h3>
+          <p>Đọc trực tiếp bảng payments_source trong database finance_source.</p>
+          <dl><dt>Khóa giao dịch</dt><dd>payment_id</dd><dt>Liên kết sinh viên</dt><dd>student_code</dd></dl>
+          <button id="preview-payments" class="secondary" type="button">Xem dữ liệu nguồn</button>
+        </article>
+      </div>
+      <details class="card preview"><summary>Xem trước dữ liệu nguồn</summary><div id="source-preview" class="table-wrap"><p>Chọn tệp hoặc xem MySQL để tải dữ liệu.</p></div></details>
+    </section>
+
+    <section id="pipeline" class="section card pipeline">
+      <div class="section-title"><div><p class="eyebrow">ĐIỀU PHỐI</p><h2>Chạy quy trình ETL</h2></div><button id="run-button" type="button" disabled>Chạy ETL</button></div>
+      <p>Mỗi lượt có mã riêng, bản chụp nguồn và kết quả được lưu để kiểm tra lại.</p>
+      <ol class="steps"><li data-step="extract"><b>Extract</b><span>Đọc hai nguồn</span></li><li data-step="transform"><b>Transform</b><span>Chuẩn hóa & kiểm tra</span></li><li data-step="load"><b>Load</b><span>Nạp MySQL tổng hợp</span></li></ol>
+      <p id="run-status" class="muted" aria-live="polite">Tải CSV lên để bắt đầu. Không cần xóa dữ liệu đích khi chạy lại.</p>
+    </section>
+
+    <section id="results" class="section">
+      <div class="section-title"><div><p class="eyebrow">TRUY VẾT</p><h2>Kết quả & lịch sử</h2></div><button id="refresh" type="button" class="secondary">Làm mới dữ liệu</button></div>
+      <div class="card"><div id="history" class="table-wrap"><p>Đang tải lịch sử…</p></div></div>
+      <article id="run-detail" class="card detail" hidden>
+        <h3 id="detail-title">Chi tiết lượt chạy</h3><p id="detail-status"></p><pre id="run-stats"></pre>
+        <h3>Kết quả từng bước</h3><p class="muted">Chọn tệp để xem bản chụp trước/sau hoặc tải JSON về máy.</p><div id="artifact-links" class="artifact-links"></div>
+        <pre id="artifact-preview" hidden></pre>
+        <h3>Bản ghi bị loại</h3><div id="rejections" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <section id="target" class="section">
+      <div class="section-title"><div><p class="eyebrow">ĐẦU RA</p><h2>Dữ liệu tổng hợp</h2></div></div>
+      <div class="card"><form id="search-form" class="search"><label for="student-search">Tra cứu theo mã sinh viên</label><div><input id="student-search" placeholder="Ví dụ: SV001"><button type="submit" class="secondary">Tra cứu</button></div></form>
+        <h3>Sinh viên</h3><div id="students" class="table-wrap"></div><h3>Thanh toán</h3><div id="payments" class="table-wrap"></div>
+        <p class="muted">Hiển thị tối đa 100 bản ghi mỗi bảng. Tra cứu mã để thu hẹp kết quả.</p>
+      </div>
+    </section>
+    <footer>Student Finance ETL · Khung dự án nhóm 3 thành viên · <a href="/docs">Tài liệu API</a></footer>
+  </main>
+</body>
+</html>

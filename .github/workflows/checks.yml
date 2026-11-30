@@ -1,0 +1,38 @@
+name: Shared project checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install uv==0.13.1
+      - run: uv sync --extra dev --locked
+      - run: uv run --locked python -m scripts.check --junitxml=test-results/local.xml
+      - run: docker compose config --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-test-results
+          path: test-results/
+  mysql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -p etl-ci -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests
+      - run: docker compose -p etl-ci -f compose.test.yaml down --volumes
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mysql-test-results
+          path: test-results/

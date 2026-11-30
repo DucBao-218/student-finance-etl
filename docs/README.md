@@ -1,0 +1,34 @@
+# Bắt đầu đọc tài liệu ở đây
+
+Tài liệu này dành cho cả ba thành viên. Mục tiêu: biết dự án làm gì, phần nào đã có và công việc cụ thể mình cần tiếp tục.
+
+## Thứ tự đọc chung
+
+| Bước | Tài liệu | Cần hiểu sau khi đọc |
+|---|---|---|
+| 1 | [Đề giảng viên](assignment.pdf), trang 1, 2, 9 | Yêu cầu bắt buộc, sản phẩm nộp và cách chấm |
+| 2 | [README dự án](../README.md) | Cách khởi động và thử một luồng hoàn chỉnh |
+| 3 | [Hướng dẫn thành viên mới](getting-started.md) | Việc cần làm trong buổi đầu, cách nhận việc |
+| 4 | [Trạng thái dự án](project-status.md) | Đã có gì, đã kiểm tra gì, còn thiếu gì |
+| 5 | [Kiến trúc](architecture.md), [quy tắc](data-rules.md), [mapping](data-mapping.md) | Dữ liệu đi qua đâu, giữ/loại/cập nhật vì sao |
+| 6 | [Tệp dùng chung](shared-files.md), [quy trình Git](../CONTRIBUTING.md) | Ai chịu trách nhiệm, đổi gì cần phối hợp |
+| 7 | [Phân công](team-plan.md) và phiếu đúng vai trò | Việc đầu tiên, đầu ra và điều kiện hoàn thành |
+
+Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi phiếu vai trò có danh sách tệp cần đọc theo thứ tự.
+
+## Phiếu công việc
+
+- [Người 1: Dữ liệu, database, Extract và Load](tasks/member-1.md).
+- [Người 2: Transform, điều phối và backend](tasks/member-2.md).
+- [Người 3: Giao diện, kết quả và trải nghiệm demo](tasks/member-3.md).
+
+## Tài liệu tra cứu
+
+- [API](api-contract.md): đường dẫn, dữ liệu, trạng thái và mã lỗi; định nghĩa mã ở `app/api/schemas.py`.
+- [Kế hoạch kiểm thử](test-plan.md): tình huống cần kiểm tra, người phụ trách và bằng chứng.
+- [Kết quả kiểm tra nền](verification.md): kết quả đã chạy, giới hạn chưa kiểm chứng.
+- [Đáp án bộ mẫu](../data/expected/README.md): lý do 49 sinh viên, 54 giao dịch và 17 dòng loại.
+- [Checklist yêu cầu](requirements-checklist.md): đối chiếu việc bàn giao với đề gốc.
+- [Bối cảnh ban đầu](project-context.md): lịch sử phân tích, không phải danh sách việc hiện tại.
+
+Đề PDF có ưu tiên cao nhất. Thiết kế đã triển khai và trạng thái hiện tại đọc ở các tài liệu mới; ví dụ trong cuộc trao đổi ban đầu không tự trở thành yêu cầu bắt buộc của giảng viên.

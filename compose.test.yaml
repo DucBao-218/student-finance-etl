@@ -1,0 +1,25 @@
+# Isolated test stack: no published ports or access to demo volumes/artifacts.
+services:
+  mysql-test:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: isolated_test_only
+      MYSQL_ROOT_HOST: "%"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pisolated_test_only"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  tests:
+    build:
+      context: .
+      target: tests
+    environment:
+      MYSQL_TEST_ADMIN_URL: mysql+pymysql://root:isolated_test_only@mysql-test:3306
+    volumes:
+      - ./test-results:/workspace/test-results
+    depends_on:
+      mysql-test:
+        condition: service_healthy

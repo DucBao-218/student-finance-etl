@@ -1,0 +1,14 @@
+{
+  "input_students": 60,
+  "input_payments": 60,
+  "clean_students": 49,
+  "clean_payments": 56,
+  "rejected": 17,
+  "target_students": 49,
+  "target_payments": 54,
+  "total_amount": "16310000.00",
+  "first_run_actions": {"inserted": 103, "rejected": 2},
+  "second_run_actions": {"unchanged": 103, "rejected": 2},
+  "excluded_payment_ids": ["PAY010", "PAY020", "PAY030", "PAY040", "PAY049", "PAY050"],
+  "excluded_existing_student_codes": ["SV049"]
+}

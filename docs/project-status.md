@@ -1,0 +1,38 @@
+# Trạng thái dự án và phần còn lại
+
+Mốc bàn giao nền chung: 30/11/2026. Đây là trạng thái của mã trong repository, không phải xác nhận cả nhóm đã hoàn thành bài tập lớn.
+
+## Đã có, không cần viết lại từ đầu
+
+| Phần | Vị trí | Việc tiếp theo |
+|---|---|---|
+| Môi trường Python/Docker theo lockfile | pyproject, uv.lock, Dockerfile, Compose | Mỗi máy tự dựng và ghi nhận kết quả |
+| Cấu hình chung và kết nối | config.py, db/session.py | Kiểm tra biến/cổng phù hợp máy |
+| Schema đích và migration 0001 | db/models.py, migrations/ | Chỉ thêm migration khi có thay đổi đã thống nhất |
+| Contract ETL và response API | contracts.py, api/schemas.py | Giữ tương thích, bổ sung khi có nhu cầu cụ thể |
+| Extract–Transform–Load cơ bản | app/etl/ | Đọc hiểu, bổ sung ca kiểm thử, sửa lỗi tìm thấy |
+| Lịch sử, dòng loại, artifacts và khóa | runner.py, models.py, artifacts.py | Kiểm chứng thao tác ngoài bộ test và thu minh chứng |
+| Web upload/chạy/xem dữ liệu | templates/, static/, api/ | Cải thiện đối chiếu trước/sau và kiểm thử trình duyệt |
+| Dataset/đáp án độc lập | data/, sql/ | Giải thích và kiểm tra được kết quả |
+| Kiểm tra cục bộ/MySQL/CI | scripts/check.py, compose.test.yaml, .github/ | Chạy cùng quy trình trên máy thành viên và khi ghép mã |
+
+## Đã kiểm chứng tới đâu
+
+Xem [verification.md](verification.md) để biết số bài và môi trường đã chạy. Bộ MySQL dùng service riêng, database tên ngẫu nhiên, không dùng volume/cổng demo. TestClient gọi API thật nhưng chưa thay thế thao tác trực quan trên trình duyệt và cài đặt trên máy thành viên khác.
+
+Đã có artifacts trong thư mục làm việc không đồng nghĩa toàn bộ nghiệm thu hoàn tất. Chỉ ghi đạt trong checklist khi có bằng chứng đúng tình huống.
+
+## Công việc cần làm trước khi nộp
+
+- [ ] Gán tên ba người, hạn nộp, mốc ghép mã và người tổng hợp báo cáo.
+- [ ] Cả ba tự chạy demo và giải thích ít nhất một dòng sai/trùng.
+- [ ] Xác nhận các mặc định trong data-rules.md phù hợp phạm vi nhóm chọn.
+- [ ] Lưu minh chứng hai lượt qua HTTP/web thật, không reset giữa hai lượt.
+- [ ] Thử lỗi/ngoại lệ có chủ đích và ghi nhận hành vi trên MySQL.
+- [ ] Hoàn thiện đối chiếu trước/sau dễ hiểu, thông báo và thao tác web.
+- [ ] Soạn báo cáo, phần so sánh script/tại chỗ/cloud, nhận xét và tài liệu tham khảo.
+- [ ] Cài trên máy khác, diễn tập bảo vệ và kiểm tra gói nộp.
+
+## Phát triển thêm khi có thời gian
+
+Phân trang đầy đủ, lọc nâng cao, lịch tự động, đăng nhập, nhiều worker và triển khai cloud là cải tiến; không phải tất cả đều là yêu cầu của Chủ đề 02. Ưu tiên phần bắt buộc và minh chứng trước.

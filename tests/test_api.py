@@ -1,0 +1,43 @@
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+def test_web_upload_run_history_and_download(environment):
+    settings, db = environment
+    with TestClient(create_app(settings, db)) as client:
+        page = client.get("/")
+        assert page.status_code == 200
+        assert "Student Finance" in page.text
+        assert client.get("/static/app.js").status_code == 200
+        assert client.get("/api/health").json()["ready"] is True
+        bad = client.post("/api/uploads/students", files={"file": ("bad.csv", b"code\n1\n", "text/csv")})
+        assert bad.status_code == 422
+        uploaded = client.post("/api/uploads/students", files={"file": ("students.csv", Path("data/samples/students.csv").read_bytes(), "text/csv")})
+        assert uploaded.status_code == 201
+        body = {"upload_id": uploaded.json()["upload_id"]}
+        first = client.post("/api/runs", json=body)
+        assert first.status_code == 202
+        run_id = first.json()["run_id"]
+        assert client.get(f"/api/runs/{run_id}").json()["status"] == "completed"
+        assert len(client.get(f"/api/runs/{run_id}/rejections").json()) == 17
+        assert len(client.get(f"/api/runs/{run_id}/actions").json()) == 105
+        artifacts = client.get(f"/api/runs/{run_id}/artifacts").json()
+        assert "load/target_snapshot.json" in artifacts
+        assert client.get(f"/api/runs/{run_id}/artifacts/summary.json").status_code == 200
+        assert client.get(f"/api/runs/{run_id}/artifacts/%2E%2E/%2E%2E/pyproject.toml").status_code == 404
+        second = client.post("/api/runs", json=body).json()["run_id"]
+        assert client.get(f"/api/runs/{second}").json()["stats"]["actions"]["unchanged"] == 103
+        assert client.get("/api/overview").json()["total_amount"] == "16310000.00"
+        assert len(client.get("/api/students?q=SV001").json()) == 1
+        assert len(client.get("/api/payments?student_code=SV001").json()) == 2
+
+
+def test_upload_size_and_missing_file(environment):
+    settings, db = environment
+    settings.max_upload_bytes = 10
+    with TestClient(create_app(settings, db)) as client:
+        assert client.post("/api/uploads/students", files={"file": ("large.csv", b"x" * 11)}).status_code == 413
+        assert client.post("/api/runs", json={"upload_id": "00000000-0000-0000-0000-000000000000"}).status_code == 404
