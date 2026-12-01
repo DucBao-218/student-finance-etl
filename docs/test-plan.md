@@ -2,6 +2,19 @@
 
 Đây là bảng nghiệm thu sản phẩm của nhóm. Đề giảng viên yêu cầu ít nhất một lỗi/ngoại lệ được kiểm thử; các ca bổ sung dưới đây giúp chứng minh thiết kế đã chọn. Kết quả tự động đã chạy xem verification.md; thao tác trình duyệt và minh chứng nộp cần thực hiện riêng.
 
+## Bốn ca nghiệm thu chính và kiểm tra chéo
+
+Tiếp thu cách đánh mã ca và xác minh độc lập từ kế hoạch nhóm trưởng; kỳ vọng đã điều chỉnh theo mã/dataset và chính sách hiện tại. Xem [hướng dẫn KT1–KT4](acceptance-cases.md) và ghi kết quả tại [sổ minh chứng](evidence-register.md).
+
+| Ca | Trọng tâm | Thực hiện | Xác minh |
+|---|---|---|---|
+| KT1 | Hai khoản cùng sinh viên, chuẩn hóa và bỏ bản sao CSV | Người 1 + 2 | Người 3 |
+| KT2 | Dòng lỗi, truy về nguồn, đối đếm từng bước | Người 2 + 3 | Người 1 |
+| KT3 | Hai lượt không reset, so khóa/nội dung/tổng tiền toàn cục và từng sinh viên | Người 1 + 3 | Người 2 |
+| KT4 | Nguồn mới cập nhật, cùng phiên bản xung đột, nguồn cũ bị bỏ qua | Người 1 + 2 | Người 3 |
+
+KT1/KT2 dùng baseline; hoàn tất KT3 trước khi tạo biến thể KT4. Không thay ví dụ/ngày/số tiền theo tài liệu khác mà không cập nhật kỳ vọng.
+
 ## Kiểm thử tự động hiện có
 
 - Chuẩn hóa mã/tên/email, ngày không tồn tại, timezone.
@@ -20,7 +33,7 @@ Các bài tích hợp mặc định dùng SQLite tạm. `compose.test.yaml` ch�
 |---|---|---|---|
 | Baseline trên đích rỗng | 49 sinh viên, 54 giao dịch, 16.310.000 VND, 17 dòng loại | Run, snapshot, summary | Người 1, D1-02/03 |
 | Chạy lại giữ nguyên nguồn và đích | Không thêm/cập nhật nghiệp vụ; snapshot/tổng tiền không đổi | scripts.verify_rerun, 2 run_id | Người 1, D1-03; Người 3 hỗ trợ |
-| Cập nhật nguồn có updated_at mới | Đúng một thay đổi, không tăng số thực thể tương ứng | Snapshot trước/sau | Người 1, D1-04 |
+| Cập nhật nguồn có updated_at mới | Đúng thực thể dự kiến; KT4a đổi 1 sinh viên + 1 giao dịch, các ca đơn kiểm tra riêng | Snapshot trước/sau | Người 1, D1-04 |
 | MySQL nguồn mất kết nối | failed tại Extract, không sửa dữ liệu đích | Lịch sử và summary lỗi | Người 1/2, D1-05/D2-03 |
 | Lỗi giữa Load | Rollback nghiệp vụ, trạng thái failed còn lưu | Đối chiếu DB trước/sau | Người 1/2, D1-05/D2-03 |
 | Hai yêu cầu bắt đầu cùng lúc | Một 202, một 409, không chạy cạnh tranh | Request/response và etl_locks | Người 2/3, D2-03/D3-03 |
@@ -35,15 +48,8 @@ Ca cạnh tranh tự động hiện gọi create_run bằng hai luồng thật; 
 
 ## Mẫu ghi nhận một tình huống
 
-```text
-Mã việc / tình huống:
-Người thực hiện và môi trường:
-Nguồn, phiên bản mã và điều kiện ban đầu:
-Các bước thao tác / lệnh:
-Kết quả mong đợi:
-Kết quả thực tế:
-run_id, đường dẫn log/ảnh/báo cáo:
-Đạt/chưa đạt, nhận xét và giới hạn:
-```
+Dùng phiếu ở [evidence-register.md](evidence-register.md): ca/ca con, mã việc, người thực hiện/xác minh, môi trường/phiên bản, nguồn/đích ban đầu, bước/lệnh, kỳ vọng, kết quả, run_id, đường dẫn và nhận xét. Có thể ghi cùng cấu trúc cho các ca ngoại lệ bổ sung ngoài KT1–KT4.
+
+Đối đếm từng nguồn trước khi bàn giao: raw = clean + loại Transform; ứng viên Load = tổng hành động cuối. Lần chạy đầu đích rỗng và các lần chạy lại cần kỳ vọng khác nhau; không cộng audit mới vào số thực thể nghiệp vụ. Ảnh dashboard không thay thế đối chiếu đầy đủ các khóa/nội dung theo run_id.
 
 Không thay đáp án baseline để khớp đầu ra đang sai. Nếu thay dataset/quy tắc đã thống nhất thì cập nhật cả đáp án, tests và tài liệu kèm giải thích.

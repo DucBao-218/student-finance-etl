@@ -2,6 +2,8 @@
 
 Mốc bàn giao nền chung: 30/11/2026. Đây là trạng thái của mã trong repository, không phải xác nhận cả nhóm đã hoàn thành bài tập lớn.
 
+Ngày 01/12/2026: cập nhật kế hoạch theo điểm phù hợp từ tài liệu nhóm trưởng, thêm KT1–KT4, xác minh độc lập, sổ minh chứng và nhật ký đổi phân công. Lần cập nhật này chỉ sửa tài liệu, không chạy lại ETL hoặc đổi mã/dataset/schema.
+
 ## Đã có, không cần viết lại từ đầu
 
 | Phần | Vị trí | Việc tiếp theo |
@@ -28,6 +30,7 @@ Xem [verification.md](verification.md) để biết số bài và môi trường
 - [ ] Cả ba tự chạy demo và giải thích ít nhất một dòng sai/trùng.
 - [ ] Xác nhận các mặc định trong data-rules.md phù hợp phạm vi nhóm chọn.
 - [ ] Lưu minh chứng hai lượt qua HTTP/web thật, không reset giữa hai lượt.
+- [ ] Thực hiện/xác minh KT1–KT4 theo [acceptance-cases.md](acceptance-cases.md), điền [sổ minh chứng](evidence-register.md); không tự coi kết quả test nền là bộ ca mới đã đạt.
 - [ ] Thử lỗi/ngoại lệ có chủ đích và ghi nhận hành vi trên MySQL.
 - [ ] Hoàn thiện đối chiếu trước/sau dễ hiểu, thông báo và thao tác web.
 - [ ] Soạn báo cáo, phần so sánh script/tại chỗ/cloud, nhận xét và tài liệu tham khảo.

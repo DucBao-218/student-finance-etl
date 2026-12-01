@@ -46,6 +46,8 @@ Thêm thư viện: sửa khai báo rồi chạy `uv sync --extra dev` để cậ
 
 Mô tả vấn đề và hành vi sau thay đổi, mã việc, tệp chung bị ảnh hưởng, lệnh kiểm tra/kết quả và giới hạn còn lại. Dùng mẫu PR trong `.github/pull_request_template.md` nếu nhóm dùng GitHub.
 
+Ghi thêm mã KT liên quan và người kiểm tra chéo theo [team-plan](docs/team-plan.md); dùng [phiếu bàn giao](docs/evidence-register.md). Nếu chuyển nhiệm vụ/người nhận hoặc thay chính sách thì thêm nhật ký trong team-plan trước khi nghiệm thu lại.
+
 Không commit tệp sinh ra hoặc mật khẩu thật. Trước khi commit, xem diff của những tệp định đưa vào. Minh chứng cần nộp được chọn riêng, kèm tình huống, run_id và cách tái tạo.
 
 CI đã được chuẩn bị trong `.github/workflows/checks.yml`; nó chỉ chạy khi nhóm đưa repository lên GitHub và sự kiện push/PR xảy ra. Việc có tệp workflow không có nghĩa CI đã chạy trên GitHub.

@@ -2,6 +2,8 @@
 
 Nguồn bắt buộc: assignment.pdf trang 1 (yêu cầu chung), trang 2 (Chủ đề 02), trang 9 (đánh giá). Ô trống dưới đây là **nghiệm thu của nhóm**, không có nghĩa mã nguồn chưa có chức năng đó.
 
+Mỗi dòng được theo dõi bằng ba mức: **chưa đạt** (ghi rõ chưa thử hay còn sai), **đã làm nhưng thiếu minh chứng**, **đã có minh chứng**. Chỉ đánh ô khi có đầu ra, cách tái tạo và xác minh; ghi mã ca/run_id ở [sổ minh chứng](evidence-register.md). Các ô không được tự đánh chỉ vì bài test khác đã đạt.
+
 | Đạt | Yêu cầu | Nền hiện có | Người tập hợp minh chứng |
 |---|---|---|---|
 | ☐ | Trình bày ETL, làm sạch, mapping, trùng và chất lượng | Code và tài liệu thiết kế | Người 2, D2-05 |
@@ -26,3 +28,16 @@ Nguồn bắt buộc: assignment.pdf trang 1 (yêu cầu chung), trang 2 (Chủ 
 Nhóm yêu cầu thêm giao diện web dùng kết quả thật; bố cục UI, framework, Docker, migration/CI và số 120 dòng là lựa chọn thiết kế của nhóm. Không ghi chúng thành các yêu cầu nguyên văn của giảng viên.
 
 Được dùng AI hỗ trợ nhưng phải kiểm tra, giải thích và điều chỉnh được giải pháp. Việc nêu công cụ hỗ trợ được đề khuyến khích; nhóm thống nhất cách ghi trong báo cáo.
+
+## Nối yêu cầu với các ca chính
+
+| Nhóm yêu cầu | Ca/minh chứng |
+|---|---|
+| Hai nguồn, chuẩn hóa, liên kết, bản sao | KT1 + raw/clean/đích đúng run_id |
+| Dữ liệu sai, log loại, chất lượng và đối đếm | KT2 + nhật ký/nguồn gốc/phương trình số dòng |
+| Lưu từng bước và chạy ít nhất hai lần không sinh trùng | KT3 + hai bộ snapshot và báo cáo kiểm chứng |
+| Chính sách cập nhật, phiên bản và xung đột | KT4 + biến thể và trước/sau từng ca con |
+| Trao đổi thật qua web/API | Thao tác KT1–KT4 của Người 3 + đối chiếu MySQL/ảnh |
+| Báo cáo, so sánh, cài lại và hiểu từng thành viên | Hồ sơ riêng theo team-plan; KT1–KT4 không tự thay thế các phần này |
+
+Chi tiết [acceptance-cases.md](acceptance-cases.md) là thiết kế nghiệm thu của nhóm; không phải toàn bộ ca đều do giảng viên quy định.

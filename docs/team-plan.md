@@ -2,6 +2,15 @@
 
 Bắt đầu tại [mục lục tài liệu](README.md). Khung đã có nhiều chức năng; đọc [trạng thái](project-status.md) trước khi nhận việc để tránh viết lại. Tệp chung và chủ trì nằm ở [shared-files.md](shared-files.md).
 
+Cập nhật 01/12/2026: kết hợp cách nghiệm thu, kiểm tra chéo và bàn giao từ kế hoạch của nhóm trưởng. Giữ web, MySQL đích, dataset 120 dòng và chính sách phiên bản hiện có. Đây là cập nhật kế hoạch; không đánh dấu các ca demo mới là đã chạy.
+
+## Nguyên tắc chia việc
+
+- Mỗi người có phần mã, tài liệu, thao tác demo và phần kiểm tra chéo cụ thể. Ghi đóng góp theo đầu ra và minh chứng thực tế, không chỉ theo số đầu việc.
+- Người viết bàn giao đầu ra, người nhận đối chiếu độc lập với kỳ vọng đã lập trước. Nếu sai, phản hồi bằng mã việc/ca, run_id, khóa và bước phát sinh.
+- Khi một phần chậm, xác định đầu vào đang thiếu và số ca chưa hoàn tất rồi chia người hỗ trợ. Ghi việc chuyển giao trong nhật ký cuối tài liệu.
+- Ưu tiên minh chứng yêu cầu bắt buộc; các cải tiến phải được phân biệt với yêu cầu giảng viên.
+
 ## Gán người và mốc thật
 
 | Vai trò | Tên thành viên | Phụ trách chính | Phiếu công việc |
@@ -30,7 +39,41 @@ Bài kiểm thử MySQL tự động đã được chuẩn bị; mỗi người 
 - Người 3 chủ trì `api/results.py` và giao diện; đổi response phối hợp Người 2.
 - Người 1 kiểm tra tính đúng dữ liệu của UI; Người 2 kiểm tra tác động API/transaction; Người 3 kiểm tra thông báo và cách người dùng quan sát kết quả.
 
+Vòng kiểm tra chính: **Người 1 → Người 2 → Người 3 → Người 1** (mũi tên chỉ người giao sang người kiểm tra). Người 2 kiểm tra dữ liệu/Extract/Load của Người 1; Người 3 kiểm tra Transform/backend qua contract và kết quả của Người 2; Người 1 kiểm tra web/API kết quả của Người 3. Các ca tích hợp có người xác minh riêng như bảng dưới.
+
 Mỗi nhiệm vụ bàn giao: mã việc, tệp thay đổi, đầu ra, lệnh kiểm tra/kết quả, run_id/minh chứng và phần còn chờ. Xem [CONTRIBUTING](../CONTRIBUTING.md).
+
+## Người thực hiện và xác minh các ca chính
+
+| Ca | Thực hiện | Xác minh độc lập | Bàn giao |
+|---|---|---|---|
+| KT1 — Liên kết và trùng | Người 1 chuẩn bị/đối đếm nguồn; Người 2 kiểm tra Transform | Người 3 | Theo SV001, PAY001, PAY051 và bản sao sinh viên; 2 giao dịch, tổng 520.000 VND |
+| KT2 — Dòng lỗi và nhật ký | Người 2 xử lý/đối đếm; Người 3 trình bày tra cứu | Người 1 | Lần ngược dòng sai về nguồn, giải thích loại ở Transform hay Load |
+| KT3 — Chạy lại | Người 1 chạy verify_rerun; Người 3 thao tác web/lưu bằng chứng | Người 2 | Hai run_id, snapshot nguồn/đích, khóa và tổng tiền giữ nguyên |
+| KT4 — Cập nhật và xung đột | Người 1 chuẩn bị biến thể sau KT3; Người 2 kiểm tra phiên bản/hành động | Người 3 | Trước/sau, updated/stale/conflict đúng chính sách hiện tại |
+
+Chi tiết và kỳ vọng: [acceptance-cases.md](acceptance-cases.md). Các con số trên thay ví dụ GD001/GD002, 500.000 đồng của bản nhóm trưởng bằng dữ liệu thật của bộ mẫu hiện tại. Ghi kết quả tại [sổ minh chứng](evidence-register.md).
+
+## Điều kiện bàn giao giữa các phần
+
+| Từ → đến | Bàn giao | Người nhận kiểm tra |
+|---|---|---|
+| Người 1 → Người 2 | Raw CSV/MySQL, số đếm, vị trí dòng/ID, run_id của lượt | Đọc đủ cả dòng sai/trùng; giá trị gốc không bị sửa |
+| Người 2 → Người 1 | Hai tập sạch đúng kiểu, nhật ký Transform, tham chiếu nguồn | Mapping/khóa đúng; số giữ + số loại bằng số raw theo từng nguồn |
+| Người 1/2 → Người 3 | API, run_id, trạng thái, actions/rejections và artifacts | Response đúng contract; chỉ dùng tệp của lượt đang xem; không suy ra thành công từ 202 |
+| Người 3 → Người 1/2 | Thao tác web, bảng lỗi, ảnh và liên kết minh chứng | Số liệu trên web khớp database/snapshot; refresh không mất lịch sử |
+
+run_id hiện thuộc metadata database và đường dẫn artifacts; raw record có source_row. Không bắt buộc thêm run_id vào từng dòng chỉ để giống tài liệu nhóm trưởng nếu vẫn truy về đúng lượt.
+
+## Phần báo cáo và thao tác bảo vệ
+
+| Thành viên | Phần viết chính | Thao tác phải tự trình diễn |
+|---|---|---|
+| Người 1 | Bài toán, dữ liệu, schema/ERD, Extract/Load, cài đặt và đối soát | Đối đếm nguồn, chạy lại trên cùng đích, chỉ ra khóa không trùng |
+| Người 2 | Lý thuyết, mapping/quy tắc, so sánh script/tại chỗ/cloud, điều phối và tổng hợp kiểm thử | Theo một dòng qua Transform, giải thích xung đột/phiên bản và transaction |
+| Người 3 | Luồng web/API, kết quả trước/sau, kiểm thử thao tác và giới hạn giao diện | Upload → chạy → tra lỗi → xem/tải kết quả đúng run_id |
+
+Người 2 hợp nhất báo cáo; Người 1 vẽ phần dữ liệu, Người 2 ghép sơ đồ kiến trúc tổng thể với luồng web/API của Người 3. Cả ba tập giải thích toàn bộ luồng và ít nhất một lỗi; không chỉ học thuộc phần riêng.
 
 ## Công việc chung không được bỏ sót
 
@@ -40,3 +83,21 @@ Mỗi nhiệm vụ bàn giao: mã việc, tệp thay đổi, đầu ra, lệnh k
 - [ ] Chọn minh chứng có nguồn/run_id và phân biệt kỳ vọng với kết quả đo.
 - [ ] Cài lại trên máy khác, rà README và tập toàn bộ demo.
 - [ ] Đối chiếu [checklist đề bài](requirements-checklist.md) trước khi nộp.
+
+## Những khác biệt được giữ rõ khi kết hợp kế hoạch
+
+| Nội dung | Cơ sở đang dùng | Đề xuất từ nhóm trưởng và cách xử lý |
+|---|---|---|
+| Đích và giao diện | MySQL đích + web/API | Không chuyển sang SQLite/chạy lệnh đơn thuần trong lần cập nhật này |
+| Quy mô và mã mẫu | 60 CSV + 60 thanh toán; SV/PAY trong dataset | Không thay bằng bộ 24 + 36 hoặc lấy đáp án 20/30 cho bộ hiện tại |
+| Ngày, tiền và cập nhật | data-rules.md; phiên bản updated_at | Không mặc định loại 03/04/2026 hoặc giữ mọi giao dịch thay đổi; KT4 theo phiên bản |
+| Trùng ở MySQL nguồn | payment_id là PK; trùng đầu vào minh họa bằng CSV | source_row_id là cải tiến tùy chọn, chưa đổi schema/Extract |
+| Nhật ký chi tiết hơn | Có run_id, nguồn/vị trí, raw, mã lỗi, lý do | Tham chiếu dòng được giữ, bước phát hiện và giá trị hai bên là điểm cần rà/bổ sung có chủ đích, không ghi là đã có |
+
+## Nhật ký thay đổi phân công và thiết kế
+
+| Ngày | Mã việc/ca và thay đổi | Lý do/phần bị ảnh hưởng | Người giao → nhận | Xác nhận |
+|---|---|---|---|---|
+| 01/12/2026 | Bổ sung KT1–KT4, kiểm tra chéo, bàn giao và sổ minh chứng; giữ D1/D2/D3 và phạm vi hiện tại | Tiếp thu điểm phù hợp từ kế hoạch nhóm trưởng; chỉ cập nhật tài liệu | Vai trò chưa đổi | Cần cả nhóm đọc, gán tên và thống nhất lịch |
+
+Các lần sau thêm dòng, không ghi đè lịch sử. Đổi chính sách phải ghi ví dụ bị ảnh hưởng và cập nhật mapping, dataset/đáp án, mã, tests, API/README trước khi nghiệm thu lại.

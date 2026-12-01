@@ -26,9 +26,13 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 
 - [API](api-contract.md): đường dẫn, dữ liệu, trạng thái và mã lỗi; định nghĩa mã ở `app/api/schemas.py`.
 - [Kế hoạch kiểm thử](test-plan.md): tình huống cần kiểm tra, người phụ trách và bằng chứng.
+- [Bốn ca KT1–KT4](acceptance-cases.md): cách thực hiện, kỳ vọng theo dataset hiện tại và người xác minh; hoàn tất KT3 trước biến thể KT4.
+- [Sổ minh chứng và bàn giao](evidence-register.md): trạng thái, hai run_id khi chạy lại, mẫu phiếu và xác nhận độc lập.
 - [Kết quả kiểm tra nền](verification.md): kết quả đã chạy, giới hạn chưa kiểm chứng.
 - [Đáp án bộ mẫu](../data/expected/README.md): lý do 49 sinh viên, 54 giao dịch và 17 dòng loại.
 - [Checklist yêu cầu](requirements-checklist.md): đối chiếu việc bàn giao với đề gốc.
 - [Bối cảnh ban đầu](project-context.md): lịch sử phân tích, không phải danh sách việc hiện tại.
 
 Đề PDF có ưu tiên cao nhất. Thiết kế đã triển khai và trạng thái hiện tại đọc ở các tài liệu mới; ví dụ trong cuộc trao đổi ban đầu không tự trở thành yêu cầu bắt buộc của giảng viên.
+
+Kế hoạch cập nhật 01/12/2026 đã kết hợp cách phân công/bàn giao và nghiệm thu của nhóm trưởng. Các lựa chọn khác với mã hiện tại được ghi trong team-plan, không tự chuyển đích sang SQLite hay thay đổi chính sách dữ liệu.

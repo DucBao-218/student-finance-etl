@@ -2,6 +2,8 @@
 
 Người nhận: **chưa gán tên**. Đọc [hướng dẫn chung](../getting-started.md) và [trạng thái dự án](../project-status.md) trước.
 
+Người kiểm tra chéo chính: **Người 2**. Bạn kiểm tra chéo web/kết quả của Người 3. Mã việc D1-01…D1-06 giữ nguyên; dùng thêm KT1–KT4 để nối công việc với ca và minh chứng.
+
 ## Mục tiêu và phần đã có
 
 Bạn đảm bảo đọc đúng hai nguồn, nạp đúng MySQL đích và chứng minh chạy lại không tạo trùng. Đã có schema, migration 0001, seed, Extract, Load, transaction và script kiểm chứng; nhiệm vụ là hiểu, kiểm tra, hoàn thiện và thu minh chứng, không viết lại từ đầu.
@@ -19,13 +21,15 @@ Bạn đảm bảo đọc đúng hai nguồn, nạp đúng MySQL đích và ch�
 | Mã | Việc cụ thể | Bàn giao | Điều kiện hoàn thành |
 |---|---|---|---|
 | D1-01 | Tự dựng môi trường; kiểm tra hai database, tài khoản nguồn chỉ đọc và schema đích | Ghi nhận môi trường, kết quả health và sơ đồ bảng | Chỉ ra PK/FK, các bảng audit; chạy lại init_db không mất dữ liệu |
-| D1-02 | Rà soát 120 dòng mẫu và đáp án; đối chiếu mã bị loại/giữ | Bảng tình huống, giải thích số lượng/tổng tiền | Giải thích độc lập 49 sinh viên, 54 giao dịch, 17 dòng loại; không lấy đầu ra ETL làm đáp án |
-| D1-03 | Chạy hai lượt qua web/HTTP trên MySQL, không reset; dùng verify_rerun | Báo cáo JSON, hai run_id và snapshot/ảnh cần dùng | Nguồn không đổi, khóa duy nhất, snapshot và tổng tiền không đổi; lần 2 không có inserted/updated/version_only |
-| D1-04 | Đối chiếu Load khi nguồn mới hơn, cũ hơn, cùng phiên bản xung đột và version_only | Bảng từng ca cùng test/bằng chứng | Mỗi ca chỉ thay đúng thực thể dự kiến; lịch sử chỉ rõ hành động, không tăng thực thể ngoài ý muốn |
+| D1-02 | Rà soát 120 dòng mẫu và đáp án; đối chiếu mã bị loại/giữ trong KT1/KT2 | Bảng tình huống, số đếm từng nguồn và tổng tiền | Giải thích độc lập 60 = 49 + 11 sinh viên, 60 = 56 + 4 thanh toán ở Transform; sau Load còn 49/54, 17 dòng loại |
+| D1-03 | Thực hiện KT3 qua web/HTTP trên MySQL, không reset; dùng verify_rerun | Báo cáo JSON, hai run_id, đối chiếu từng sinh viên và snapshot/ảnh | Nguồn, khóa, toàn bộ nội dung và tổng tiền không đổi; lần 2 không inserted/updated/version_only; Người 2 xác minh |
+| D1-04 | Thực hiện KT4 sau KT3: nguồn mới, cùng phiên bản xung đột, nguồn cũ; bổ sung version_only khi cần | Biến thể nguồn, trước/sau từng ca con và hành động Load | Đúng cập nhật theo updated_at; không áp chính sách bất biến giao dịch chưa được chọn; Người 3 xác minh |
 | D1-05 | Kiểm chứng lỗi đọc nguồn, rollback và khóa đồng thời trong môi trường biệt lập, phối hợp Người 2 | Log/kết quả test và giải thích ranh giới transaction | Lỗi Load không để lại thay đổi nghiệp vụ; audit còn truy vết; hai yêu cầu không cùng chạy |
 | D1-06 | Viết phần dữ liệu/DB/Extract/Load, hướng dẫn cài và giải thích migration | Phần báo cáo, hình ERD và kiểm tra hướng dẫn trên máy khác | Người khác đọc hướng dẫn và dựng lại được; dùng đúng tên/cấu trúc thực tế |
 
 D1-01, D1-02 làm trước D1-03. D1-04/D1-05 phối hợp D2-02/D2-03. D1-06 có thể viết dần, hoàn tất sau khi đã có minh chứng.
+
+Chi tiết [KT1–KT4](../acceptance-cases.md); điền [sổ minh chứng](../evidence-register.md). Trong KT1, phối hợp Người 2, bàn giao Người 3 xác minh; trong KT2, bạn xác minh log và số liệu độc lập. Không đưa biến thể KT4 vào giữa hai lượt KT3.
 
 ## Cách kiểm tra
 
@@ -43,6 +47,8 @@ Không sửa trực tiếp migration 0001 đã sử dụng. Nếu phát hiện c
 
 - [ ] D1-01 đến D1-06 có đầu ra hoặc ghi rõ người/phần còn chờ.
 - [ ] Tests liên quan đạt; minh chứng đặt đúng run_id, không chứa mật khẩu thật.
+- [ ] Người nhận kiểm tra đã đối đếm raw, xem các bản sai/trùng còn nguyên và ghi nhận đầu ra nhận được.
+- [ ] Có thể trình diễn SV001 với PAY001/PAY051 và giải thích vì sao tổng 520.000 VND vẫn giữ qua chạy lại.
 - [ ] Giải thích được vì sao thanh toán dùng payment_id, không dùng student_code làm khóa duy nhất.
 - [ ] Giải thích được vì sao không truncate đích trước mỗi lượt, vì sao Load sinh viên trước.
 - [ ] Giải thích được audit nào còn sau rollback và migration khác gì việc chạy ETL.

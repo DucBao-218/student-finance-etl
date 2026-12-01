@@ -2,6 +2,8 @@
 
 Người nhận: **chưa gán tên**. Bạn dùng cùng ứng dụng Python, không cần tạo dự án frontend riêng.
 
+Người kiểm tra chéo chính: **Người 1**. Bạn kiểm tra chéo Transform/backend của Người 2 qua dữ liệu, API và giao diện; không chỉ chụp ảnh trạng thái thành công.
+
 ## Mục tiêu và phần đã có
 
 Người xem phải thao tác được, hiểu dữ liệu đã thay đổi thế nào và truy vết kết quả thật. Đã có trang web, upload, preview, nút chạy, trạng thái, lịch sử, xem/tải JSON, tra cứu đích. Nhiệm vụ tiếp theo là cải thiện trải nghiệm và kiểm chứng trên trình duyệt.
@@ -21,10 +23,12 @@ Người xem phải thao tác được, hiểu dữ liệu đã thay đổi th�
 | D3-02 | Hoàn thiện cách xem dữ liệu trước/sau cho một bản ghi và lý do loại | Giao diện đối chiếu có ví dụ hợp lệ, chuẩn hóa, sai/trùng | Dữ liệu lấy từ artifacts đúng run_id; chuyển lượt không còn giữ preview của lượt cũ; có dòng/ID nguồn |
 | D3-03 | Kiểm tra upload lỗi, bấm chạy nhiều lần/hai tab, refresh và xem kết quả khi hoàn tất | Bảng thao tác, trạng thái mong đợi/thực tế và run_id | Không có số liệu/progress giả; không mất lịch sử; hiển thị rõ lỗi và cảnh báo xuất tệp sau commit |
 | D3-04 | Hoàn thiện lịch sử, nhật ký loại và tra cứu để phục vụ demo | API kết quả/UI và test liên quan | Có thể tìm lượt, xem/tải dữ liệu gốc và lý do; số liệu khớp MySQL/audit; giới hạn hiển thị được nói rõ |
-| D3-05 | Cùng Người 1 chọn minh chứng hai lần chạy, chuẩn bị kịch bản trình diễn | Bộ ảnh/chú thích, thứ tự thao tác và lời giải thích | Chứng minh được cả hai nguồn, ba bước, lỗi và chạy lại; không reset đích giữa hai lượt |
+| D3-05 | Cùng Người 1 thực hiện KT3, ghi minh chứng KT1–KT4, chuẩn bị trình diễn | Ảnh/chú thích đúng ca/run_id và sổ minh chứng có người xác minh | Thấy cả hai nguồn, ba bước, lỗi và chạy lại; không reset đích; nhận xét gắn dữ liệu thực tế |
 | D3-06 | Viết phần giao diện/tích hợp/kiểm thử thao tác và tổng hợp slide nếu nhóm cần | Phần báo cáo, hướng dẫn thao tác và slide theo quy cách nộp thực tế | Nội dung dựa trên sản phẩm đang chạy, nêu giới hạn và cả ba diễn tập được |
 
 D3-01 làm trước D3-02; thống nhất nhu cầu response với Người 2 trước khi đổi API. D3-03 phối hợp D2-03; D3-05 cần D1-03. D3-06 viết dần nhưng cập nhật ảnh/lời demo theo bản cuối.
+
+Theo [KT1–KT4](../acceptance-cases.md), bạn xác minh KT1/KT4, cùng Người 2 làm KT2 và cùng Người 1 làm KT3. Dùng [sổ minh chứng](../evidence-register.md); khi KT3 thêm hai lượt do verify_rerun tạo, phải ghi đúng hai run_id đó, không nhầm với lượt đã chạy bằng tay trước đó.
 
 D3-02 là hoàn thiện cách trình bày sản phẩm nhóm đã chọn; giảng viên yêu cầu lưu từng bước, không bắt buộc một bố cục so sánh cụ thể. Phân trang/lọc nâng cao là cải tiến sau phần thiết yếu, không cần mở rộng dashboard thành hệ quản lý học phí đầy đủ.
 
@@ -41,5 +45,7 @@ D3-02 là hoàn thiện cách trình bày sản phẩm nhóm đã chọn; giản
 - [ ] D3-01 đến D3-06 có kết quả/ảnh hoặc ghi rõ phần còn chờ.
 - [ ] Chạy thật trên trình duyệt; kiểm tra ít nhất một màn hình hẹp và thao tác bàn phím.
 - [ ] Xem lịch sử sau refresh, đổi run_id và tải artifacts không bị lẫn lượt.
+- [ ] Trình diễn được một dòng trước/sau, một dòng bị loại và hai giao dịch cùng sinh viên; đối chiếu số tiền từ snapshot/SQL thay vì chỉ tổng dashboard.
+- [ ] Các nhận xét xác minh KT1/KT4 dẫn đúng biến thể nguồn và run_id; phần chưa làm giữ trạng thái chưa đạt/thiếu minh chứng.
 - [ ] Giải thích được mỗi màn hình lấy dữ liệu từ endpoint nào.
 - [ ] Giải thích được frontend khóa nút chưa đủ để chống chạy đồng thời và HTTP 202 chưa phải ETL hoàn tất.
