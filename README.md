@@ -6,8 +6,25 @@ Luồng dữ liệu: **CSV sinh viên + MySQL thanh toán → Python ETL → MyS
 Toàn bộ dữ liệu mẫu là giả lập; các thao tác trên web gọi API và pipeline thật.
 
 **Thành viên mới bắt đầu tại [docs/README.md](docs/README.md)** để biết thứ tự đọc, trạng thái đã có và phiếu công việc riêng. Quy trình phối hợp: [CONTRIBUTING.md](CONTRIBUTING.md).
+Nhóm trưởng nhận mã xem [ghi chú bàn giao](docs/handoff.md) để biết phạm vi bản giao, kết quả kiểm tra và việc cần làm trong buổi đầu.
 
-## Phần đã có trong khung
+## Tiến độ hiện tại
+
+Cập nhật tài liệu: **01/12/2026**. Trạng thái dưới đây dựa trên mã, kết quả kiểm tra và hồ sơ đã ghi trong repository.
+
+| Phần việc | Trạng thái ghi nhận |
+|---|---|
+| Nền dùng chung và luồng web → API → ETL → MySQL | Đã có mã thực thi, dữ liệu mẫu, migration và lưu kết quả từng bước |
+| Kiểm tra cục bộ ngày 01/12/2026 | 21 bài đạt, 1 bỏ qua; Python và cú pháp JavaScript đạt |
+| Kiểm tra MySQL gần nhất ngày 30/11/2026 | Bộ gồm SQLite + MySQL biệt lập: 31 bài đạt, 1 bỏ qua; chưa chạy lại ngày 01/12 vì Docker Engine không hoạt động. Chi tiết trong [verification](docs/verification.md) |
+| Kế hoạch kết hợp với nhóm trưởng | Đã cập nhật phân công, kiểm tra chéo, bàn giao và KT1–KT4 ngày 01/12/2026 |
+| Hồ sơ nghiệm thu KT1–KT4 của nhóm | Chưa được điền/xác minh trong [sổ minh chứng](docs/evidence-register.md); các ca mới có kỳ vọng và hướng dẫn thực hiện |
+| Trình duyệt, cài trên máy khác, báo cáo và bảo vệ | Còn cần hoàn thiện/thu minh chứng theo [trạng thái dự án](docs/project-status.md) |
+| Tên người nhận việc, hạn nộp và mốc ghép mã | Chưa điền trong [kế hoạch nhóm](docs/team-plan.md) |
+
+Hai số 21 và 31 là hai bộ chạy, không cộng thành số ca độc lập. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời; biến thể MySQL đã đạt ở lượt 30/11. Đợt rà soát bàn giao 01/12 đã chạy lại kiểm tra cục bộ và cấu hình Compose, nhưng chưa có lượt MySQL mới. Các kết quả nền không tự đánh dấu toàn bộ hồ sơ KT1–KT4 là đã hoàn tất.
+
+## Chức năng đã có
 
 - FastAPI, giao diện tiếng Việt, CSS/JavaScript cục bộ không cần CDN.
 - Upload/kiểm tra cấu trúc CSV, xem trước MySQL nguồn, chạy ETL và xem dữ liệu đích.
@@ -18,7 +35,16 @@ Toàn bộ dữ liệu mẫu là giả lập; các thao tác trên web gọi API
 - Docker Compose, `uv.lock`, tài liệu thiết kế và phân công.
 - Migration Alembic, contract ETL/API, tách router theo trách nhiệm và cấu hình kiểm thử/CI dùng chung.
 
-Đây là nền chung để nhóm phát triển. Đã kiểm thử tự động trên MySQL biệt lập; chưa thay thế báo cáo học phần, minh chứng demo của nhóm, kiểm tra trình duyệt và cài trên máy thành viên khác. Chi tiết: [docs/verification.md](docs/verification.md).
+Đây là nền chạy thật để nhóm tiếp tục rà soát và hoàn thiện. Thao tác ETL đọc CSV/MySQL, ghi MySQL đích và lưu lịch sử; phần giả lập là dữ liệu thử. Báo cáo học phần, minh chứng demo, kiểm tra trình duyệt và cài trên máy khác vẫn cần đầu ra riêng theo kế hoạch.
+
+## Việc tiếp theo của nhóm
+
+1. Gán tên và lịch thật trong [team-plan](docs/team-plan.md); mỗi người đọc [phiếu công việc](docs/README.md#phiếu-công-việc), tự chạy demo và rà quy tắc dữ liệu.
+2. Thực hiện/xác minh [KT1–KT4](docs/acceptance-cases.md): liên kết/trùng, dòng lỗi, chạy lại và cập nhật/xung đột. Hoàn tất hai lượt KT3 trước khi đổi nguồn cho KT4.
+3. Ghi đúng người thực hiện, người xác minh, run_id, kết quả và nhận xét vào [sổ minh chứng](docs/evidence-register.md); không chỉ lưu ảnh thành công.
+4. Hoàn thiện trải nghiệm trước/sau, thử trình duyệt/máy khác, soạn báo cáo/so sánh giải pháp và diễn tập; đối chiếu [checklist đề](docs/requirements-checklist.md) trước khi nộp.
+
+Kế hoạch vẫn theo **web + MySQL đích, dataset 60 + 60 dòng và chính sách updated_at**. Các điểm khác trong bản nhóm trưởng đã được ghi rõ ở team-plan, không tự chuyển thành thay đổi schema/quy tắc.
 
 ## Chạy bằng Docker (khuyến nghị)
 
@@ -32,12 +58,20 @@ docker compose logs -f web
 Mở **http://localhost:8000**. API: **http://localhost:8000/docs**.
 Nếu web đã chạy bằng image cũ, cần build/khởi động lại web để dùng mã mới; mã không được bind mount vào container. Thực hiện khi không có ETL đang hoạt động. MySQL volume và kết quả đã lưu được giữ lại.
 
+Nếu chỉ cập nhật mã web và các service đã có:
+
+```powershell
+docker compose up --build -d web
+```
+
+Các thay đổi chỉ trong tài liệu Markdown không cần build lại để đọc. Lệnh Docker ở đây là hướng dẫn, không phải xác nhận container trên máy đang dùng image mới nhất.
+
 1. Chọn `data/samples/students.csv`, bấm **Tải lên & kiểm tra**.
 2. Xem nguồn MySQL rồi bấm **Chạy ETL**.
 3. Xem lịch sử, các tệp kết quả từng bước và bản ghi loại.
 4. Chạy lại cùng CSV, giữ nguyên database đích, đối chiếu hai lượt.
 
-MySQL được công bố ở `127.0.0.1:3307`; hai database là `finance_source` và `integration_target`.
+Theo cổng mặc định, MySQL được công bố ở `127.0.0.1:3307`; hai database là `finance_source` và `integration_target`. Có thể đổi MYSQL_PORT/WEB_PORT như ví dụ cuối tài liệu.
 Thông tin đăng nhập trong Compose/.env.example chỉ dành cho môi trường demo cục bộ.
 Tài khoản đọc nguồn chỉ có quyền SELECT; tài khoản đích có quyền trên database đích.
 Các tệp `sql/001...003` chỉ chạy khi volume MySQL được khởi tạo lần đầu.
@@ -46,16 +80,18 @@ Các tệp `sql/001...003` chỉ chạy khi volume MySQL được khởi tạo l
 
 Cần Python 3.13, uv và một MySQL 8.4 có hai database đã khởi tạo. Có thể chỉ chạy MySQL bằng Compose:
 
+Nếu trước đó chạy cả web bằng Docker, dừng service web khi không có ETL hoạt động trước khi mở web Python trên cùng cổng: `docker compose stop web`. Sau khi khởi động MySQL, đợi service healthy trước lệnh init_db.
+
 ```powershell
 docker compose up -d mysql
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 uv sync --extra dev --locked
 .venv\Scripts\python.exe -m scripts.init_db
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 `--reload` dùng khi phát triển; không sửa code giữa lúc ETL đang chạy.
-Lệnh sao chép `.env` chỉ dùng lần đầu khi chưa có tệp riêng. Các lần sau đối chiếu `.env.example` và thêm biến thiếu, không chép đè cấu hình đang dùng.
+Đoạn lệnh chỉ tạo `.env` khi chưa có. Các lần sau đối chiếu `.env.example` và thêm biến thiếu, không chép đè cấu hình đang dùng.
 Nếu dùng MySQL tự cài, quản trị viên chạy lần lượt `sql/001_databases.sql`, `sql/002_source.sql`, `sql/003_seed.sql`, rồi chỉnh URL trong `.env` trước khi khởi tạo đích.
 
 Web vẫn mở được khi database chưa sẵn sàng và sẽ hiển thị lỗi kết nối. Không có dữ liệu demo giả trong API để thay thế MySQL.
@@ -75,16 +111,19 @@ docker compose -p etl-check -f compose.test.yaml up --build --abort-on-container
 docker compose -p etl-check -f compose.test.yaml down --volumes
 ```
 
-JUnit được ghi ở `test-results/pytest.xml`. Chỉ dọn đúng project kiểm thử `etl-check`; không dùng lệnh xóa volume cho project demo. Workflow tương tự đã chuẩn bị ở `.github/workflows/checks.yml`; chưa được chạy trên GitHub trong phiên làm việc này.
+JUnit được ghi ở `test-results/pytest.xml`. Chỉ dọn đúng project kiểm thử `etl-check`; không dùng lệnh xóa volume cho project demo. Workflow tương tự đã chuẩn bị ở `.github/workflows/checks.yml`; kết quả chạy CI GitHub chưa được ghi nhận trong hồ sơ hiện tại.
 
-Khi web + MySQL thật đang chạy, tạo minh chứng hai lần chạy:
+Script kiểm chứng dùng Python trên máy và thư viện dev (`httpx`), kể cả khi web/MySQL chạy bằng Docker. Chuẩn bị Python 3.13 + uv, rồi chạy ở thư mục gốc khi web + MySQL thật đang sẵn sàng:
 
 ```powershell
+uv sync --extra dev --locked
 .venv\Scripts\python.exe -m scripts.verify_rerun
 ```
 
 Lệnh này upload bộ mẫu, chạy ETL hai lần, so sánh bản chụp nguồn, dữ liệu đích, khóa duy nhất và tổng tiền; lưu báo cáo tại `evidence/`. Lệnh không reset database.
 Nó kiểm chứng tính ổn định trên đích hiện tại. Muốn đối chiếu số đếm baseline bên dưới, cần dùng đích mới, chưa có dữ liệu khác.
+
+Khi thực hiện KT3, ghi đúng hai run_id do script tạo; bổ sung đối chiếu từng sinh viên và ảnh web theo [hướng dẫn KT3](docs/acceptance-cases.md#kt3--chạy-lại-trên-cùng-nguồn-và-đích). Script chưa tự tạo hồ sơ đầy đủ cho KT1/KT2/KT4. Mẫu ghi nhận, người xác minh và ba mức trạng thái ở [evidence-register](docs/evidence-register.md).
 
 Trên bộ mẫu và đích ban đầu rỗng, đáp án thiết kế là:
 
@@ -98,7 +137,7 @@ Trên bộ mẫu và đích ban đầu rỗng, đáp án thiết kế là:
 | Lần 2 | 103 thực thể giữ nguyên; 2 ứng viên Load bị loại |
 
 Chi tiết tính đáp án: [data/expected/README.md](data/expected/README.md).
-Các số này là **kỳ vọng**, không phải tuyên bố đã nghiệm thu MySQL.
+Các số này là **đáp án baseline**, đã được đối chiếu trong bộ kiểm thử tự động gồm MySQL. Khi demo thủ công, vẫn cần lưu kết quả thực tế đúng môi trường/run_id để nghiệm thu; không mặc định mọi database đang chạy đều có số đếm này.
 
 ## Cấu trúc và nơi nhận việc
 
@@ -110,11 +149,13 @@ app/
   templates/       Giao diện HTML
   static/          CSS và JavaScript cục bộ
 scripts/           Khởi tạo schema, tạo dữ liệu, kiểm chứng chạy lặp
+migrations/        Revision Alembic cho schema đích
 sql/               Khởi tạo MySQL nguồn/đích và seed thanh toán
 data/samples/      CSV sinh viên giả lập
 data/expected/     Đáp án độc lập
-tests/             Kiểm thử quy tắc, pipeline, API
-docs/              Đề bài, bối cảnh, thiết kế và phân công
+tests/             Kiểm thử quy tắc, pipeline, API và nền dùng chung
+docs/              Đề bài, thiết kế, phân công, KT1–KT4 và sổ minh chứng
+.github/           Cấu hình CI và mẫu pull request
 storage/uploads/   CSV đã upload, tên UUID bất biến
 artifacts/run_id/  Extract, Transform, Load, summary
 evidence/          Báo cáo kiểm chứng chạy lặp
@@ -125,6 +166,8 @@ evidence/          Báo cáo kiểm chứng chạy lặp
 - Người 3: `templates`, `static`, API xem/xuất kết quả, UX và kiểm thử thao tác.
 
 Đọc [docs/team-plan.md](docs/team-plan.md) trước khi chia nhánh. API nguồn nằm ở `app/api/sources.py` (Người 1), API chạy/lịch sử ở `runs.py` (Người 2), API kết quả ở `results.py` (Người 3). Contract và router gốc được phối hợp qua Người 2.
+
+Phiếu riêng: [Người 1](docs/tasks/member-1.md), [Người 2](docs/tasks/member-2.md), [Người 3](docs/tasks/member-3.md). Vòng kiểm tra chính: Người 1 giao Người 2, Người 2 giao Người 3, Người 3 giao Người 1; người xác minh các ca tích hợp được gán riêng trong team-plan.
 
 ## Vòng đời và giới hạn hiện tại
 

@@ -2,7 +2,9 @@
 
 ## Nhận dự án
 
-Repository hiện được chuẩn bị ở thư mục cục bộ. Nếu chưa có Git remote, người chủ trì tích hợp tạo repository chung và gửi URL cho hai thành viên; không dùng ba bản sao độc lập rồi chép đè tệp thủ công.
+Đợt rà soát bàn giao 01/12/2026 xác nhận thư mục đã là Git repository, đang ở nhánh `main` và có remote tên `origin`. Nhóm trưởng kiểm tra URL/quyền truy cập của remote và gửi đúng URL cho các thành viên; không tạo repository mới chỉ vì hướng dẫn cũ từng mô tả tình huống chưa có Git.
+
+Trước khi gửi link clone, người giao cần lưu/commit các thay đổi muốn bàn giao và cập nhật remote theo quy trình nhóm. Clone chỉ nhận nội dung đã được đưa lên remote, không nhận sửa đổi còn ở working tree. Đợt rà soát này không tự commit/push. Xem [ghi chú bàn giao](docs/handoff.md).
 
 Clone toàn bộ repository, đọc [docs/README.md](docs/README.md), chạy demo và kiểm tra trước khi sửa. `.env` riêng được tạo từ `.env.example`; không ghi đè `.env` đang dùng bằng mẫu mới mà không xem các biến thay đổi.
 

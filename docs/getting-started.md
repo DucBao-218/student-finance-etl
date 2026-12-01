@@ -6,7 +6,7 @@ Bạn cần tự chạy được demo, chỉ ra hai nguồn/đích và biết c�
 
 ## Làm theo thứ tự
 
-1. Đọc đề PDF trang 1, 2, 9 và README ở gốc. Nhận toàn bộ repository; không chỉ lấy thư mục phụ trách.
+1. Đọc đề PDF trang 1, 2, 9, README ở gốc và [ghi chú bàn giao](handoff.md). Nhận toàn bộ repository từ URL nhóm trưởng xác nhận; không chỉ lấy thư mục phụ trách. Người giao phải đưa các sửa đổi cuối vào bản giao trước khi người nhận clone.
 2. Cài Git, Docker Desktop; muốn phát triển Python cục bộ thì cài Python 3.13 và uv. Node.js chỉ cần cho kiểm tra cú pháp JavaScript.
 3. Chạy theo **một** phương án trong README: toàn bộ bằng Docker, hoặc MySQL Docker + Python cục bộ. Không mở đồng thời hai web trên cổng 8000.
 4. Chọn `data/samples/students.csv`, tải lên, xem nguồn MySQL, chạy ETL.

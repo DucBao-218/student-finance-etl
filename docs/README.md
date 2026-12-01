@@ -24,6 +24,7 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 
 ## Tài liệu tra cứu
 
+- [Ghi chú bàn giao nhóm trưởng](handoff.md): phạm vi bản giao, kiểm tra mới/lịch sử, tệp cần nhận và thứ tự bắt đầu.
 - [API](api-contract.md): đường dẫn, dữ liệu, trạng thái và mã lỗi; định nghĩa mã ở `app/api/schemas.py`.
 - [Kế hoạch kiểm thử](test-plan.md): tình huống cần kiểm tra, người phụ trách và bằng chứng.
 - [Bốn ca KT1–KT4](acceptance-cases.md): cách thực hiện, kỳ vọng theo dataset hiện tại và người xác minh; hoàn tất KT3 trước biến thể KT4.

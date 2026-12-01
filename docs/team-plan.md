@@ -26,8 +26,8 @@ Hạn nộp: **chưa có**. Mốc ghép lần đầu: **chưa có**. Mốc chố
 | Mốc | Người 1 | Người 2 | Người 3 | Điều kiện qua mốc |
 |---|---|---|---|---|
 | A — Hiểu nền | D1-01/02 | D2-01 | D3-01 | Cả ba chạy được, chốt quy tắc và hiểu dataset |
-| B — Kiểm chứng/hoàn thiện | D1-03/04 | D2-02/04 | D3-02/04 | Luồng dữ liệu/contract khớp, lỗi tìm thấy có bản sửa và test |
-| C — Ngoại lệ và minh chứng | D1-05 | D2-03 | D3-03/05 | Chạy lặp, lỗi và trạng thái có bằng chứng đúng tình huống |
+| B — Luồng cơ bản và KT1–KT3 | D1-02/03 | D2-02/04 | D3-02/04/05 (KT1–KT3) | Luồng/contract khớp; hai lượt KT3 giữ nguyên nguồn/đích và đã được xác minh trước khi đổi nguồn |
+| C — KT4 và ngoại lệ | D1-04/05 | D2-02/03 | D3-03/05 (KT4, ngoại lệ) | Sau KT3 mới đổi nguồn cho KT4; cập nhật/xung đột, lỗi và trạng thái có bằng chứng đúng tình huống |
 | D — Bàn giao | D1-06 | D2-05/06 | D3-06 | Báo cáo/gói nộp, máy khác chạy được và cả ba bảo vệ được |
 
 Bài kiểm thử MySQL tự động đã được chuẩn bị; mỗi người vẫn phải hiểu và thực hiện phần nghiệm thu của mình. Migration đã có, không còn là công việc phải tạo từ đầu.
@@ -99,5 +99,6 @@ Người 2 hợp nhất báo cáo; Người 1 vẽ phần dữ liệu, Người 
 | Ngày | Mã việc/ca và thay đổi | Lý do/phần bị ảnh hưởng | Người giao → nhận | Xác nhận |
 |---|---|---|---|---|
 | 01/12/2026 | Bổ sung KT1–KT4, kiểm tra chéo, bàn giao và sổ minh chứng; giữ D1/D2/D3 và phạm vi hiện tại | Tiếp thu điểm phù hợp từ kế hoạch nhóm trưởng; chỉ cập nhật tài liệu | Vai trò chưa đổi | Cần cả nhóm đọc, gán tên và thống nhất lịch |
+| 01/12/2026 | Rà soát trước bàn giao; xếp KT3 hoàn tất ở mốc B, KT4 ở mốc C | Tránh đổi nguồn cho D1-04 trước khi chốt hai lượt KT3; cập nhật kiểm chứng và hướng dẫn Git | Vai trò chưa đổi | Chưa điền tên/hạn nộp; không tự đánh dấu ca nghiệm thu đạt |
 
 Các lần sau thêm dòng, không ghi đè lịch sử. Đổi chính sách phải ghi ví dụ bị ảnh hưởng và cập nhật mapping, dataset/đáp án, mã, tests, API/README trước khi nghiệm thu lại.

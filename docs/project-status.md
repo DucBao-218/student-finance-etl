@@ -2,7 +2,9 @@
 
 Mốc bàn giao nền chung: 30/11/2026. Đây là trạng thái của mã trong repository, không phải xác nhận cả nhóm đã hoàn thành bài tập lớn.
 
-Ngày 01/12/2026: cập nhật kế hoạch theo điểm phù hợp từ tài liệu nhóm trưởng, thêm KT1–KT4, xác minh độc lập, sổ minh chứng và nhật ký đổi phân công. Lần cập nhật này chỉ sửa tài liệu, không chạy lại ETL hoặc đổi mã/dataset/schema.
+Ngày 01/12/2026: đợt kết hợp kế hoạch nhóm trưởng thêm KT1–KT4, xác minh độc lập, sổ minh chứng và nhật ký đổi phân công; đợt đó chỉ sửa tài liệu. Sau đó đã rà soát bàn giao và chạy lại kiểm tra cục bộ: 21 bài đạt, 1 bỏ qua. Mã nghiệp vụ/dataset/schema giữ nguyên. Bộ MySQL 31 bài đạt là kết quả 30/11; chưa chạy lại 01/12 vì Docker Engine không hoạt động. Chi tiết và giới hạn ở verification.md.
+
+Repository hiện có nhánh main và remote origin; chưa kiểm tra quyền clone của từng thành viên. [Ghi chú bàn giao](handoff.md) nêu việc chốt bản giao và bước khởi động của nhóm.
 
 ## Đã có, không cần viết lại từ đầu
 
