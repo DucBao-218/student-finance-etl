@@ -31,6 +31,7 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 - [Sổ minh chứng và bàn giao](evidence-register.md): trạng thái, hai run_id khi chạy lại, mẫu phiếu và xác nhận độc lập.
 - [Kết quả kiểm tra nền](verification.md): kết quả đã chạy, giới hạn chưa kiểm chứng.
 - [Báo cáo bàn giao Member 1](reports/member-1.md): phần Bảo đã triển khai, ERD, HTTP/MySQL thật, kết quả đo và phần chờ Nam/Nguyên xác minh.
+- [Báo cáo Member 3](reports/member-3.md): giao diện, Results API, kiểm tra đối chiếu theo run_id, kết quả SQLite cục bộ và phần trình duyệt/MySQL còn chờ.
 - [Đáp án bộ mẫu](../data/expected/README.md): lý do 49 sinh viên, 54 giao dịch và 17 dòng loại.
 - [Checklist yêu cầu](requirements-checklist.md): đối chiếu việc bàn giao với đề gốc.
 - [Bối cảnh ban đầu](project-context.md): lịch sử phân tích, không phải danh sách việc hiện tại.

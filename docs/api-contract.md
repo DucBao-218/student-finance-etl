@@ -20,11 +20,13 @@ Request/response models ở `app/api/schemas.py`; trạng thái/hành động �
 | GET | /api/students | Lọc mã bằng `q`, limit 1–500 (mặc định 100) |
 | GET | /api/payments | Lọc chính xác `student_code`, cùng giới hạn |
 
-Lỗi: 404 không thấy tài nguyên; 409 pipeline bận; 413 upload quá dung lượng; 422 cấu trúc/đầu vào sai; 503 lỗi database. Lỗi từng dòng trong ETL được trả trong lịch sử/rejections, không phải HTTP lỗi cho toàn bộ lượt.
+Lỗi: 404 không thấy tài nguyên; 409 pipeline bận hoặc artifacts chưa sẵn sàng; 413 upload quá dung lượng; 422 cấu trúc/đầu vào sai; 503 lỗi database. Lỗi từng dòng trong ETL được trả trong lịch sử/rejections, không phải HTTP lỗi cho toàn bộ lượt.
 
 Frontend lấy trạng thái khoảng 1,5 giây khi có lượt hoạt động. Response 202 chỉ xác nhận đã nhận yêu cầu; completed chỉ xuất hiện khi Load commit. Nếu completed nhưng error có nội dung, hiển thị cảnh báo xuất minh chứng sau commit.
 
 `artifacts_ready=true` khi lượt completed không có lỗi và đủ các tệp Extract/Transform/Load/summary. Có khoảng ngắn sau commit mà completed nhưng artifacts_ready=false: tiếp tục chờ xuất tệp, chưa tải snapshot. Trạng thái nghiệp vụ vẫn đã commit.
+
+Hai endpoint liệt kê/tải artifacts cũng kiểm tra cờ này ở backend. Khi tệp chưa đủ hoặc lượt không có kết quả xuất hoàn chỉnh, API trả `409` với thông báo chờ; không thể đọc một phần artifacts qua giao diện hay gọi trực tiếp endpoint.
 
 Ví dụ response run (các số chỉ minh họa cấu trúc):
 

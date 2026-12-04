@@ -10,6 +10,8 @@ Ngày **04/12/2026**: đã gán đủ ba thành viên: **Lâm Đức Bảo — B
 
 Sau phân công, ngày **04/12/2026** đã triển khai phần kỹ thuật Member 1: sandbox riêng, manifest 120 dòng, đối soát toàn bộ dữ liệu/từng sinh viên, script thu minh chứng HTTP và báo cáo/ERD. Kết quả mới: **30 bài cục bộ đạt, 43 bài trong bộ gồm MySQL đạt**, mỗi bộ 1 skipped. KT1–KT4 và lỗi có run_id thật; Nam/Nguyên chưa xác minh, trình duyệt và cài máy khác còn chờ. Xem [báo cáo Member 1](reports/member-1.md), không hiểu rằng kết quả 30/11/01/12 ở trên là kết quả mới nhất.
 
+Ngày **05/12/2026**: rà soát phần Member 3 và các điểm nối UI–API–ETL. Đã sửa cách ghép bằng chứng để tra cứu theo khóa tuyến tính thay vì quét lặp, giữ chính xác hai số lẻ của tổng tiền dashboard, và giới hạn chiều cao nhật ký. Results API chỉ cho liệt kê/tải artifacts khi run completed và đủ tệp; có test API cho HTTP 409 trước khi sẵn sàng. Đã cập nhật script nghiệm thu MySQL của Member 1 để xử lý 409 artifacts trong ca thất bại. Sau đó bộ Compose MySQL 8.4.13 đạt **47 passed, 1 skipped**; test concurrency MySQL chạy riêng đạt **1 passed, 0 skipped**. Stack cô lập đã được dọn. Walkthrough trình duyệt, acceptance sandbox Member 1 và xác minh độc lập vẫn còn chờ. Báo cáo [Member 3](reports/member-3.md) và [verification](verification.md) ghi chi tiết.
+
 ## Đã có, không cần viết lại từ đầu
 
 | Phần | Vị trí | Việc tiếp theo |
