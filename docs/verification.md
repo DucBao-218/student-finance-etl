@@ -31,6 +31,18 @@ docker compose -p etl-member1-tests -f compose.test.yaml up --build --abort-on-c
 
 Raw và kết quả từng lượt ở evidence/member-1/20261204T025427Z-e5eaf8fa; JSON tuyển chọn trong docs/reports đủ để bắt đầu rà soát qua Git. Cảnh báo deprecation TestClient/httpx còn tồn tại, tests vẫn đạt. Nhận xét người kiểm tra và trình duyệt vẫn ghi riêng trong evidence-register.md.
 
+## Sửa lỗi quyền thư mục pytest ngày 04/12/2026
+
+Log người dùng gửi có 17 tests đạt và 14 lỗi thiết lập fixture do Windows từ chối truy cập `pytest-of-baoan` trong Temp; pytest cũng không ghi được cache cũ. Các lỗi thiết lập này xảy ra trước phần kiểm tra ETL của những bài bị ảnh hưởng.
+
+`scripts.check` hiện tạo temp/cache riêng tại `test-results/check-*` cho từng lượt, không sửa quyền hoặc xóa thư mục cũ. Thư mục này được Git/Docker ignore; CI chỉ tải lên báo cáo XML.
+
+- Chạy lại `python -m scripts.check --junitxml=test-results/check-permissions.xml`: 30 passed, 1 skipped.
+- Chạy cùng lệnh với `PYTEST_DEBUG_TEMPROOT` trỏ đến đường dẫn không tồn tại: 30 passed, 1 skipped; xác nhận không phụ thuộc temp mặc định. Báo cáo ở `test-results/check-temp-isolation.xml`.
+- Kiểm tra compile Python và cú pháp JavaScript đạt. Cảnh báo TestClient/httpx vẫn còn; ca SQLite kiểm tra khóa MySQL vẫn được bỏ qua theo thiết kế.
+
+Đợt sửa này không chạy lại bộ Docker/MySQL hoặc thay đổi dữ liệu demo; các minh chứng MySQL phía trên thuộc lượt Member 1 đã ghi nhận.
+
 ## Lịch sử rà soát nền ngày 01/12/2026
 
 Kiểm tra cục bộ và cấu hình được chạy lại ngày 01/12; kết quả MySQL của bảng lịch sử này thuộc 30/11. Không dùng các số dưới đây thay cho kết quả mới ở đầu tài liệu.

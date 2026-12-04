@@ -105,6 +105,8 @@ uv sync --extra dev --locked
 docker compose config --quiet
 ```
 
+`scripts.check` tạo thư mục tạm và cache riêng cho từng lượt tại `test-results/check-*`, đã được Git ignore. Cách này tránh lỗi quyền Windows với thư mục Temp hoặc `.pytest_cache` cũ; không cần xóa/sửa quyền các thư mục đó. Thư mục của lượt chạy được giữ lại để tra lỗi khi cần.
+
 Kiểm thử cục bộ mặc định dùng SQLite tạm; bài khóa đồng thời được bỏ qua trên SQLite. Để chạy bộ kiểm thử gồm MySQL thật, dùng môi trường riêng không công bố cổng và không dùng volume demo:
 
 ```powershell

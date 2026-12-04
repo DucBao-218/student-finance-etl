@@ -23,7 +23,7 @@ jobs:
         if: always()
         with:
           name: local-test-results
-          path: test-results/
+          path: test-results/*.xml
   mysql:
     runs-on: ubuntu-latest
     steps:
@@ -35,4 +35,4 @@ jobs:
         if: always()
         with:
           name: mysql-test-results
-          path: test-results/
+          path: test-results/*.xml

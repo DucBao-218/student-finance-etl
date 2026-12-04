@@ -36,6 +36,7 @@ Nếu đích đã có dữ liệu khác thì không mặc định số đếm ph
 - Vừa nhận code có thư viện mới: chạy `uv sync --extra dev --locked`, hoặc build lại web Docker.
 - Vừa nhận migration mới: dừng lượt ETL đang chạy, chạy `scripts.init_db` trước khi mở web mới. Không sửa database bằng tay để né lỗi migration.
 - Script kiểm chứng báo 409 kéo dài: có lượt hoạt động hoặc khóa cũ; kiểm tra lịch sử và log. Không tự xóa khóa khi tác vụ thật còn chạy.
+- Test báo WinError 5 ở `pytest-of-...` hoặc `.pytest_cache`: dùng bản mới của `.venv\Scripts\python.exe -m scripts.check`. Lệnh tạo temp/cache riêng ở `test-results/check-*`; không dùng lại thư mục hệ thống bị lỗi và không cần chạy toàn bộ dự án bằng quyền Administrator.
 
 Khi hỏi hỗ trợ, gửi mã việc, lệnh đã chạy, lỗi, run_id và việc bạn mong đợi. Không gửi nội dung `.env` có mật khẩu thật.
 
