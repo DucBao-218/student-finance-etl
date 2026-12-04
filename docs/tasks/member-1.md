@@ -1,8 +1,8 @@
 # Phiếu Người 1 — Dữ liệu, database, Extract và Load
 
-Người nhận: **chưa gán tên**. Đọc [hướng dẫn chung](../getting-started.md) và [trạng thái dự án](../project-status.md) trước.
+Người nhận: **Lâm Đức Bảo — B24DCCC033**, được xác nhận ngày **04/12/2026**. Đọc [hướng dẫn chung](../getting-started.md) và [trạng thái dự án](../project-status.md) trước.
 
-Người kiểm tra chéo chính: **Người 2**. Bạn kiểm tra chéo web/kết quả của Người 3. Mã việc D1-01…D1-06 giữ nguyên; dùng thêm KT1–KT4 để nối công việc với ca và minh chứng.
+Người kiểm tra chéo chính: **Nguyễn Hoài Nam — Người 2, nhóm trưởng**. Bạn kiểm tra chéo web/kết quả của **Dương Văn Nguyên — Người 3**. Mã việc D1-01…D1-06 giữ nguyên; dùng thêm KT1–KT4 để nối công việc với ca và minh chứng.
 
 ## Mục tiêu và phần đã có
 

@@ -2,6 +2,8 @@
 
 Mẫu dùng chung từ 01/12/2026. Chưa điền kết quả thay cho các thành viên. Hướng dẫn thực hiện ở [acceptance-cases.md](acceptance-cases.md); kết quả kiểm thử nền đã có ở [verification.md](verification.md).
 
+Phân công cập nhật 04/12/2026: **Người 1 — Lâm Đức Bảo (B24DCCC033); Người 2 — Nguyễn Hoài Nam (B24DCCC211), nhóm trưởng; Người 3 — Dương Văn Nguyên (B24DCCC219)**. Vai trò xác minh độc lập và trạng thái các ca không đổi.
+
 ## Trạng thái ghi nhận
 
 - **Chưa đạt:** chưa thực hiện hoặc kết quả còn sai; ghi rõ “chưa kiểm thử” nếu chưa chạy.
@@ -14,12 +16,12 @@ Không chuyển sang “đã có minh chứng” chỉ vì có chức năng tron
 
 | Ca | Người thực hiện | Người xác minh | run_id / tệp minh chứng | Trạng thái | Nhận xét / việc còn thiếu |
 |---|---|---|---|---|---|
-| KT1 | Người 1 + 2, chưa gán tên | Người 3, chưa gán tên | Chưa ghi | Chưa đạt | Chưa thu/xác minh hồ sơ KT1 của nhóm |
-| KT2 | Người 2 + 3, chưa gán tên | Người 1, chưa gán tên | Chưa ghi | Chưa đạt | Chưa thu/xác minh hồ sơ KT2 của nhóm |
-| KT3 | Người 1 + 3, chưa gán tên | Người 2, chưa gán tên | Chưa ghi hai run_id | Chưa đạt | Chưa thu/xác minh hồ sơ KT3 của nhóm |
-| KT4a/b/c | Người 1 + 2, chưa gán tên | Người 3, chưa gán tên | Chưa ghi từng run_id | Chưa đạt | Chưa thực hiện chuỗi biến thể đã mô tả |
+| KT1 | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | Chưa ghi | Chưa đạt | Chưa thu/xác minh hồ sơ KT1 của nhóm |
+| KT2 | Nguyễn Hoài Nam + Dương Văn Nguyên | Lâm Đức Bảo | Chưa ghi | Chưa đạt | Chưa thu/xác minh hồ sơ KT2 của nhóm |
+| KT3 | Lâm Đức Bảo + Dương Văn Nguyên | Nguyễn Hoài Nam | Chưa ghi hai run_id | Chưa đạt | Chưa thu/xác minh hồ sơ KT3 của nhóm |
+| KT4a/b/c | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | Chưa ghi từng run_id | Chưa đạt | Chưa thực hiện chuỗi biến thể đã mô tả |
 
-Các trạng thái trên dành cho hồ sơ ca cụ thể; không phủ nhận kết quả kiểm thử tự động đã ghi trong verification.md. Điền tên thật, thời điểm và đường dẫn sau khi đã làm.
+Các trạng thái trên dành cho hồ sơ ca cụ thể; không phủ nhận kết quả kiểm thử tự động đã ghi trong verification.md. Danh sách người thực hiện/xác minh đã được gán; điền thời điểm, đường dẫn và nhận xét sau khi thực hiện.
 
 ## Phiếu một lần thực hiện
 

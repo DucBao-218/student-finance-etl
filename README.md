@@ -10,7 +10,7 @@ Nhóm trưởng nhận mã xem [ghi chú bàn giao](docs/handoff.md) để biế
 
 ## Tiến độ hiện tại
 
-Cập nhật tài liệu: **01/12/2026**. Trạng thái dưới đây dựa trên mã, kết quả kiểm tra và hồ sơ đã ghi trong repository.
+Cập nhật tài liệu: **04/12/2026**. Trạng thái dưới đây dựa trên mã, kết quả kiểm tra và hồ sơ đã ghi trong repository; lần cập nhật 04/12 chỉ chốt phân công, không phải lượt kiểm thử mới.
 
 | Phần việc | Trạng thái ghi nhận |
 |---|---|
@@ -20,7 +20,7 @@ Cập nhật tài liệu: **01/12/2026**. Trạng thái dưới đây dựa trê
 | Kế hoạch kết hợp với nhóm trưởng | Đã cập nhật phân công, kiểm tra chéo, bàn giao và KT1–KT4 ngày 01/12/2026 |
 | Hồ sơ nghiệm thu KT1–KT4 của nhóm | Chưa được điền/xác minh trong [sổ minh chứng](docs/evidence-register.md); các ca mới có kỳ vọng và hướng dẫn thực hiện |
 | Trình duyệt, cài trên máy khác, báo cáo và bảo vệ | Còn cần hoàn thiện/thu minh chứng theo [trạng thái dự án](docs/project-status.md) |
-| Tên người nhận việc, hạn nộp và mốc ghép mã | Chưa điền trong [kế hoạch nhóm](docs/team-plan.md) |
+| Người nhận việc, hạn nộp và mốc ghép mã | Đã gán đủ ba thành viên: Lâm Đức Bảo (Người 1), Nguyễn Hoài Nam — nhóm trưởng (Người 2), Dương Văn Nguyên (Người 3); hạn nộp và mốc ghép mã còn chờ trong [kế hoạch nhóm](docs/team-plan.md) |
 
 Hai số 21 và 31 là hai bộ chạy, không cộng thành số ca độc lập. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời; biến thể MySQL đã đạt ở lượt 30/11. Đợt rà soát bàn giao 01/12 đã chạy lại kiểm tra cục bộ và cấu hình Compose, nhưng chưa có lượt MySQL mới. Các kết quả nền không tự đánh dấu toàn bộ hồ sơ KT1–KT4 là đã hoàn tất.
 
@@ -39,7 +39,7 @@ Hai số 21 và 31 là hai bộ chạy, không cộng thành số ca độc lậ
 
 ## Việc tiếp theo của nhóm
 
-1. Gán tên và lịch thật trong [team-plan](docs/team-plan.md); mỗi người đọc [phiếu công việc](docs/README.md#phiếu-công-việc), tự chạy demo và rà quy tắc dữ liệu.
+1. Cả ba đối chiếu tên/vai trò đã chốt và thống nhất lịch trong [team-plan](docs/team-plan.md). Mỗi người đọc [phiếu công việc](docs/README.md#phiếu-công-việc), tự chạy demo và rà quy tắc dữ liệu.
 2. Thực hiện/xác minh [KT1–KT4](docs/acceptance-cases.md): liên kết/trùng, dòng lỗi, chạy lại và cập nhật/xung đột. Hoàn tất hai lượt KT3 trước khi đổi nguồn cho KT4.
 3. Ghi đúng người thực hiện, người xác minh, run_id, kết quả và nhận xét vào [sổ minh chứng](docs/evidence-register.md); không chỉ lưu ảnh thành công.
 4. Hoàn thiện trải nghiệm trước/sau, thử trình duyệt/máy khác, soạn báo cáo/so sánh giải pháp và diễn tập; đối chiếu [checklist đề](docs/requirements-checklist.md) trước khi nộp.
@@ -161,9 +161,9 @@ artifacts/run_id/  Extract, Transform, Load, summary
 evidence/          Báo cáo kiểm chứng chạy lặp
 ```
 
-- Người 1: `app/db`, `extract.py`, `load.py`, SQL, dataset.
-- Người 2: `transform.py`, `runner.py`, API điều phối và nhật ký.
-- Người 3: `templates`, `static`, API xem/xuất kết quả, UX và kiểm thử thao tác.
+- Người 1 — **Lâm Đức Bảo (B24DCCC033)**: `app/db`, `extract.py`, `load.py`, SQL, dataset.
+- Người 2 — **Nguyễn Hoài Nam (B24DCCC211), nhóm trưởng**: `transform.py`, `runner.py`, API điều phối/nhật ký; tổng hợp tích hợp, báo cáo và chốt bản bàn giao.
+- Người 3 — **Dương Văn Nguyên (B24DCCC219)**: `templates`, `static`, API xem/xuất kết quả, UX và kiểm thử thao tác.
 
 Đọc [docs/team-plan.md](docs/team-plan.md) trước khi chia nhánh. API nguồn nằm ở `app/api/sources.py` (Người 1), API chạy/lịch sử ở `runs.py` (Người 2), API kết quả ở `results.py` (Người 3). Contract và router gốc được phối hợp qua Người 2.
 

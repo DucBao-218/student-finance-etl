@@ -1,8 +1,8 @@
 # Phiếu Người 3 — Giao diện, kết quả và trải nghiệm demo
 
-Người nhận: **chưa gán tên**. Bạn dùng cùng ứng dụng Python, không cần tạo dự án frontend riêng.
+Người nhận: **Dương Văn Nguyên — B24DCCC219**, được xác nhận ngày **04/12/2026**. Bạn dùng cùng ứng dụng Python, không cần tạo dự án frontend riêng.
 
-Người kiểm tra chéo chính: **Người 1**. Bạn kiểm tra chéo Transform/backend của Người 2 qua dữ liệu, API và giao diện; không chỉ chụp ảnh trạng thái thành công.
+Người kiểm tra chéo chính: **Lâm Đức Bảo — Người 1**. Bạn kiểm tra chéo Transform/backend của **Nguyễn Hoài Nam — Người 2, nhóm trưởng** qua dữ liệu, API và giao diện; không chỉ chụp ảnh trạng thái thành công.
 
 ## Mục tiêu và phần đã có
 

@@ -12,7 +12,7 @@ Bạn cần tự chạy được demo, chỉ ra hai nguồn/đích và biết c�
 4. Chọn `data/samples/students.csv`, tải lên, xem nguồn MySQL, chạy ETL.
 5. Mở chi tiết lượt chạy: xem raw, clean, rejected và snapshot đích. Tìm một dòng trùng và một ngày sai; giải thích vì sao bị loại.
 6. Chạy lại cùng CSV, giữ nguyên nguồn/đích. Chạy `scripts.verify_rerun` theo README và đọc báo cáo trong `evidence/`.
-7. Đọc project-status.md, shared-files.md và phiếu vai trò. Ghi tên người nhận việc ở team-plan.md trước khi tách việc.
+7. Đọc project-status.md, shared-files.md và phiếu vai trò. Đối chiếu danh sách đã chốt ở team-plan.md: Bảo — Người 1, Nam — Người 2/nhóm trưởng, Nguyên — Người 3; thống nhất lịch trước khi tách việc.
 8. Chạy kiểm tra nền, sau đó mới tạo nhánh cho nhiệm vụ cụ thể theo CONTRIBUTING.md.
 
 Nếu đích đã có dữ liệu khác thì không mặc định số đếm phải khớp baseline. Không reset database của người khác để làm số liệu khớp. Bộ kiểm thử biệt lập ở `compose.test.yaml` tạo đích mới cho kiểm chứng tự động.

@@ -12,8 +12,8 @@ Clone toàn bộ repository, đọc [docs/README.md](docs/README.md), chạy dem
 
 - Nhánh chung: `main`; mỗi việc dùng nhánh riêng, ví dụ `member-1/d1-03-rerun-evidence`.
 - Một thay đổi nên gắn với một mã việc trong phiếu vai trò.
-- Người 2 tổng hợp; người có phần bị ảnh hưởng đọc và kiểm tra trước khi ghép.
-- Khi chưa được gán tên, dùng vai trò Người 1/2/3 trong bàn giao; không hiểu đó là tên Git bắt buộc.
+- Người 2 — Nguyễn Hoài Nam (B24DCCC211), nhóm trưởng, chủ trì tích hợp, tổng hợp và chốt bản chung; người có phần bị ảnh hưởng đọc và kiểm tra trước khi ghép.
+- Người 1 là Lâm Đức Bảo (B24DCCC033); Người 3 là Dương Văn Nguyên (B24DCCC219). Dùng mã việc/vai trò cùng tên đã chốt trong bàn giao; tên nhánh ví dụ không phải tên tài khoản Git bắt buộc.
 
 Ví dụ khi repository đã có Git:
 

@@ -18,9 +18,9 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 
 ## Phiếu công việc
 
-- [Người 1: Dữ liệu, database, Extract và Load](tasks/member-1.md).
-- [Người 2: Transform, điều phối và backend](tasks/member-2.md).
-- [Người 3: Giao diện, kết quả và trải nghiệm demo](tasks/member-3.md).
+- [Người 1 — Lâm Đức Bảo (B24DCCC033): Dữ liệu, database, Extract và Load](tasks/member-1.md).
+- [Người 2 — Nguyễn Hoài Nam (B24DCCC211), nhóm trưởng: Transform, điều phối, backend và chốt bàn giao](tasks/member-2.md).
+- [Người 3 — Dương Văn Nguyên (B24DCCC219): Giao diện, kết quả và trải nghiệm demo](tasks/member-3.md).
 
 ## Tài liệu tra cứu
 
@@ -37,3 +37,5 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 Đề PDF có ưu tiên cao nhất. Thiết kế đã triển khai và trạng thái hiện tại đọc ở các tài liệu mới; ví dụ trong cuộc trao đổi ban đầu không tự trở thành yêu cầu bắt buộc của giảng viên.
 
 Kế hoạch cập nhật 01/12/2026 đã kết hợp cách phân công/bàn giao và nghiệm thu của nhóm trưởng. Các lựa chọn khác với mã hiện tại được ghi trong team-plan, không tự chuyển đích sang SQLite hay thay đổi chính sách dữ liệu.
+
+Ngày 04/12/2026 đã xác nhận họ tên/MSV và gán đủ ba vai trò theo danh sách trên; lịch còn chờ thống nhất trong team-plan. Kết quả kiểm thử và trạng thái nghiệm thu giữ nguyên cho tới khi có lần thực hiện mới.

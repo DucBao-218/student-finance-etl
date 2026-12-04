@@ -6,6 +6,8 @@ Ngày 01/12/2026: đợt kết hợp kế hoạch nhóm trưởng thêm KT1–KT
 
 Repository hiện có nhánh main và remote origin; chưa kiểm tra quyền clone của từng thành viên. [Ghi chú bàn giao](handoff.md) nêu việc chốt bản giao và bước khởi động của nhóm.
 
+Ngày **04/12/2026**: đã gán đủ ba thành viên: **Lâm Đức Bảo — B24DCCC033 (Người 1); Nguyễn Hoài Nam — B24DCCC211 (Người 2, nhóm trưởng); Dương Văn Nguyên — B24DCCC219 (Người 3)**. Nhóm trưởng phụ trách Transform, điều phối/backend, tổng hợp và chốt bản bàn giao. Lần này chỉ cập nhật phân công/tài liệu, không thay mã hoặc ghi thêm kết quả kiểm thử/nghiệm thu.
+
 ## Đã có, không cần viết lại từ đầu
 
 | Phần | Vị trí | Việc tiếp theo |
@@ -28,7 +30,9 @@ Xem [verification.md](verification.md) để biết số bài và môi trường
 
 ## Công việc cần làm trước khi nộp
 
-- [ ] Gán tên ba người, hạn nộp, mốc ghép mã và người tổng hợp báo cáo.
+- [x] Gán nhóm trưởng vào Người 2, chủ trì tích hợp và tổng hợp/chốt bản bàn giao.
+- [x] Xác nhận họ tên, mã sinh viên và vai trò của cả ba thành viên.
+- [ ] Thống nhất hạn nộp và mốc ghép mã.
 - [ ] Cả ba tự chạy demo và giải thích ít nhất một dòng sai/trùng.
 - [ ] Xác nhận các mặc định trong data-rules.md phù hợp phạm vi nhóm chọn.
 - [ ] Lưu minh chứng hai lượt qua HTTP/web thật, không reset giữa hai lượt.

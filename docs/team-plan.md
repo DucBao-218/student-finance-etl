@@ -4,6 +4,8 @@ Bắt đầu tại [mục lục tài liệu](README.md). Khung đã có nhiều 
 
 Cập nhật 01/12/2026: kết hợp cách nghiệm thu, kiểm tra chéo và bàn giao từ kế hoạch của nhóm trưởng. Giữ web, MySQL đích, dataset 120 dòng và chính sách phiên bản hiện có. Đây là cập nhật kế hoạch; không đánh dấu các ca demo mới là đã chạy.
 
+Chốt phân công ngày **04/12/2026**: **Nguyễn Hoài Nam — B24DCCC211** là nhóm trưởng, nhận vai trò Người 2; **Lâm Đức Bảo — B24DCCC033** nhận Người 1; **Dương Văn Nguyên — B24DCCC219** nhận Người 3. Nhóm trưởng phụ trách Transform, điều phối/backend và tổng hợp tích hợp, báo cáo, bản bàn giao cuối.
+
 ## Nguyên tắc chia việc
 
 - Mỗi người có phần mã, tài liệu, thao tác demo và phần kiểm tra chéo cụ thể. Ghi đóng góp theo đầu ra và minh chứng thực tế, không chỉ theo số đầu việc.
@@ -13,11 +15,11 @@ Cập nhật 01/12/2026: kết hợp cách nghiệm thu, kiểm tra chéo và b�
 
 ## Gán người và mốc thật
 
-| Vai trò | Tên thành viên | Phụ trách chính | Phiếu công việc |
-|---|---|---|---|
-| Người 1 | Chưa gán | Dữ liệu, DB, Extract/Load, môi trường | [D1-01 đến D1-06](tasks/member-1.md) |
-| Người 2 | Chưa gán | Transform, runner, API điều phối, tổng hợp | [D2-01 đến D2-06](tasks/member-2.md) |
-| Người 3 | Chưa gán | Web, API kết quả, trải nghiệm và demo | [D3-01 đến D3-06](tasks/member-3.md) |
+| Vai trò | Họ tên | Mã sinh viên | Phụ trách chính | Phiếu công việc |
+|---|---|---|---|---|
+| Người 1 | Lâm Đức Bảo | B24DCCC033 | Dữ liệu, DB, Extract/Load, môi trường | [D1-01 đến D1-06](tasks/member-1.md) |
+| Người 2 — Nhóm trưởng | Nguyễn Hoài Nam | B24DCCC211 | Transform, runner, API điều phối, tổng hợp và chốt bản bàn giao | [D2-01 đến D2-06](tasks/member-2.md) |
+| Người 3 | Dương Văn Nguyên | B24DCCC219 | Web, API kết quả, trải nghiệm và demo | [D3-01 đến D3-06](tasks/member-3.md) |
 
 Hạn nộp: **chưa có**. Mốc ghép lần đầu: **chưa có**. Mốc chốt mã và diễn tập: **chưa có**. Cả nhóm điền trước khi triển khai phần tiếp theo; không tự coi lịch 14 ngày trong bối cảnh cũ là hạn thật.
 
@@ -75,9 +77,13 @@ run_id hiện thuộc metadata database và đường dẫn artifacts; raw recor
 
 Người 2 hợp nhất báo cáo; Người 1 vẽ phần dữ liệu, Người 2 ghép sơ đồ kiến trúc tổng thể với luồng web/API của Người 3. Cả ba tập giải thích toàn bộ luồng và ít nhất một lỗi; không chỉ học thuộc phần riêng.
 
+Nhóm trưởng chốt bản chung sau khi các phần được bàn giao và kiểm tra chéo: rà kết quả kiểm thử/minh chứng, tổng hợp việc còn thiếu, duyệt README/báo cáo và xác nhận bản mã nộp. Người 3 vẫn kiểm tra chéo phần kỹ thuật của Người 2; vai trò nhóm trưởng không thay thế xác minh độc lập. Các thành viên vẫn chịu trách nhiệm phần mã và nội dung báo cáo của mình.
+
 ## Công việc chung không được bỏ sót
 
-- [ ] Gán tên, lịch, người tổng hợp và quy cách nộp thật.
+- [x] Gán nhóm trưởng vào Người 2, chủ trì tích hợp và tổng hợp/chốt bản bàn giao.
+- [x] Xác nhận họ tên, mã sinh viên và vai trò của cả ba thành viên.
+- [ ] Thống nhất lịch và quy cách nộp thật.
 - [ ] Mỗi người viết phần báo cáo mình phụ trách; Người 2 hợp nhất.
 - [ ] Phần lý thuyết và so sánh có nguồn chính thức, nhận xét phù hợp dự án.
 - [ ] Chọn minh chứng có nguồn/run_id và phân biệt kỳ vọng với kết quả đo.
@@ -100,5 +106,7 @@ Người 2 hợp nhất báo cáo; Người 1 vẽ phần dữ liệu, Người 
 |---|---|---|---|---|
 | 01/12/2026 | Bổ sung KT1–KT4, kiểm tra chéo, bàn giao và sổ minh chứng; giữ D1/D2/D3 và phạm vi hiện tại | Tiếp thu điểm phù hợp từ kế hoạch nhóm trưởng; chỉ cập nhật tài liệu | Vai trò chưa đổi | Cần cả nhóm đọc, gán tên và thống nhất lịch |
 | 01/12/2026 | Rà soát trước bàn giao; xếp KT3 hoàn tất ở mốc B, KT4 ở mốc C | Tránh đổi nguồn cho D1-04 trước khi chốt hai lượt KT3; cập nhật kiểm chứng và hướng dẫn Git | Vai trò chưa đổi | Chưa điền tên/hạn nộp; không tự đánh dấu ca nghiệm thu đạt |
+| 04/12/2026 | Gán Người 2 và D2-01…D2-06 cho nhóm trưởng; xác định người chốt bản tích hợp/báo cáo/bàn giao | Người dùng xác nhận nhóm trưởng nhận nhiệm vụ 2; giữ nguyên nhiệm vụ Người 1/3 và kiểm tra chéo | Người 2 chưa gán → Nhóm trưởng | Đã xác nhận vai trò; tên thật và lịch còn chờ |
+| 04/12/2026 | Điền họ tên/MSV: Người 1 Lâm Đức Bảo — B24DCCC033; Người 2 Nguyễn Hoài Nam — B24DCCC211; Người 3 Dương Văn Nguyên — B24DCCC219 | Người dùng cung cấp danh sách và xác nhận nhận Người 1; giữ nguyên phạm vi công việc, ca kiểm thử và kiểm tra chéo | Các vai trò đã gán cho thành viên cụ thể | Đã xác nhận danh sách; lịch và minh chứng còn chờ |
 
 Các lần sau thêm dòng, không ghi đè lịch sử. Đổi chính sách phải ghi ví dụ bị ảnh hưởng và cập nhật mapping, dataset/đáp án, mã, tests, API/README trước khi nghiệm thu lại.

@@ -2,6 +2,8 @@
 
 Ngày rà soát: **01/12/2026**. Bản giao dùng để cả nhóm tiếp tục phát triển và nghiệm thu bài tập; không phải xác nhận sản phẩm nộp cuối đã hoàn tất.
 
+Cập nhật phân công **04/12/2026**: **Nguyễn Hoài Nam — B24DCCC211**, nhóm trưởng, nhận **Người 2**; **Lâm Đức Bảo — B24DCCC033** nhận **Người 1**; **Dương Văn Nguyên — B24DCCC219** nhận **Người 3**. Nhóm trưởng phụ trách Transform, điều phối/backend, tích hợp và tổng hợp/chốt bản bàn giao. Kết quả kiểm tra bên dưới vẫn giữ đúng mốc chạy cũ.
+
 ## Phạm vi bản giao
 
 - Luồng thật: CSV sinh viên + MySQL nguồn → Python ETL → MySQL đích, thao tác qua web/API.
@@ -45,10 +47,10 @@ Không gửi `.env` có cấu hình riêng, `.venv`, cache Python, egg-info, dat
 
 ## Buổi làm việc đầu tiên sau nhận mã
 
-1. Nhóm trưởng đọc [mục lục](README.md), [trạng thái](project-status.md) và [phân công](team-plan.md); điền tên, hạn nộp, mốc ghép mã và người xác minh.
+1. Nguyễn Hoài Nam đọc [phiếu Người 2](tasks/member-2.md), [mục lục](README.md), [trạng thái](project-status.md) và [phân công](team-plan.md); cùng Bảo/Nguyên đối chiếu danh sách đã chốt, thống nhất hạn nộp, mốc ghép mã và cách xác minh.
 2. Mỗi người dựng demo theo README, hiểu dataset/quy tắc và chạy kiểm tra nền. Bật Docker trước khi kiểm thử MySQL.
 3. Rà các việc đã có trước khi sửa; mỗi người nhận mã việc trong [phiếu vai trò](README.md#phiếu-công-việc), giữ contract chung và kiểm tra chéo.
 4. Thực hiện KT1/KT2 rồi xác minh KT3 giữ nguyên nguồn/đích; chỉ sau đó tạo biến thể KT4. Ghi [sổ minh chứng](evidence-register.md), không coi việc nhận mã là nghiệm thu xong.
 5. Hoàn thiện giao diện trước/sau, báo cáo/so sánh giải pháp, thử máy khác và diễn tập theo checklist đề.
 
-Các mục chưa gán tên, chưa điền lịch và chưa có minh chứng là công việc nhóm cần bắt đầu; không phải yêu cầu tạo lại toàn bộ nền đã có.
+Các mục chưa điền lịch và chưa có minh chứng là công việc nhóm cần bắt đầu; không phải yêu cầu tạo lại toàn bộ nền đã có. Tên, mã sinh viên và ba vai trò đã được xác nhận.

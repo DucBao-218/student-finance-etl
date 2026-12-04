@@ -2,7 +2,7 @@
 
 Dùng chung nghĩa là mọi phần dựa vào cùng cấu hình/hợp đồng. Tệp chung vẫn được sửa khi cần, nhưng phải có người chịu trách nhiệm và người kiểm tra tác động.
 
-Các vai trò bên dưới chưa gán tên thật. Chủ trì tích hợp là **Người 2**; quyền chỉnh sửa không bị giới hạn bởi bảng này.
+Danh sách đã chốt ngày 04/12/2026: **Người 1 là Lâm Đức Bảo, Người 2 là Nguyễn Hoài Nam (nhóm trưởng), Người 3 là Dương Văn Nguyên**. Mã sinh viên ghi trong [team-plan](team-plan.md). Nhóm trưởng chủ trì tích hợp/chốt bản chung; quyền chỉnh sửa không bị giới hạn bởi bảng này và kiểm tra chéo vẫn thực hiện theo kế hoạch.
 
 ## Bản đồ trách nhiệm
 
