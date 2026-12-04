@@ -8,6 +8,8 @@ Repository hiện có nhánh main và remote origin; chưa kiểm tra quyền cl
 
 Ngày **04/12/2026**: đã gán đủ ba thành viên: **Lâm Đức Bảo — B24DCCC033 (Người 1); Nguyễn Hoài Nam — B24DCCC211 (Người 2, nhóm trưởng); Dương Văn Nguyên — B24DCCC219 (Người 3)**. Nhóm trưởng phụ trách Transform, điều phối/backend, tổng hợp và chốt bản bàn giao. Lần này chỉ cập nhật phân công/tài liệu, không thay mã hoặc ghi thêm kết quả kiểm thử/nghiệm thu.
 
+Sau phân công, ngày **04/12/2026** đã triển khai phần kỹ thuật Member 1: sandbox riêng, manifest 120 dòng, đối soát toàn bộ dữ liệu/từng sinh viên, script thu minh chứng HTTP và báo cáo/ERD. Kết quả mới: **30 bài cục bộ đạt, 43 bài trong bộ gồm MySQL đạt**, mỗi bộ 1 skipped. KT1–KT4 và lỗi có run_id thật; Nam/Nguyên chưa xác minh, trình duyệt và cài máy khác còn chờ. Xem [báo cáo Member 1](reports/member-1.md), không hiểu rằng kết quả 30/11/01/12 ở trên là kết quả mới nhất.
+
 ## Đã có, không cần viết lại từ đầu
 
 | Phần | Vị trí | Việc tiếp theo |
@@ -41,6 +43,8 @@ Xem [verification.md](verification.md) để biết số bài và môi trường
 - [ ] Hoàn thiện đối chiếu trước/sau dễ hiểu, thông báo và thao tác web.
 - [ ] Soạn báo cáo, phần so sánh script/tại chỗ/cloud, nhận xét và tài liệu tham khảo.
 - [ ] Cài trên máy khác, diễn tập bảo vệ và kiểm tra gói nộp.
+
+Phần HTTP tự động của mục hai lượt đã có; phần thao tác web và xác minh độc lập vẫn giữ ô chưa hoàn tất. D1-06 đã có báo cáo/ERD/hướng dẫn, còn chờ người khác dựng trên máy riêng.
 
 ## Phát triển thêm khi có thời gian
 

@@ -1,6 +1,39 @@
 # Kiểm tra nền dùng chung
 
-Rà soát bàn giao gần nhất: **01/12/2026**. Kiểm tra cục bộ và cấu hình được chạy lại trong đợt này; kết quả MySQL dưới đây thuộc lượt **30/11/2026**.
+Thực hiện gần nhất: **04/12/2026**, phần kỹ thuật Member 1 trên nhánh `B24DCCC033-Bao`. Các lượt 30/11 và 01/12 được giữ trong mục lịch sử bên dưới.
+
+## Kết quả Member 1 ngày 04/12/2026
+
+| Kiểm tra | Kết quả |
+|---|---|
+| scripts.check cục bộ | 30 passed, 1 skipped; compile Python và cú pháp JavaScript đạt |
+| Bộ gồm SQLite + MySQL biệt lập | 43 passed, 1 skipped; JUnit ở test-results/pytest.xml |
+| HTTP thật + MySQL 8.4.13 | D1-01, KT1/KT2, KT3, KT4a/b/c/d, rollback, lỗi đọc bảng nguồn và 409 cạnh tranh đều đạt kiểm tra máy |
+| Rerun CLI độc lập | Đạt; có per_student trước/sau, FK và so toàn bộ bản ghi theo khóa; tổng hai lượt 16.312.345 ở trạng thái sau KT4 |
+| Nguồn chỉ đọc | UPDATE WHERE 1=0 bằng etl_reader bị MySQL từ chối; ETL không sửa nguồn |
+| Lỗi mất kết nối nguồn | Test MySQL kết nối cổng không có server: failed ở Extract, dữ liệu đích cũ không đổi |
+| Kiểm tra chéo Nam/Nguyên | Chờ xác minh; không điền xác nhận thay thành viên |
+| Trình duyệt và cài máy khác | Chưa thực hiện trong phần Member 1 |
+
+[Báo cáo](reports/member-1.md), [JSON minh chứng](reports/member-1-evidence.json), [schema/môi trường](reports/member-1-environment.json), [rerun](reports/member-1-rerun.json). Thực thi là tự động qua HTTP/MySQL thật; không ghi là ba thành viên đã cùng thao tác. Các con số 30/43 là hai bộ khác nhau, không cộng lại; ca cạnh tranh chỉ skipped ở SQLite.
+
+Stack `etl-member1-bao` dùng compose.member1.yaml, cổng 18033/33033, volume riêng; demo nhóm được giữ nguyên. Lỗi đọc bảng nguồn qua HTTP được tạo bằng tạm đổi tên bảng, khác với ca cổng mất kết nối ở pytest. Lỗi rollback được tạo bằng trigger MySQL, không thêm endpoint lỗi vào sản phẩm.
+
+Lệnh mới đã chạy:
+
+```text
+python -m scripts.check --junitxml=test-results/member1-local.xml
+docker compose -p etl-member1-bao -f compose.member1.yaml up --build -d
+python -m scripts.member1_acceptance
+python -m scripts.verify_rerun --base-url http://127.0.0.1:18033
+docker compose -p etl-member1-tests -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests
+```
+
+Raw và kết quả từng lượt ở evidence/member-1/20261204T025427Z-e5eaf8fa; JSON tuyển chọn trong docs/reports đủ để bắt đầu rà soát qua Git. Cảnh báo deprecation TestClient/httpx còn tồn tại, tests vẫn đạt. Nhận xét người kiểm tra và trình duyệt vẫn ghi riêng trong evidence-register.md.
+
+## Lịch sử rà soát nền ngày 01/12/2026
+
+Kiểm tra cục bộ và cấu hình được chạy lại ngày 01/12; kết quả MySQL của bảng lịch sử này thuộc 30/11. Không dùng các số dưới đây thay cho kết quả mới ở đầu tài liệu.
 
 | Kiểm tra | Kết quả |
 |---|---|

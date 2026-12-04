@@ -3,6 +3,8 @@
 Đây là đáp án thiết kế trước khi chạy ETL, không được tạo từ đầu ra của pipeline.
 Các dòng dưới tính theo **số bản ghi CSV, có header là dòng 1** (dataset không có ô xuống dòng).
 
+[record-outcomes.csv](record-outcomes.csv) kê độc lập đủ **120 dòng nguồn**: source_row, khóa nghiệp vụ, bước/kết quả dự kiến, mã lỗi và dòng liên quan. Danh sách được lập từ đặc tả fixture, không sinh bằng hàm Transform/Load. Các dòng accepted chỉ thực thể đủ điều kiện nạp; hành động inserted/unchanged còn phụ thuộc trạng thái đích của từng lượt. Script Member 1 và test đối chiếu cả vị trí/mã lỗi, không chỉ số đếm.
+
 | Dòng CSV | Tình huống | Kết quả |
 |---|---|---|
 | 2–51 | 50 sinh viên ban đầu | Giữ, trừ SV004 được thay bằng phiên bản mới và SV049 có xung đột |

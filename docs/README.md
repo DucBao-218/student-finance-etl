@@ -30,6 +30,7 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 - [Bốn ca KT1–KT4](acceptance-cases.md): cách thực hiện, kỳ vọng theo dataset hiện tại và người xác minh; hoàn tất KT3 trước biến thể KT4.
 - [Sổ minh chứng và bàn giao](evidence-register.md): trạng thái, hai run_id khi chạy lại, mẫu phiếu và xác nhận độc lập.
 - [Kết quả kiểm tra nền](verification.md): kết quả đã chạy, giới hạn chưa kiểm chứng.
+- [Báo cáo bàn giao Member 1](reports/member-1.md): phần Bảo đã triển khai, ERD, HTTP/MySQL thật, kết quả đo và phần chờ Nam/Nguyên xác minh.
 - [Đáp án bộ mẫu](../data/expected/README.md): lý do 49 sinh viên, 54 giao dịch và 17 dòng loại.
 - [Checklist yêu cầu](requirements-checklist.md): đối chiếu việc bàn giao với đề gốc.
 - [Bối cảnh ban đầu](project-context.md): lịch sử phân tích, không phải danh sách việc hiện tại.
@@ -39,3 +40,5 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 Kế hoạch cập nhật 01/12/2026 đã kết hợp cách phân công/bàn giao và nghiệm thu của nhóm trưởng. Các lựa chọn khác với mã hiện tại được ghi trong team-plan, không tự chuyển đích sang SQLite hay thay đổi chính sách dữ liệu.
 
 Ngày 04/12/2026 đã xác nhận họ tên/MSV và gán đủ ba vai trò theo danh sách trên; lịch còn chờ thống nhất trong team-plan. Kết quả kiểm thử và trạng thái nghiệm thu giữ nguyên cho tới khi có lần thực hiện mới.
+
+Sau phân công, phần kỹ thuật Member 1 đã có kết quả thực hiện ngày 04/12/2026: 30/43 bài kiểm thử đạt và hồ sơ HTTP/MySQL ở docs/reports. Kết quả máy chưa thay thế thao tác trình duyệt, máy khác hay xác nhận độc lập của các thành viên.

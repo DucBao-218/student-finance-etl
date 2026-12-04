@@ -10,19 +10,20 @@ Nhóm trưởng nhận mã xem [ghi chú bàn giao](docs/handoff.md) để biế
 
 ## Tiến độ hiện tại
 
-Cập nhật tài liệu: **04/12/2026**. Trạng thái dưới đây dựa trên mã, kết quả kiểm tra và hồ sơ đã ghi trong repository; lần cập nhật 04/12 chỉ chốt phân công, không phải lượt kiểm thử mới.
+Cập nhật: **04/12/2026**, sau khi thực hiện phần kỹ thuật Member 1 trên nhánh `B24DCCC033-Bao`. Trạng thái dựa trên mã, kết quả kiểm tra và hồ sơ đã lưu; xác minh của thành viên khác được ghi riêng.
 
 | Phần việc | Trạng thái ghi nhận |
 |---|---|
 | Nền dùng chung và luồng web → API → ETL → MySQL | Đã có mã thực thi, dữ liệu mẫu, migration và lưu kết quả từng bước |
-| Kiểm tra cục bộ ngày 01/12/2026 | 21 bài đạt, 1 bỏ qua; Python và cú pháp JavaScript đạt |
-| Kiểm tra MySQL gần nhất ngày 30/11/2026 | Bộ gồm SQLite + MySQL biệt lập: 31 bài đạt, 1 bỏ qua; chưa chạy lại ngày 01/12 vì Docker Engine không hoạt động. Chi tiết trong [verification](docs/verification.md) |
+| Kiểm tra cục bộ ngày 04/12/2026 | 30 bài đạt, 1 bỏ qua; Python và cú pháp JavaScript đạt |
+| Kiểm tra MySQL ngày 04/12/2026 | Bộ gồm SQLite + MySQL biệt lập: 43 bài đạt, 1 bỏ qua. Chi tiết trong [verification](docs/verification.md) |
 | Kế hoạch kết hợp với nhóm trưởng | Đã cập nhật phân công, kiểm tra chéo, bàn giao và KT1–KT4 ngày 01/12/2026 |
-| Hồ sơ nghiệm thu KT1–KT4 của nhóm | Chưa được điền/xác minh trong [sổ minh chứng](docs/evidence-register.md); các ca mới có kỳ vọng và hướng dẫn thực hiện |
+| Phần kỹ thuật Member 1 | Có sandbox, đối soát từng sinh viên, đáp án từng dòng, ERD/báo cáo và [minh chứng HTTP/MySQL](docs/reports/member-1.md) |
+| Hồ sơ nghiệm thu KT1–KT4 của nhóm | Đã có kết quả tự động qua HTTP/MySQL trong phần Member 1; [sổ minh chứng](docs/evidence-register.md) còn chờ Nam/Nguyên xác minh và thao tác trình duyệt |
 | Trình duyệt, cài trên máy khác, báo cáo và bảo vệ | Còn cần hoàn thiện/thu minh chứng theo [trạng thái dự án](docs/project-status.md) |
 | Người nhận việc, hạn nộp và mốc ghép mã | Đã gán đủ ba thành viên: Lâm Đức Bảo (Người 1), Nguyễn Hoài Nam — nhóm trưởng (Người 2), Dương Văn Nguyên (Người 3); hạn nộp và mốc ghép mã còn chờ trong [kế hoạch nhóm](docs/team-plan.md) |
 
-Hai số 21 và 31 là hai bộ chạy, không cộng thành số ca độc lập. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời; biến thể MySQL đã đạt ở lượt 30/11. Đợt rà soát bàn giao 01/12 đã chạy lại kiểm tra cục bộ và cấu hình Compose, nhưng chưa có lượt MySQL mới. Các kết quả nền không tự đánh dấu toàn bộ hồ sơ KT1–KT4 là đã hoàn tất.
+Hai số 30 và 43 là hai bộ chạy, không cộng thành số ca độc lập. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời; biến thể MySQL đã đạt. Các ca HTTP/MySQL trong báo cáo Member 1 là minh chứng bổ sung, không cộng vào số bài pytest và không tự đánh dấu toàn bộ nghiệm thu nhóm hoàn tất.
 
 ## Chức năng đã có
 
@@ -123,7 +124,18 @@ uv sync --extra dev --locked
 Lệnh này upload bộ mẫu, chạy ETL hai lần, so sánh bản chụp nguồn, dữ liệu đích, khóa duy nhất và tổng tiền; lưu báo cáo tại `evidence/`. Lệnh không reset database.
 Nó kiểm chứng tính ổn định trên đích hiện tại. Muốn đối chiếu số đếm baseline bên dưới, cần dùng đích mới, chưa có dữ liệu khác.
 
-Khi thực hiện KT3, ghi đúng hai run_id do script tạo; bổ sung đối chiếu từng sinh viên và ảnh web theo [hướng dẫn KT3](docs/acceptance-cases.md#kt3--chạy-lại-trên-cùng-nguồn-và-đích). Script chưa tự tạo hồ sơ đầy đủ cho KT1/KT2/KT4. Mẫu ghi nhận, người xác minh và ba mức trạng thái ở [evidence-register](docs/evidence-register.md).
+Khi thực hiện KT3, ghi đúng hai run_id do script tạo. Báo cáo đã có comparison và tổng/số giao dịch từng sinh viên (kể cả 0 giao dịch), kiểm tra khóa/FK và toàn bộ nội dung theo khóa. Ảnh web/xác minh độc lập vẫn bổ sung theo [hướng dẫn KT3](docs/acceptance-cases.md#kt3--chạy-lại-trên-cùng-nguồn-và-đích). Script chưa tự tạo hồ sơ đầy đủ cho KT1/KT2/KT4. Mẫu ghi nhận và trạng thái ở [evidence-register](docs/evidence-register.md).
+
+### Sandbox và bàn giao của Member 1
+
+Member 1 có môi trường riêng, không dùng database/volume demo: `compose.member1.yaml`, web `http://localhost:18033`, MySQL `127.0.0.1:33033`. Bộ thu minh chứng có lỗi MySQL chủ đích nên chỉ chấp nhận sandbox được đánh marker và đích nghiệp vụ ban đầu rỗng.
+
+```powershell
+docker compose -p etl-member1-bao -f compose.member1.yaml up --build -d
+.venv\Scripts\python.exe -m scripts.member1_acceptance
+```
+
+Đã chạy thành công trong phiên Member 1; lần hoàn tất để lại trạng thái sau KT4, nên không chạy lại toàn bộ collector trên đích đã có dữ liệu. Cách tạo phiên mới và trạng thái phần còn chờ ở [báo cáo Member 1](docs/reports/member-1.md). JSON tuyển chọn trong docs/reports được gửi cùng mã; raw artifacts trong evidence vẫn là tệp sinh ra.
 
 Trên bộ mẫu và đích ban đầu rỗng, đáp án thiết kế là:
 

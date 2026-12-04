@@ -27,6 +27,8 @@ KT1/KT2 dùng baseline; hoàn tất KT3 trước khi tạo biến thể KT4. Kh�
 
 Các bài tích hợp mặc định dùng SQLite tạm. `compose.test.yaml` chạy lại các bài có fixture tích hợp trên MySQL riêng và thêm ca cạnh tranh SELECT FOR UPDATE. Các bài bổ sung kiểm tra migration, schema readiness và restart trong khi xuất minh chứng. Không có số liệu mock thay thế MySQL trong giao diện sản phẩm.
 
+Bổ sung Member 1 ngày 04/12: giữ nguyên raw sau ETL, đối chiếu 120 dòng/17 lỗi với manifest độc lập, conflict/version_only, lỗi kết nối nguồn giữ đích, đối soát từng sinh viên có cả trường hợp 0 giao dịch, phát hiện thay khóa dù số dòng/tổng tiền bằng nhau. Kết quả mới: 30 bài cục bộ và 43 bài trong bộ gồm MySQL đạt, mỗi bộ 1 skipped. Ca HTTP với trigger/khóa bảng được lưu riêng trong reports/member-1-evidence.json, không cộng vào số test pytest.
+
 ## Nghiệm thu bắt buộc trên MySQL thật
 
 | Tình huống | Kỳ vọng | Minh chứng | Chủ trì |

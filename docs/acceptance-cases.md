@@ -4,6 +4,8 @@ Cập nhật 01/12/2026. Tiếp thu KT1–KT4 từ kế hoạch nhóm trưởng,
 
 Tài liệu này mô tả **kỳ vọng và cách thực hiện**, không xác nhận các ca đã được nhóm chạy trên web. Kết quả tự động đã có xem [verification.md](verification.md); ghi kết quả thực hiện và người xác minh ở [evidence-register.md](evidence-register.md).
 
+Ngày 04/12/2026 đã thực hiện các ca bằng HTTP/MySQL thật trong phần Member 1, gồm cả KT4d. [Báo cáo đo được](reports/member-1.md) và [JSON minh chứng](reports/member-1-evidence.json) được lưu riêng; các kỳ vọng dưới đây vẫn là đặc tả, còn trình duyệt và xác minh của từng thành viên chờ bổ sung.
+
 ## Điều kiện chung
 
 - Dùng bản mã/dataset xác định, lưu môi trường, thời điểm, run_id và biến thể nguồn. Tính kỳ vọng trước khi chạy.
@@ -61,7 +63,7 @@ Tài liệu này mô tả **kỳ vọng và cách thực hiện**, không xác n
 .venv\Scripts\python.exe -m scripts.verify_rerun
 ```
 
-Script tạo **hai lượt riêng** và kiểm tra nguồn/snapshot/khóa/tổng tiền toàn cục, không reset đích. Báo cáo tự sinh ở `evidence/rerun-<run_id_luot_2>.json`. Bổ sung đối chiếu theo từng sinh viên và ảnh web để hoàn thiện hồ sơ KT3; không mặc định script đã xuất các báo cáo bổ sung đó.
+Script tạo **hai lượt riêng**, kiểm tra nguồn/snapshot/khóa/FK và tổng tiền toàn cục/từng sinh viên, không reset đích. Báo cáo tự sinh ở `evidence/rerun-<run_id_luot_2>.json` có comparison và hai bảng per_student. Bổ sung ảnh/thao tác web và nhận xét độc lập để hoàn thiện hồ sơ KT3; script không tự chụp ảnh hoặc xác nhận thay người kiểm tra.
 
 **Kỳ vọng baseline:** hai lượt đều 49 sinh viên, 54 giao dịch, tổng 16.310.000 VND; lượt 2 có 103 unchanged và 2 rejected tại Load, không inserted/updated/version_only. Mỗi lượt vẫn có 17 dòng loại; audit được phép thêm lịch sử mới. Riêng SV001 vẫn 2 giao dịch/tổng 520.000 VND.
 

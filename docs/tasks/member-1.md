@@ -4,6 +4,21 @@ Người nhận: **Lâm Đức Bảo — B24DCCC033**, được xác nhận ngà
 
 Người kiểm tra chéo chính: **Nguyễn Hoài Nam — Người 2, nhóm trưởng**. Bạn kiểm tra chéo web/kết quả của **Dương Văn Nguyên — Người 3**. Mã việc D1-01…D1-06 giữ nguyên; dùng thêm KT1–KT4 để nối công việc với ca và minh chứng.
 
+## Tiến độ thực hiện ngày 04/12/2026
+
+Đã có phần triển khai và kiểm chứng máy trên nhánh `B24DCCC033-Bao`. Đọc [báo cáo Member 1](../reports/member-1.md) và [minh chứng tuyển chọn](../reports/member-1-evidence.json) trước khi nhận bàn giao. Các ca được script chạy qua HTTP/MySQL thật; không điền xác nhận thay Nam/Nguyên hoặc coi Bảo đã diễn tập bảo vệ.
+
+| Mã việc | Đầu ra đã thực hiện | Phần còn chờ |
+|---|---|---|
+| D1-01 | Sandbox riêng, schema/PK/FK, quyền nguồn SELECT, health và migration lặp giữ dữ liệu | Nam rà/xác nhận |
+| D1-02 | Đáp án độc lập đủ 120 dòng, đúng 17 vị trí/lý do loại, số đếm và tổng tiền | Kiểm tra chéo KT1/KT2 theo phân công |
+| D1-03 | Hai lượt HTTP trên cùng nguồn/đích; so snapshot, FK và tổng tiền từng sinh viên; báo cáo rerun | Nam xác minh KT3; Nguyên bổ sung ảnh/thao tác trình duyệt |
+| D1-04 | KT4a/b/c/d: updated, conflict, stale, version_only, giá trị trước/sau theo run_id | Nguyên xác minh độc lập |
+| D1-05 | Lỗi đọc bảng nguồn qua HTTP, test cổng nguồn không kết nối, rollback bằng lỗi MySQL thật và HTTP 409 khi cạnh tranh | Nam rà log/test; không gọi lỗi bảng là lỗi mạng |
+| D1-06 | Báo cáo/ERD, dữ liệu trích, truy vấn SQL, cách tái tạo và hồ sơ bàn giao | Người khác cài trên máy riêng; Bảo tự chạy/giải thích và tập bảo vệ |
+
+Kết quả: 30 bài cục bộ đạt, 1 bỏ qua; bộ gồm SQLite + MySQL có 43 bài đạt, 1 bỏ qua. Tệp raw/clean/actions/snapshot đầy đủ ở evidence; các JSON trong docs/reports được chọn để gửi cùng Git. Việc còn chờ không ngăn bàn giao phần kỹ thuật, nhưng chưa được đánh dấu toàn bộ D1 nghiệm thu xong.
+
 ## Mục tiêu và phần đã có
 
 Bạn đảm bảo đọc đúng hai nguồn, nạp đúng MySQL đích và chứng minh chạy lại không tạo trùng. Đã có schema, migration 0001, seed, Extract, Load, transaction và script kiểm chứng; nhiệm vụ là hiểu, kiểm tra, hoàn thiện và thu minh chứng, không viết lại từ đầu.
@@ -45,8 +60,8 @@ Không sửa trực tiếp migration 0001 đã sử dụng. Nếu phát hiện c
 
 ## Checklist bàn giao và bảo vệ
 
-- [ ] D1-01 đến D1-06 có đầu ra hoặc ghi rõ người/phần còn chờ.
-- [ ] Tests liên quan đạt; minh chứng đặt đúng run_id, không chứa mật khẩu thật.
+- [x] D1-01 đến D1-06 có đầu ra hoặc ghi rõ người/phần còn chờ.
+- [x] Tests liên quan đạt; minh chứng đặt đúng run_id, không chứa mật khẩu thật.
 - [ ] Người nhận kiểm tra đã đối đếm raw, xem các bản sai/trùng còn nguyên và ghi nhận đầu ra nhận được.
 - [ ] Có thể trình diễn SV001 với PAY001/PAY051 và giải thích vì sao tổng 520.000 VND vẫn giữ qua chạy lại.
 - [ ] Giải thích được vì sao thanh toán dùng payment_id, không dùng student_code làm khóa duy nhất.

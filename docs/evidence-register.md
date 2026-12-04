@@ -14,14 +14,16 @@ Không chuyển sang “đã có minh chứng” chỉ vì có chức năng tron
 
 ## Sổ ca nghiệm thu
 
-| Ca | Người thực hiện | Người xác minh | run_id / tệp minh chứng | Trạng thái | Nhận xét / việc còn thiếu |
-|---|---|---|---|---|---|
-| KT1 | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | Chưa ghi | Chưa đạt | Chưa thu/xác minh hồ sơ KT1 của nhóm |
-| KT2 | Nguyễn Hoài Nam + Dương Văn Nguyên | Lâm Đức Bảo | Chưa ghi | Chưa đạt | Chưa thu/xác minh hồ sơ KT2 của nhóm |
-| KT3 | Lâm Đức Bảo + Dương Văn Nguyên | Nguyễn Hoài Nam | Chưa ghi hai run_id | Chưa đạt | Chưa thu/xác minh hồ sơ KT3 của nhóm |
-| KT4a/b/c | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | Chưa ghi từng run_id | Chưa đạt | Chưa thực hiện chuỗi biến thể đã mô tả |
+Ngày 04/12/2026: đã thu minh chứng tự động qua HTTP/MySQL trong phần Member 1, xem [báo cáo](reports/member-1.md), [JSON tổng hợp](reports/member-1-evidence.json) và [rerun độc lập](reports/member-1-rerun.json). Danh sách người trong bảng là phân công của ca; không xác nhận Nam/Nguyên đã trực tiếp thao tác hoặc kiểm tra. Ảnh trình duyệt, máy khác và ký nhận độc lập còn chờ, nên giữ mức “đã làm nhưng thiếu minh chứng”.
 
-Các trạng thái trên dành cho hồ sơ ca cụ thể; không phủ nhận kết quả kiểm thử tự động đã ghi trong verification.md. Danh sách người thực hiện/xác minh đã được gán; điền thời điểm, đường dẫn và nhận xét sau khi thực hiện.
+| Ca | Phụ trách theo kế hoạch | Người xác minh | run_id / tệp minh chứng | Trạng thái | Nhận xét / việc còn thiếu |
+|---|---|---|---|---|---|
+| KT1 | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | 2dc22561-75ca-43fe-8742-e86dec8cba68; reports/member-1-evidence.json | Đã làm nhưng thiếu minh chứng | Kết quả máy đạt; chờ Nguyên xác minh và ảnh web |
+| KT2 | Nguyễn Hoài Nam + Dương Văn Nguyên | Lâm Đức Bảo | Cùng run KT1; reports/member-1-baseline-rejections.json, data/expected/record-outcomes.csv | Đã làm nhưng thiếu minh chứng | Đúng 17 dòng/lý do; cần các thành viên đọc và xác nhận phần việc theo kế hoạch |
+| KT3 | Lâm Đức Bảo + Dương Văn Nguyên | Nguyễn Hoài Nam | 2dc22561-75ca-43fe-8742-e86dec8cba68 → 7f2e4329-1b12-4293-9a99-a37b2452a931 | Đã làm nhưng thiếu minh chứng | Snapshot/tổng theo sinh viên không đổi; chờ Nam xác minh và Nguyên thao tác web |
+| KT4a/b/c/d | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | 1622f9df… / 06986b26… / 83ea3408… / 777de053…; UUID đầy đủ trong reports/member-1-evidence.json | Đã làm nhưng thiếu minh chứng | Máy đã đo đủ cập nhật/xung đột/cũ hơn/version_only; chờ Nguyên xác minh |
+
+Các trạng thái trên dành cho hồ sơ ca cụ thể; không phủ nhận kết quả kiểm thử tự động đã ghi trong verification.md. Mốc thực thi UTC nằm trong JSON tổng hợp (04/12/2026 theo Asia/Bangkok); người xác minh bổ sung ngày và nhận xét của mình sau khi thực hiện, không ký nhận dựa trên tên đã gán.
 
 ## Phiếu một lần thực hiện
 

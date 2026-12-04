@@ -1,0 +1,313 @@
+{
+  "python": "3.13.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "marker": "B24DCCC033-Bao-sandbox",
+  "base_url": "http://127.0.0.1:18033",
+  "databases": {
+    "source": {
+      "name": "finance_source",
+      "mysql_version": "8.4.13",
+      "tables": {
+        "payments_source": {
+          "columns": [
+            {
+              "name": "payment_id",
+              "type": "VARCHAR(40) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "student_code",
+              "type": "VARCHAR(80) COLLATE utf8mb4_unicode_ci",
+              "nullable": true
+            },
+            {
+              "name": "amount",
+              "type": "VARCHAR(80) COLLATE utf8mb4_unicode_ci",
+              "nullable": true
+            },
+            {
+              "name": "payment_date",
+              "type": "VARCHAR(80) COLLATE utf8mb4_unicode_ci",
+              "nullable": true
+            },
+            {
+              "name": "updated_at",
+              "type": "VARCHAR(80) COLLATE utf8mb4_unicode_ci",
+              "nullable": true
+            }
+          ],
+          "primary_key": [
+            "payment_id"
+          ],
+          "foreign_keys": []
+        }
+      }
+    },
+    "target": {
+      "name": "integration_target",
+      "mysql_version": "8.4.13",
+      "tables": {
+        "alembic_version": {
+          "columns": [
+            {
+              "name": "version_num",
+              "type": "VARCHAR(32) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            }
+          ],
+          "primary_key": [
+            "version_num"
+          ],
+          "foreign_keys": []
+        },
+        "etl_load_results": {
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": false
+            },
+            {
+              "name": "run_id",
+              "type": "VARCHAR(36) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "entity",
+              "type": "VARCHAR(20) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "business_key",
+              "type": "VARCHAR(40) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "action",
+              "type": "VARCHAR(30) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            }
+          ],
+          "primary_key": [
+            "id"
+          ],
+          "foreign_keys": [
+            {
+              "name": "etl_load_results_ibfk_1",
+              "constrained_columns": [
+                "run_id"
+              ],
+              "referred_schema": null,
+              "referred_table": "etl_runs",
+              "referred_columns": [
+                "run_id"
+              ],
+              "options": {}
+            }
+          ]
+        },
+        "etl_locks": {
+          "columns": [
+            {
+              "name": "lock_id",
+              "type": "INTEGER",
+              "nullable": false
+            },
+            {
+              "name": "active_run_id",
+              "type": "VARCHAR(36) COLLATE utf8mb4_unicode_ci",
+              "nullable": true
+            }
+          ],
+          "primary_key": [
+            "lock_id"
+          ],
+          "foreign_keys": []
+        },
+        "etl_rejections": {
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": false
+            },
+            {
+              "name": "run_id",
+              "type": "VARCHAR(36) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "source",
+              "type": "VARCHAR(20) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "source_row",
+              "type": "VARCHAR(80) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "raw_data",
+              "type": "JSON",
+              "nullable": false
+            },
+            {
+              "name": "error_code",
+              "type": "VARCHAR(40) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "reason",
+              "type": "TEXT COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            }
+          ],
+          "primary_key": [
+            "id"
+          ],
+          "foreign_keys": [
+            {
+              "name": "etl_rejections_ibfk_1",
+              "constrained_columns": [
+                "run_id"
+              ],
+              "referred_schema": null,
+              "referred_table": "etl_runs",
+              "referred_columns": [
+                "run_id"
+              ],
+              "options": {}
+            }
+          ]
+        },
+        "etl_runs": {
+          "columns": [
+            {
+              "name": "run_id",
+              "type": "VARCHAR(36) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "upload_id",
+              "type": "VARCHAR(36) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "status",
+              "type": "VARCHAR(20) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "current_step",
+              "type": "VARCHAR(20) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "started_at",
+              "type": "DATETIME",
+              "nullable": false
+            },
+            {
+              "name": "finished_at",
+              "type": "DATETIME",
+              "nullable": true
+            },
+            {
+              "name": "stats",
+              "type": "JSON",
+              "nullable": false
+            },
+            {
+              "name": "error",
+              "type": "TEXT COLLATE utf8mb4_unicode_ci",
+              "nullable": true
+            }
+          ],
+          "primary_key": [
+            "run_id"
+          ],
+          "foreign_keys": []
+        },
+        "payments": {
+          "columns": [
+            {
+              "name": "payment_id",
+              "type": "VARCHAR(40) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "student_code",
+              "type": "VARCHAR(20) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "amount",
+              "type": "DECIMAL(15, 2)",
+              "nullable": false
+            },
+            {
+              "name": "payment_date",
+              "type": "DATE",
+              "nullable": false
+            },
+            {
+              "name": "source_updated_at",
+              "type": "DATETIME",
+              "nullable": false
+            }
+          ],
+          "primary_key": [
+            "payment_id"
+          ],
+          "foreign_keys": [
+            {
+              "name": "payments_ibfk_1",
+              "constrained_columns": [
+                "student_code"
+              ],
+              "referred_schema": null,
+              "referred_table": "students",
+              "referred_columns": [
+                "student_code"
+              ],
+              "options": {}
+            }
+          ]
+        },
+        "students": {
+          "columns": [
+            {
+              "name": "student_code",
+              "type": "VARCHAR(20) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "full_name",
+              "type": "VARCHAR(200) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "birth_date",
+              "type": "DATE",
+              "nullable": false
+            },
+            {
+              "name": "email",
+              "type": "VARCHAR(254) COLLATE utf8mb4_unicode_ci",
+              "nullable": false
+            },
+            {
+              "name": "source_updated_at",
+              "type": "DATETIME",
+              "nullable": false
+            }
+          ],
+          "primary_key": [
+            "student_code"
+          ],
+          "foreign_keys": []
+        }
+      }
+    }
+  }
+}

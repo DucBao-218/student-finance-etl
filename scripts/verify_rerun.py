@@ -2,11 +2,11 @@
 import argparse
 import json
 import time
-from decimal import Decimal
 from pathlib import Path
 
 import httpx
 
+from app.etl.reconcile import compare_snapshots
 
 def response_json(response):
     response.raise_for_status()
@@ -51,13 +51,17 @@ def main():
             prefix = f"/api/runs/{run_id}/artifacts"
             snapshots.append(response_json(client.get(f"{prefix}/load/target_snapshot.json")))
             sources.append([response_json(client.get(f"{prefix}/extract/{entity}_raw.json")) for entity in ("students", "payments")])
-        checks = {"sources_unchanged": sources[0] == sources[1], "target_unchanged": snapshots[0] == snapshots[1]}
-        for entity, key in (("students", "student_code"), ("payments", "payment_id")):
-            checks[f"unique_{entity}"] = all(len({row[key] for row in snapshot[entity]}) == len(snapshot[entity]) for snapshot in snapshots)
-        totals = [sum((Decimal(row["amount"]) for row in s["payments"]), Decimal("0")) for s in snapshots]
-        checks["total_unchanged"] = totals[0] == totals[1]
+        comparison = compare_snapshots(*snapshots)
+        checks = {"sources_unchanged": sources[0] == sources[1],
+                  "target_unchanged": comparison["target_unchanged"],
+                  "per_student_unchanged": comparison["per_student_unchanged"],
+                  "unique_students": True, "unique_payments": True, "valid_foreign_keys": True,
+                  "total_unchanged": comparison["total_before"] == comparison["total_after"]}
+        # compare_snapshots validates unique keys/FKs and raises if they are invalid.
         checks["no_second_run_writes"] = all(runs[1]["stats"]["actions"].get(action, 0) == 0 for action in ("inserted", "updated", "version_only"))
-        report = {"passed": all(checks.values()), "checks": checks, "runs": runs, "totals": list(map(str, totals))}
+        report = {"passed": all(checks.values()), "checks": checks, "runs": runs,
+                  "totals": [comparison["total_before"], comparison["total_after"]],
+                  "comparison": comparison, "independent_review": "pending"}
         output = Path("evidence") / f"rerun-{runs[1]['run_id']}.json"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

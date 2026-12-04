@@ -4,6 +4,8 @@ Ngày rà soát: **01/12/2026**. Bản giao dùng để cả nhóm tiếp tục 
 
 Cập nhật phân công **04/12/2026**: **Nguyễn Hoài Nam — B24DCCC211**, nhóm trưởng, nhận **Người 2**; **Lâm Đức Bảo — B24DCCC033** nhận **Người 1**; **Dương Văn Nguyên — B24DCCC219** nhận **Người 3**. Nhóm trưởng phụ trách Transform, điều phối/backend, tích hợp và tổng hợp/chốt bản bàn giao. Kết quả kiểm tra bên dưới vẫn giữ đúng mốc chạy cũ.
 
+**Bổ sung bàn giao Member 1 ngày 04/12/2026:** đã có [báo cáo/ERD](reports/member-1.md), [minh chứng HTTP/MySQL](reports/member-1-evidence.json), manifest 120 dòng và kiểm thử bổ sung trên nhánh Bảo. Các kết quả cũ trong bảng dưới được giữ làm lịch sử; kết quả mới nhất là 30 bài cục bộ và 43 bài trong bộ MySQL đạt (mỗi bộ 1 skipped), xem verification.md. Nam/Nguyên kiểm tra chéo trước khi chốt nhận.
+
 ## Phạm vi bản giao
 
 - Luồng thật: CSV sinh viên + MySQL nguồn → Python ETL → MySQL đích, thao tác qua web/API.

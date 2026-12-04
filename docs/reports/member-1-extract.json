@@ -1,0 +1,1207 @@
+{
+  "run_id": "2dc22561-75ca-43fe-8742-e86dec8cba68",
+  "students": [
+    {
+      "source_row": "2",
+      "data": {
+        "student_code": "SV001",
+        "full_name": "Sinh viên giả lập 001",
+        "birth_date": "02/01/2004",
+        "email": "sv001@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "3",
+      "data": {
+        "student_code": "SV002",
+        "full_name": "Sinh viên giả lập 002",
+        "birth_date": "03/01/2004",
+        "email": "sv002@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "4",
+      "data": {
+        "student_code": "SV003",
+        "full_name": "Sinh viên giả lập 003",
+        "birth_date": "04/01/2004",
+        "email": "sv003@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "5",
+      "data": {
+        "student_code": "SV004",
+        "full_name": "Sinh viên giả lập 004",
+        "birth_date": "05/01/2004",
+        "email": "sv004@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "6",
+      "data": {
+        "student_code": "SV005",
+        "full_name": "Sinh viên giả lập 005",
+        "birth_date": "06/01/2004",
+        "email": "sv005@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "7",
+      "data": {
+        "student_code": "SV006",
+        "full_name": "Sinh viên giả lập 006",
+        "birth_date": "07/01/2004",
+        "email": "sv006@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "8",
+      "data": {
+        "student_code": "SV007",
+        "full_name": "Sinh viên giả lập 007",
+        "birth_date": "08/01/2004",
+        "email": "sv007@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "9",
+      "data": {
+        "student_code": "SV008",
+        "full_name": "Sinh viên giả lập 008",
+        "birth_date": "09/01/2004",
+        "email": "sv008@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "10",
+      "data": {
+        "student_code": "SV009",
+        "full_name": "Sinh viên giả lập 009",
+        "birth_date": "10/01/2004",
+        "email": "sv009@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "11",
+      "data": {
+        "student_code": "SV010",
+        "full_name": "Sinh viên giả lập 010",
+        "birth_date": "11/01/2004",
+        "email": "sv010@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "12",
+      "data": {
+        "student_code": "SV011",
+        "full_name": "Sinh viên giả lập 011",
+        "birth_date": "12/01/2004",
+        "email": "sv011@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "13",
+      "data": {
+        "student_code": "SV012",
+        "full_name": "Sinh viên giả lập 012",
+        "birth_date": "13/01/2004",
+        "email": "sv012@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "14",
+      "data": {
+        "student_code": "SV013",
+        "full_name": "Sinh viên giả lập 013",
+        "birth_date": "14/01/2004",
+        "email": "sv013@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "15",
+      "data": {
+        "student_code": "SV014",
+        "full_name": "Sinh viên giả lập 014",
+        "birth_date": "15/01/2004",
+        "email": "sv014@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "16",
+      "data": {
+        "student_code": "SV015",
+        "full_name": "Sinh viên giả lập 015",
+        "birth_date": "16/01/2004",
+        "email": "sv015@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "17",
+      "data": {
+        "student_code": "SV016",
+        "full_name": "Sinh viên giả lập 016",
+        "birth_date": "17/01/2004",
+        "email": "sv016@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "18",
+      "data": {
+        "student_code": "SV017",
+        "full_name": "Sinh viên giả lập 017",
+        "birth_date": "18/01/2004",
+        "email": "sv017@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "19",
+      "data": {
+        "student_code": "SV018",
+        "full_name": "Sinh viên giả lập 018",
+        "birth_date": "19/01/2004",
+        "email": "sv018@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "20",
+      "data": {
+        "student_code": "SV019",
+        "full_name": "Sinh viên giả lập 019",
+        "birth_date": "20/01/2004",
+        "email": "sv019@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "21",
+      "data": {
+        "student_code": "SV020",
+        "full_name": "Sinh viên giả lập 020",
+        "birth_date": "21/01/2004",
+        "email": "sv020@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "22",
+      "data": {
+        "student_code": "SV021",
+        "full_name": "Sinh viên giả lập 021",
+        "birth_date": "22/01/2004",
+        "email": "sv021@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "23",
+      "data": {
+        "student_code": "SV022",
+        "full_name": "Sinh viên giả lập 022",
+        "birth_date": "23/01/2004",
+        "email": "sv022@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "24",
+      "data": {
+        "student_code": "SV023",
+        "full_name": "Sinh viên giả lập 023",
+        "birth_date": "24/01/2004",
+        "email": "sv023@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "25",
+      "data": {
+        "student_code": "SV024",
+        "full_name": "Sinh viên giả lập 024",
+        "birth_date": "25/01/2004",
+        "email": "sv024@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "26",
+      "data": {
+        "student_code": "SV025",
+        "full_name": "Sinh viên giả lập 025",
+        "birth_date": "26/01/2004",
+        "email": "sv025@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "27",
+      "data": {
+        "student_code": "SV026",
+        "full_name": "Sinh viên giả lập 026",
+        "birth_date": "27/01/2004",
+        "email": "sv026@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "28",
+      "data": {
+        "student_code": "SV027",
+        "full_name": "Sinh viên giả lập 027",
+        "birth_date": "28/01/2004",
+        "email": "sv027@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "29",
+      "data": {
+        "student_code": "SV028",
+        "full_name": "Sinh viên giả lập 028",
+        "birth_date": "01/01/2004",
+        "email": "sv028@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "30",
+      "data": {
+        "student_code": "SV029",
+        "full_name": "Sinh viên giả lập 029",
+        "birth_date": "02/01/2004",
+        "email": "sv029@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "31",
+      "data": {
+        "student_code": "SV030",
+        "full_name": "Sinh viên giả lập 030",
+        "birth_date": "03/01/2004",
+        "email": "sv030@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "32",
+      "data": {
+        "student_code": "SV031",
+        "full_name": "Sinh viên giả lập 031",
+        "birth_date": "04/01/2004",
+        "email": "sv031@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "33",
+      "data": {
+        "student_code": "SV032",
+        "full_name": "Sinh viên giả lập 032",
+        "birth_date": "05/01/2004",
+        "email": "sv032@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "34",
+      "data": {
+        "student_code": "SV033",
+        "full_name": "Sinh viên giả lập 033",
+        "birth_date": "06/01/2004",
+        "email": "sv033@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "35",
+      "data": {
+        "student_code": "SV034",
+        "full_name": "Sinh viên giả lập 034",
+        "birth_date": "07/01/2004",
+        "email": "sv034@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "36",
+      "data": {
+        "student_code": "SV035",
+        "full_name": "Sinh viên giả lập 035",
+        "birth_date": "08/01/2004",
+        "email": "sv035@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "37",
+      "data": {
+        "student_code": "SV036",
+        "full_name": "Sinh viên giả lập 036",
+        "birth_date": "09/01/2004",
+        "email": "sv036@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "38",
+      "data": {
+        "student_code": "SV037",
+        "full_name": "Sinh viên giả lập 037",
+        "birth_date": "10/01/2004",
+        "email": "sv037@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "39",
+      "data": {
+        "student_code": "SV038",
+        "full_name": "Sinh viên giả lập 038",
+        "birth_date": "11/01/2004",
+        "email": "sv038@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "40",
+      "data": {
+        "student_code": "SV039",
+        "full_name": "Sinh viên giả lập 039",
+        "birth_date": "12/01/2004",
+        "email": "sv039@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "41",
+      "data": {
+        "student_code": "SV040",
+        "full_name": "Sinh viên giả lập 040",
+        "birth_date": "13/01/2004",
+        "email": "sv040@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "42",
+      "data": {
+        "student_code": "SV041",
+        "full_name": "Sinh viên giả lập 041",
+        "birth_date": "14/01/2004",
+        "email": "sv041@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "43",
+      "data": {
+        "student_code": "SV042",
+        "full_name": "Sinh viên giả lập 042",
+        "birth_date": "15/01/2004",
+        "email": "sv042@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "44",
+      "data": {
+        "student_code": "SV043",
+        "full_name": "Sinh viên giả lập 043",
+        "birth_date": "16/01/2004",
+        "email": "sv043@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "45",
+      "data": {
+        "student_code": "SV044",
+        "full_name": "Sinh viên giả lập 044",
+        "birth_date": "17/01/2004",
+        "email": "sv044@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "46",
+      "data": {
+        "student_code": "SV045",
+        "full_name": "Sinh viên giả lập 045",
+        "birth_date": "18/01/2004",
+        "email": "sv045@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "47",
+      "data": {
+        "student_code": "SV046",
+        "full_name": "Sinh viên giả lập 046",
+        "birth_date": "19/01/2004",
+        "email": "sv046@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "48",
+      "data": {
+        "student_code": "SV047",
+        "full_name": "Sinh viên giả lập 047",
+        "birth_date": "20/01/2004",
+        "email": "sv047@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "49",
+      "data": {
+        "student_code": "SV048",
+        "full_name": "Sinh viên giả lập 048",
+        "birth_date": "21/01/2004",
+        "email": "sv048@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "50",
+      "data": {
+        "student_code": "SV049",
+        "full_name": "Sinh viên giả lập 049",
+        "birth_date": "22/01/2004",
+        "email": "sv049@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "51",
+      "data": {
+        "student_code": "SV050",
+        "full_name": "Sinh viên giả lập 050",
+        "birth_date": "23/01/2004",
+        "email": "sv050@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "52",
+      "data": {
+        "student_code": "SV001",
+        "full_name": "Sinh viên giả lập 001",
+        "birth_date": "02/01/2004",
+        "email": "sv001@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "53",
+      "data": {
+        "student_code": " sv002 ",
+        "full_name": " Sinh viên  giả lập 002 ",
+        "birth_date": "03/01/2004",
+        "email": "sv002@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "54",
+      "data": {
+        "student_code": "SV051",
+        "full_name": "Sinh viên giả lập 051",
+        "birth_date": "31/02/2004",
+        "email": "sv051@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "55",
+      "data": {
+        "student_code": "",
+        "full_name": "Sinh viên giả lập 052",
+        "birth_date": "25/01/2004",
+        "email": "sv052@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "56",
+      "data": {
+        "student_code": "SV053",
+        "full_name": "Sinh viên giả lập 053",
+        "birth_date": "26/01/2004",
+        "email": "invalid-email",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "57",
+      "data": {
+        "student_code": "SV003",
+        "full_name": "Sinh viên giả lập 003",
+        "birth_date": "04/01/2004",
+        "email": "old@example.test",
+        "updated_at": "2025-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "58",
+      "data": {
+        "student_code": "SV004",
+        "full_name": "Sinh viên giả lập 004",
+        "birth_date": "05/01/2004",
+        "email": "new004@example.test",
+        "updated_at": "2026-02-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "59",
+      "data": {
+        "student_code": "SV049",
+        "full_name": "Tên xung đột",
+        "birth_date": "22/01/2004",
+        "email": "sv049@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "60",
+      "data": {
+        "student_code": "SV054",
+        "full_name": "Sinh viên giả lập 054",
+        "birth_date": "27/01/2004",
+        "email": "sv054@example.test",
+        "updated_at": "2026-01-01"
+      }
+    },
+    {
+      "source_row": "61",
+      "data": {
+        "student_code": "SV055",
+        "full_name": "",
+        "birth_date": "28/01/2004",
+        "email": "sv055@example.test",
+        "updated_at": "2026-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "payments": [
+    {
+      "source_row": "PAY001",
+      "data": {
+        "payment_id": "PAY001",
+        "student_code": " sv001 ",
+        "amount": "10000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY002",
+      "data": {
+        "payment_id": "PAY002",
+        "student_code": " sv002 ",
+        "amount": "20000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY003",
+      "data": {
+        "payment_id": "PAY003",
+        "student_code": " sv003 ",
+        "amount": "30000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY004",
+      "data": {
+        "payment_id": "PAY004",
+        "student_code": " sv004 ",
+        "amount": "40000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY005",
+      "data": {
+        "payment_id": "PAY005",
+        "student_code": " sv005 ",
+        "amount": "50000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY006",
+      "data": {
+        "payment_id": "PAY006",
+        "student_code": " sv006 ",
+        "amount": "60000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY007",
+      "data": {
+        "payment_id": "PAY007",
+        "student_code": " sv007 ",
+        "amount": "70000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY008",
+      "data": {
+        "payment_id": "PAY008",
+        "student_code": " sv008 ",
+        "amount": "80000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY009",
+      "data": {
+        "payment_id": "PAY009",
+        "student_code": " sv009 ",
+        "amount": "90000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY010",
+      "data": {
+        "payment_id": "PAY010",
+        "student_code": " sv010 ",
+        "amount": "-100",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY011",
+      "data": {
+        "payment_id": "PAY011",
+        "student_code": " sv011 ",
+        "amount": "110000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY012",
+      "data": {
+        "payment_id": "PAY012",
+        "student_code": " sv012 ",
+        "amount": "120000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY013",
+      "data": {
+        "payment_id": "PAY013",
+        "student_code": " sv013 ",
+        "amount": "130000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY014",
+      "data": {
+        "payment_id": "PAY014",
+        "student_code": " sv014 ",
+        "amount": "140000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY015",
+      "data": {
+        "payment_id": "PAY015",
+        "student_code": " sv015 ",
+        "amount": "150000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY016",
+      "data": {
+        "payment_id": "PAY016",
+        "student_code": " sv016 ",
+        "amount": "160000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY017",
+      "data": {
+        "payment_id": "PAY017",
+        "student_code": " sv017 ",
+        "amount": "170000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY018",
+      "data": {
+        "payment_id": "PAY018",
+        "student_code": " sv018 ",
+        "amount": "180000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY019",
+      "data": {
+        "payment_id": "PAY019",
+        "student_code": " sv019 ",
+        "amount": "190000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY020",
+      "data": {
+        "payment_id": "PAY020",
+        "student_code": " sv020 ",
+        "amount": "0",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY021",
+      "data": {
+        "payment_id": "PAY021",
+        "student_code": " sv021 ",
+        "amount": "210000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY022",
+      "data": {
+        "payment_id": "PAY022",
+        "student_code": " sv022 ",
+        "amount": "220000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY023",
+      "data": {
+        "payment_id": "PAY023",
+        "student_code": " sv023 ",
+        "amount": "230000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY024",
+      "data": {
+        "payment_id": "PAY024",
+        "student_code": " sv024 ",
+        "amount": "240000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY025",
+      "data": {
+        "payment_id": "PAY025",
+        "student_code": " sv025 ",
+        "amount": "250000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY026",
+      "data": {
+        "payment_id": "PAY026",
+        "student_code": " sv026 ",
+        "amount": "260000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY027",
+      "data": {
+        "payment_id": "PAY027",
+        "student_code": " sv027 ",
+        "amount": "270000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY028",
+      "data": {
+        "payment_id": "PAY028",
+        "student_code": " sv028 ",
+        "amount": "280000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY029",
+      "data": {
+        "payment_id": "PAY029",
+        "student_code": " sv029 ",
+        "amount": "290000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY030",
+      "data": {
+        "payment_id": "PAY030",
+        "student_code": " sv030 ",
+        "amount": "300000",
+        "payment_date": "31/02/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY031",
+      "data": {
+        "payment_id": "PAY031",
+        "student_code": " sv031 ",
+        "amount": "310000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY032",
+      "data": {
+        "payment_id": "PAY032",
+        "student_code": " sv032 ",
+        "amount": "320000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY033",
+      "data": {
+        "payment_id": "PAY033",
+        "student_code": " sv033 ",
+        "amount": "330000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY034",
+      "data": {
+        "payment_id": "PAY034",
+        "student_code": " sv034 ",
+        "amount": "340000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY035",
+      "data": {
+        "payment_id": "PAY035",
+        "student_code": " sv035 ",
+        "amount": "350000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY036",
+      "data": {
+        "payment_id": "PAY036",
+        "student_code": " sv036 ",
+        "amount": "360000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY037",
+      "data": {
+        "payment_id": "PAY037",
+        "student_code": " sv037 ",
+        "amount": "370000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY038",
+      "data": {
+        "payment_id": "PAY038",
+        "student_code": " sv038 ",
+        "amount": "380000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY039",
+      "data": {
+        "payment_id": "PAY039",
+        "student_code": " sv039 ",
+        "amount": "390000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY040",
+      "data": {
+        "payment_id": "PAY040",
+        "student_code": "SV999",
+        "amount": "400000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY041",
+      "data": {
+        "payment_id": "PAY041",
+        "student_code": " sv041 ",
+        "amount": "410000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY042",
+      "data": {
+        "payment_id": "PAY042",
+        "student_code": " sv042 ",
+        "amount": "420000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY043",
+      "data": {
+        "payment_id": "PAY043",
+        "student_code": " sv043 ",
+        "amount": "430000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY044",
+      "data": {
+        "payment_id": "PAY044",
+        "student_code": " sv044 ",
+        "amount": "440000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY045",
+      "data": {
+        "payment_id": "PAY045",
+        "student_code": " sv045 ",
+        "amount": "450000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY046",
+      "data": {
+        "payment_id": "PAY046",
+        "student_code": " sv046 ",
+        "amount": "460000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY047",
+      "data": {
+        "payment_id": "PAY047",
+        "student_code": " sv047 ",
+        "amount": "470000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY048",
+      "data": {
+        "payment_id": "PAY048",
+        "student_code": " sv048 ",
+        "amount": "480000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY049",
+      "data": {
+        "payment_id": "PAY049",
+        "student_code": " sv049 ",
+        "amount": "490000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY050",
+      "data": {
+        "payment_id": "PAY050",
+        "student_code": " sv050 ",
+        "amount": "not-a-number",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY051",
+      "data": {
+        "payment_id": "PAY051",
+        "student_code": " sv001 ",
+        "amount": "510000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY052",
+      "data": {
+        "payment_id": "PAY052",
+        "student_code": " sv002 ",
+        "amount": "520000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY053",
+      "data": {
+        "payment_id": "PAY053",
+        "student_code": " sv003 ",
+        "amount": "530000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY054",
+      "data": {
+        "payment_id": "PAY054",
+        "student_code": " sv004 ",
+        "amount": "540000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY055",
+      "data": {
+        "payment_id": "PAY055",
+        "student_code": " sv005 ",
+        "amount": "550000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY056",
+      "data": {
+        "payment_id": "PAY056",
+        "student_code": " sv006 ",
+        "amount": "560000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY057",
+      "data": {
+        "payment_id": "PAY057",
+        "student_code": " sv007 ",
+        "amount": "570000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY058",
+      "data": {
+        "payment_id": "PAY058",
+        "student_code": " sv008 ",
+        "amount": "580000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY059",
+      "data": {
+        "payment_id": "PAY059",
+        "student_code": " sv009 ",
+        "amount": "590000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    },
+    {
+      "source_row": "PAY060",
+      "data": {
+        "payment_id": "PAY060",
+        "student_code": " sv010 ",
+        "amount": "600000",
+        "payment_date": "01/03/2026",
+        "updated_at": "2026-03-01T00:00:00Z"
+      }
+    }
+  ]
+}
