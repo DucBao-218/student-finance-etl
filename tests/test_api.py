@@ -1,8 +1,13 @@
 from pathlib import Path
+from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
+from app.contracts import RunStatus, Step
+from app.db.models import ETLRun
+from app.etl.artifacts import REQUIRED_ARTIFACTS, write_json
 from app.main import create_app
+from scripts.member1_acceptance import Acceptance
 
 
 def test_web_upload_run_history_and_download(environment):
@@ -33,6 +38,56 @@ def test_web_upload_run_history_and_download(environment):
         assert client.get("/api/overview").json()["total_amount"] == "16310000.00"
         assert len(client.get("/api/students?q=SV001").json()) == 1
         assert len(client.get("/api/payments?student_code=SV001").json()) == 2
+
+
+def test_artifact_endpoints_wait_until_export_is_ready(environment):
+    settings, db = environment
+    run_id = str(uuid4())
+    with TestClient(create_app(settings, db)) as client:
+        with db.sessions.begin() as session:
+            session.add(ETLRun(
+                run_id=run_id, upload_id=str(uuid4()),
+                status=RunStatus.RUNNING, current_step=Step.LOAD,
+            ))
+
+        listing = client.get(f"/api/runs/{run_id}/artifacts")
+        download = client.get(f"/api/runs/{run_id}/artifacts/summary.json")
+        assert listing.status_code == 409
+        assert download.status_code == 409
+        assert "chưa sẵn sàng" in listing.json()["detail"]
+
+        with db.sessions.begin() as session:
+            run = session.get(ETLRun, run_id)
+            run.status = RunStatus.COMPLETED
+        assert client.get(f"/api/runs/{run_id}/artifacts").status_code == 409
+        assert client.get(f"/api/runs/{run_id}/artifacts/summary.json").status_code == 409
+
+        root = settings.artifacts_dir / run_id
+        for name in REQUIRED_ARTIFACTS:
+            write_json(root, name, {})
+
+        ready = client.get(f"/api/runs/{run_id}/artifacts")
+        assert ready.status_code == 200
+        assert len(ready.json()) == len(REQUIRED_ARTIFACTS)
+        assert client.get(f"/api/runs/{run_id}/artifacts/summary.json").status_code == 200
+
+
+def test_member1_acceptance_collector_records_blocked_artifacts(environment, tmp_path):
+    _, db = environment
+    run_id = str(uuid4())
+    with TestClient(create_app(*environment)) as client:
+        with db.sessions.begin() as session:
+            session.add(ETLRun(
+                run_id=run_id, upload_id=str(uuid4()),
+                status=RunStatus.FAILED, current_step=Step.EXTRACT,
+            ))
+
+        captured = Acceptance(client, {"target": db.target}, tmp_path, timeout=2).capture(run_id, successful=False)
+
+    assert captured["artifact_listing_status"] == 409
+    assert captured["artifact_download_status"] == 409
+    assert captured["artifacts"] == {}
+    assert captured["artifacts_unavailable"]
 
 
 def test_upload_size_and_missing_file(environment):

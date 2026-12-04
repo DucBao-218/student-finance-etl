@@ -44,15 +44,19 @@ def actions(run_id: UUID, request: Request):
 @router.get("/runs/{run_id}/artifacts")
 def list_artifacts(run_id: UUID, request: Request):
     with request.app.state.db.sessions() as session:
-        find_run(session, run_id)
+        run = find_run(session, run_id)
+        if not serialize_run(run, request.app.state.settings)["artifacts_ready"]:
+            raise HTTPException(409, "Tệp kết quả chưa sẵn sàng cho lượt chạy này.")
     root = request.app.state.settings.artifacts_dir / str(run_id)
-    return [p.relative_to(root).as_posix() for p in sorted(root.rglob("*.json"))] if root.exists() else []
+    return [p.relative_to(root).as_posix() for p in sorted(root.rglob("*.json"))]
 
 
 @router.get("/runs/{run_id}/artifacts/{name:path}")
 def download_artifact(run_id: UUID, name: str, request: Request):
     with request.app.state.db.sessions() as session:
-        find_run(session, run_id)
+        run = find_run(session, run_id)
+        if not serialize_run(run, request.app.state.settings)["artifacts_ready"]:
+            raise HTTPException(409, "Tệp kết quả chưa sẵn sàng cho lượt chạy này.")
     root = (request.app.state.settings.artifacts_dir / str(run_id)).resolve()
     path = (root / name).resolve()
     if not path.is_relative_to(root) or path.suffix != ".json" or not path.is_file():

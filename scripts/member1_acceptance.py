@@ -70,19 +70,36 @@ class Acceptance:
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Failure case did not finish")
                 time.sleep(0.2)
-        files = response_json(self.client.get(f"/api/runs/{run_id}/artifacts"))
         artifacts = {}
-        for name in files:
-            data = response_json(self.client.get(f"/api/runs/{run_id}/artifacts/{name}"))
-            artifacts[name] = data
-            self.save(f"runs/{run_id}/{name}", data)
+        artifact_download_status = None
+        artifact_response = self.client.get(f"/api/runs/{run_id}/artifacts")
+        if successful:
+            files = response_json(artifact_response)
+            for name in files:
+                data = response_json(self.client.get(f"/api/runs/{run_id}/artifacts/{name}"))
+                artifacts[name] = data
+                self.save(f"runs/{run_id}/{name}", data)
+        else:
+            require(artifact_response.status_code == 409,
+                    f"Expected artifacts to be unavailable for failed run {run_id}, got {artifact_response.status_code}")
+            download_response = self.client.get(f"/api/runs/{run_id}/artifacts/summary.json")
+            require(download_response.status_code == 409,
+                    f"Expected artifact download to be blocked for failed run {run_id}, got {download_response.status_code}")
+            artifact_download_status = download_response.status_code
         rejected = response_json(self.client.get(f"/api/runs/{run_id}/rejections"))
         actions = response_json(self.client.get(f"/api/runs/{run_id}/actions"))
-        self.save(f"runs/{run_id}/api.json", {"run": run, "rejections": rejected, "actions": actions})
+        capture = {
+            "run": run, "artifacts": artifacts,
+            "artifact_listing_status": artifact_response.status_code,
+            "artifact_download_status": artifact_download_status,
+            "artifacts_unavailable": artifact_response.json().get("detail") if artifact_response.status_code == 409 else None,
+            "rejections": rejected, "actions": actions,
+        }
+        self.save(f"runs/{run_id}/api.json", capture)
         with self.engines["target"].connect() as connection:
             require(connection.scalar(text("SELECT COUNT(*) FROM etl_runs WHERE run_id=:id"), {"id": run_id}) == 1,
                     "HTTP server and configured target are not the same sandbox")
-        return {"run": run, "artifacts": artifacts, "rejections": rejected, "actions": actions}
+        return capture
 
     def case(self, name, checks, **details):
         passed = all(checks.values())
