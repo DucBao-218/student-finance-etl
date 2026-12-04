@@ -58,10 +58,25 @@
       <div class="section-title"><div><p class="eyebrow">TRUY VẾT</p><h2>Kết quả & lịch sử</h2></div><button id="refresh" type="button" class="secondary">Làm mới dữ liệu</button></div>
       <div class="card"><div id="history" class="table-wrap"><p>Đang tải lịch sử…</p></div></div>
       <article id="run-detail" class="card detail" hidden>
-        <h3 id="detail-title">Chi tiết lượt chạy</h3><p id="detail-status"></p><pre id="run-stats"></pre>
+        <h3 id="detail-title">Chi tiết lượt chạy</h3><p id="detail-status" aria-live="polite"></p><pre id="run-stats" aria-label="Thống kê lượt chạy"></pre>
+        <section class="evidence-section" aria-labelledby="lineage-title">
+          <h3 id="lineage-title">Đối chiếu một bản ghi</h3>
+          <p id="lineage-state" class="muted" aria-live="polite">Chọn lượt đã hoàn tất để xem dữ liệu theo đúng run_id.</p>
+          <label for="lineage-search">Tìm theo mã sinh viên, mã giao dịch hoặc dòng nguồn</label>
+          <input id="lineage-search" type="search" placeholder="Ví dụ: SV001 hoặc PAY001" disabled>
+          <label for="lineage-record">Bản ghi trong lượt này</label>
+          <select id="lineage-record" disabled><option>Chưa có dữ liệu</option></select>
+          <div id="lineage-compare" class="compare-grid" hidden>
+            <section><h4>Nguồn gốc</h4><p id="lineage-source" class="muted"></p><pre id="lineage-raw"></pre></section>
+            <section><h4>Sau chuẩn hóa</h4><pre id="lineage-clean"></pre></section>
+            <section><h4>Trong snapshot đích</h4><pre id="lineage-target"></pre></section>
+          </div>
+          <p id="lineage-outcome" class="lineage-outcome" aria-live="polite"></p>
+        </section>
         <h3>Kết quả từng bước</h3><p class="muted">Chọn tệp để xem bản chụp trước/sau hoặc tải JSON về máy.</p><div id="artifact-links" class="artifact-links"></div>
         <pre id="artifact-preview" hidden></pre>
-        <h3>Bản ghi bị loại</h3><div id="rejections" class="table-wrap"></div>
+        <h3>Hành động nạp</h3><div id="actions" class="table-wrap" role="region" aria-label="Nhật ký hành động nạp"></div>
+        <h3>Bản ghi bị loại</h3><div id="rejections" class="table-wrap" role="region" aria-label="Nhật ký dòng bị loại"></div>
       </article>
     </section>
 
@@ -69,7 +84,7 @@
       <div class="section-title"><div><p class="eyebrow">ĐẦU RA</p><h2>Dữ liệu tổng hợp</h2></div></div>
       <div class="card"><form id="search-form" class="search"><label for="student-search">Tra cứu theo mã sinh viên</label><div><input id="student-search" placeholder="Ví dụ: SV001"><button type="submit" class="secondary">Tra cứu</button></div></form>
         <h3>Sinh viên</h3><div id="students" class="table-wrap"></div><h3>Thanh toán</h3><div id="payments" class="table-wrap"></div>
-        <p class="muted">Hiển thị tối đa 100 bản ghi mỗi bảng. Tra cứu mã để thu hẹp kết quả.</p>
+        <p class="muted">Hiển thị tối đa 100 bản ghi mỗi bảng. Mã sinh viên lọc gần đúng; danh sách thanh toán lọc chính xác theo mã đã nhập.</p>
       </div>
     </section>
     <footer>Student Finance ETL · Khung dự án nhóm 3 thành viên · <a href="/docs">Tài liệu API</a></footer>
