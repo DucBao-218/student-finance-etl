@@ -1,5 +1,19 @@
 # Kiểm tra nền dùng chung
 
+## Rà soát Member 3 ngày 05/12/2026
+
+Đã rà soát giao diện và contract xuyên suốt `app/static/`, `app/templates/`, `app/api/`, `app/etl/` và mô hình DB. Đã chỉnh ghép bằng chứng trong UI để tránh quét lặp theo từng bản ghi, hiển thị tổng tiền với độ chính xác thập phân của API, và giới hạn chiều cao cả bảng actions/rejections. Results API từ chối liệt kê/tải artifacts bằng HTTP 409 khi run chưa completed hoặc chưa đủ tập tệp bắt buộc; test API kiểm tra cả endpoint và collector Member 1 được bổ sung. Rà soát phát hiện script nghiệm thu MySQL của Member 1 chưa tương thích 409 ở các ca lỗi; script đã được cập nhật để lưu trạng thái artifact bị chặn và tiếp tục thu nhật ký DB.
+
+Kiểm tra cục bộ bằng `.venv\Scripts\python.exe -m scripts.check` đạt **32 passed, 1 skipped** trên Python 3.13.12; skip là ca concurrency chạy trên SQLite. Bộ Compose biệt lập với MySQL 8.4.13 đạt **47 passed, 1 skipped**; biến thể concurrency MySQL đã chạy và pass. Chạy riêng `test_mysql_simultaneous_requests_only_create_one_run` với biến thể SQLite bị loại cho kết quả **1 passed, 47 deselected, 0 skipped**. Có một cảnh báo Starlette/httpx deprecation. `node --check app/static/app.js`, parse HTML template và `git diff --check` đạt. Interpreter hệ thống là Python 3.14 và không có dependency dự án; kiểm tra cục bộ dùng virtualenv theo phiên bản dự án. Stack MySQL test đã được dọn. Walkthrough trình duyệt đầy đủ, nghiệm thu acceptance Member 1 trên sandbox đánh dấu riêng và xác minh độc lập của thành viên vẫn còn chờ.
+
+Lệnh MySQL đã chạy:
+
+```powershell
+docker compose -p etl-codex-mysql-verify -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests
+docker compose -p etl-codex-mysql-verify -f compose.test.yaml run --rm tests python -m pytest -q -k "mysql_simultaneous_requests_only_create_one_run and not sqlite"
+docker compose -p etl-codex-mysql-verify -f compose.test.yaml down --volumes
+```
+
 Thực hiện gần nhất: **04/12/2026**, phần kỹ thuật Member 1 trên nhánh `B24DCCC033-Bao`. Các lượt 30/11 và 01/12 được giữ trong mục lịch sử bên dưới.
 
 ## Kết quả Member 1 ngày 04/12/2026

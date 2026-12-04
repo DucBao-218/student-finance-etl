@@ -163,3 +163,7 @@ Lệnh acceptance chỉ chạy khi hai bảng nghiệp vụ đích rỗng và c�
 Truy vấn đọc đích ở [member1_reconciliation.sql](../../sql/member1_reconciliation.sql), bộ kiểm tra chung theo README/CONTRIBUTING. Raw/clean/actions/snapshot đầy đủ được lưu tại đường dẫn evidence trong JSON tổng hợp; tệp ở thư mục sinh ra không tự vào Git. Các JSON tuyển chọn cạnh báo cáo này đủ để bắt đầu rà soát và có hash truy ngược dữ liệu gốc.
 
 Người nhận đối chiếu case/run_id và tạo lại khi cần. Bảo cần tự chạy lại, đọc log và tập giải thích khóa, FK, transaction, phiên bản, hai lượt KT3 trước khi bảo vệ. Công cụ AI hỗ trợ viết mã/kiểm thử/tài liệu; các kết quả máy không thay thế việc thành viên hiểu và xác nhận phần bàn giao.
+
+## Ghi chú tích hợp sau lần chạy 04/12
+
+Ngày 05/12, Results API được siết để trả HTTP 409 khi run chưa hoàn tất hoặc bộ artifacts chưa đủ. Collector trong `scripts/member1_acceptance.py` đã được cập nhật để mong đợi 409 ở các ca ETL thất bại và vẫn lưu nhật ký database; test collector và test concurrency đã pass trong bộ Compose MySQL 8.4.13. Kết quả KT1–KT4 trong báo cáo này được tạo trước thay đổi; cần chạy lại full acceptance sandbox để thu bộ bằng chứng mới.
