@@ -1,0 +1,651 @@
+{
+  "operator": "Codex tren may Nam",
+  "project_stamp": "20261205-145540",
+  "head": "4c27b7c94b948ec595328adffe1e5f6c68290521",
+  "input_csv_sha256": "778a8e2eceeef328c48313b4d051351835cad6f47b78dca0fa682f423d26782e",
+  "collector_root": "evidence\\member-1\\20261205T080123Z-4ab8f57a",
+  "environment": {
+    "docker_desktop": "4.98.0",
+    "engine": "29.9.2",
+    "compose": "5.6.1",
+    "mysql": "8.4.13",
+    "python": "3.13.18",
+    "server_uuid": "cd5d8c1a-f081-11f1-bf19-6e9f3e1587ed",
+    "initial_target": [
+      0,
+      0
+    ],
+    "collector_process_exit": 1,
+    "final_print_error": "UnicodeEncodeError cp1252 after all checks and report save"
+  },
+  "nam_kt3": {
+    "runs": [
+      "1be82d72-7269-48ee-b049-a039bb0fb8e4",
+      "efabe3e7-e1fa-4f4e-a36d-67a50dbbbe47"
+    ],
+    "upload": "374d2e49-f49d-4f2b-bd76-b8e8a8322d7d",
+    "computed_sha256": {
+      "extract/students_raw.json": [
+        "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3",
+        "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3"
+      ],
+      "extract/payments_raw.json": [
+        "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40",
+        "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40"
+      ],
+      "load/target_snapshot.json": [
+        "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911",
+        "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911"
+      ]
+    },
+    "comparison": {
+      "target_unchanged": true,
+      "per_student_unchanged": true,
+      "changes": {
+        "students": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "payments": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        }
+      },
+      "per_student_before": [
+        {
+          "student_code": "SV001",
+          "payment_count": 2,
+          "total_amount": "520000.00"
+        },
+        {
+          "student_code": "SV002",
+          "payment_count": 2,
+          "total_amount": "540000.00"
+        },
+        {
+          "student_code": "SV003",
+          "payment_count": 2,
+          "total_amount": "560000.00"
+        },
+        {
+          "student_code": "SV004",
+          "payment_count": 2,
+          "total_amount": "580000.00"
+        },
+        {
+          "student_code": "SV005",
+          "payment_count": 2,
+          "total_amount": "600000.00"
+        },
+        {
+          "student_code": "SV006",
+          "payment_count": 2,
+          "total_amount": "620000.00"
+        },
+        {
+          "student_code": "SV007",
+          "payment_count": 2,
+          "total_amount": "640000.00"
+        },
+        {
+          "student_code": "SV008",
+          "payment_count": 2,
+          "total_amount": "660000.00"
+        },
+        {
+          "student_code": "SV009",
+          "payment_count": 2,
+          "total_amount": "680000.00"
+        },
+        {
+          "student_code": "SV010",
+          "payment_count": 1,
+          "total_amount": "600000.00"
+        },
+        {
+          "student_code": "SV011",
+          "payment_count": 1,
+          "total_amount": "110000.00"
+        },
+        {
+          "student_code": "SV012",
+          "payment_count": 1,
+          "total_amount": "120000.00"
+        },
+        {
+          "student_code": "SV013",
+          "payment_count": 1,
+          "total_amount": "130000.00"
+        },
+        {
+          "student_code": "SV014",
+          "payment_count": 1,
+          "total_amount": "140000.00"
+        },
+        {
+          "student_code": "SV015",
+          "payment_count": 1,
+          "total_amount": "150000.00"
+        },
+        {
+          "student_code": "SV016",
+          "payment_count": 1,
+          "total_amount": "160000.00"
+        },
+        {
+          "student_code": "SV017",
+          "payment_count": 1,
+          "total_amount": "170000.00"
+        },
+        {
+          "student_code": "SV018",
+          "payment_count": 1,
+          "total_amount": "180000.00"
+        },
+        {
+          "student_code": "SV019",
+          "payment_count": 1,
+          "total_amount": "190000.00"
+        },
+        {
+          "student_code": "SV020",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        },
+        {
+          "student_code": "SV021",
+          "payment_count": 1,
+          "total_amount": "210000.00"
+        },
+        {
+          "student_code": "SV022",
+          "payment_count": 1,
+          "total_amount": "220000.00"
+        },
+        {
+          "student_code": "SV023",
+          "payment_count": 1,
+          "total_amount": "230000.00"
+        },
+        {
+          "student_code": "SV024",
+          "payment_count": 1,
+          "total_amount": "240000.00"
+        },
+        {
+          "student_code": "SV025",
+          "payment_count": 1,
+          "total_amount": "250000.00"
+        },
+        {
+          "student_code": "SV026",
+          "payment_count": 1,
+          "total_amount": "260000.00"
+        },
+        {
+          "student_code": "SV027",
+          "payment_count": 1,
+          "total_amount": "270000.00"
+        },
+        {
+          "student_code": "SV028",
+          "payment_count": 1,
+          "total_amount": "280000.00"
+        },
+        {
+          "student_code": "SV029",
+          "payment_count": 1,
+          "total_amount": "290000.00"
+        },
+        {
+          "student_code": "SV030",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        },
+        {
+          "student_code": "SV031",
+          "payment_count": 1,
+          "total_amount": "310000.00"
+        },
+        {
+          "student_code": "SV032",
+          "payment_count": 1,
+          "total_amount": "320000.00"
+        },
+        {
+          "student_code": "SV033",
+          "payment_count": 1,
+          "total_amount": "330000.00"
+        },
+        {
+          "student_code": "SV034",
+          "payment_count": 1,
+          "total_amount": "340000.00"
+        },
+        {
+          "student_code": "SV035",
+          "payment_count": 1,
+          "total_amount": "350000.00"
+        },
+        {
+          "student_code": "SV036",
+          "payment_count": 1,
+          "total_amount": "360000.00"
+        },
+        {
+          "student_code": "SV037",
+          "payment_count": 1,
+          "total_amount": "370000.00"
+        },
+        {
+          "student_code": "SV038",
+          "payment_count": 1,
+          "total_amount": "380000.00"
+        },
+        {
+          "student_code": "SV039",
+          "payment_count": 1,
+          "total_amount": "390000.00"
+        },
+        {
+          "student_code": "SV040",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        },
+        {
+          "student_code": "SV041",
+          "payment_count": 1,
+          "total_amount": "410000.00"
+        },
+        {
+          "student_code": "SV042",
+          "payment_count": 1,
+          "total_amount": "420000.00"
+        },
+        {
+          "student_code": "SV043",
+          "payment_count": 1,
+          "total_amount": "430000.00"
+        },
+        {
+          "student_code": "SV044",
+          "payment_count": 1,
+          "total_amount": "440000.00"
+        },
+        {
+          "student_code": "SV045",
+          "payment_count": 1,
+          "total_amount": "450000.00"
+        },
+        {
+          "student_code": "SV046",
+          "payment_count": 1,
+          "total_amount": "460000.00"
+        },
+        {
+          "student_code": "SV047",
+          "payment_count": 1,
+          "total_amount": "470000.00"
+        },
+        {
+          "student_code": "SV048",
+          "payment_count": 1,
+          "total_amount": "480000.00"
+        },
+        {
+          "student_code": "SV050",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        }
+      ],
+      "per_student_after": [
+        {
+          "student_code": "SV001",
+          "payment_count": 2,
+          "total_amount": "520000.00"
+        },
+        {
+          "student_code": "SV002",
+          "payment_count": 2,
+          "total_amount": "540000.00"
+        },
+        {
+          "student_code": "SV003",
+          "payment_count": 2,
+          "total_amount": "560000.00"
+        },
+        {
+          "student_code": "SV004",
+          "payment_count": 2,
+          "total_amount": "580000.00"
+        },
+        {
+          "student_code": "SV005",
+          "payment_count": 2,
+          "total_amount": "600000.00"
+        },
+        {
+          "student_code": "SV006",
+          "payment_count": 2,
+          "total_amount": "620000.00"
+        },
+        {
+          "student_code": "SV007",
+          "payment_count": 2,
+          "total_amount": "640000.00"
+        },
+        {
+          "student_code": "SV008",
+          "payment_count": 2,
+          "total_amount": "660000.00"
+        },
+        {
+          "student_code": "SV009",
+          "payment_count": 2,
+          "total_amount": "680000.00"
+        },
+        {
+          "student_code": "SV010",
+          "payment_count": 1,
+          "total_amount": "600000.00"
+        },
+        {
+          "student_code": "SV011",
+          "payment_count": 1,
+          "total_amount": "110000.00"
+        },
+        {
+          "student_code": "SV012",
+          "payment_count": 1,
+          "total_amount": "120000.00"
+        },
+        {
+          "student_code": "SV013",
+          "payment_count": 1,
+          "total_amount": "130000.00"
+        },
+        {
+          "student_code": "SV014",
+          "payment_count": 1,
+          "total_amount": "140000.00"
+        },
+        {
+          "student_code": "SV015",
+          "payment_count": 1,
+          "total_amount": "150000.00"
+        },
+        {
+          "student_code": "SV016",
+          "payment_count": 1,
+          "total_amount": "160000.00"
+        },
+        {
+          "student_code": "SV017",
+          "payment_count": 1,
+          "total_amount": "170000.00"
+        },
+        {
+          "student_code": "SV018",
+          "payment_count": 1,
+          "total_amount": "180000.00"
+        },
+        {
+          "student_code": "SV019",
+          "payment_count": 1,
+          "total_amount": "190000.00"
+        },
+        {
+          "student_code": "SV020",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        },
+        {
+          "student_code": "SV021",
+          "payment_count": 1,
+          "total_amount": "210000.00"
+        },
+        {
+          "student_code": "SV022",
+          "payment_count": 1,
+          "total_amount": "220000.00"
+        },
+        {
+          "student_code": "SV023",
+          "payment_count": 1,
+          "total_amount": "230000.00"
+        },
+        {
+          "student_code": "SV024",
+          "payment_count": 1,
+          "total_amount": "240000.00"
+        },
+        {
+          "student_code": "SV025",
+          "payment_count": 1,
+          "total_amount": "250000.00"
+        },
+        {
+          "student_code": "SV026",
+          "payment_count": 1,
+          "total_amount": "260000.00"
+        },
+        {
+          "student_code": "SV027",
+          "payment_count": 1,
+          "total_amount": "270000.00"
+        },
+        {
+          "student_code": "SV028",
+          "payment_count": 1,
+          "total_amount": "280000.00"
+        },
+        {
+          "student_code": "SV029",
+          "payment_count": 1,
+          "total_amount": "290000.00"
+        },
+        {
+          "student_code": "SV030",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        },
+        {
+          "student_code": "SV031",
+          "payment_count": 1,
+          "total_amount": "310000.00"
+        },
+        {
+          "student_code": "SV032",
+          "payment_count": 1,
+          "total_amount": "320000.00"
+        },
+        {
+          "student_code": "SV033",
+          "payment_count": 1,
+          "total_amount": "330000.00"
+        },
+        {
+          "student_code": "SV034",
+          "payment_count": 1,
+          "total_amount": "340000.00"
+        },
+        {
+          "student_code": "SV035",
+          "payment_count": 1,
+          "total_amount": "350000.00"
+        },
+        {
+          "student_code": "SV036",
+          "payment_count": 1,
+          "total_amount": "360000.00"
+        },
+        {
+          "student_code": "SV037",
+          "payment_count": 1,
+          "total_amount": "370000.00"
+        },
+        {
+          "student_code": "SV038",
+          "payment_count": 1,
+          "total_amount": "380000.00"
+        },
+        {
+          "student_code": "SV039",
+          "payment_count": 1,
+          "total_amount": "390000.00"
+        },
+        {
+          "student_code": "SV040",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        },
+        {
+          "student_code": "SV041",
+          "payment_count": 1,
+          "total_amount": "410000.00"
+        },
+        {
+          "student_code": "SV042",
+          "payment_count": 1,
+          "total_amount": "420000.00"
+        },
+        {
+          "student_code": "SV043",
+          "payment_count": 1,
+          "total_amount": "430000.00"
+        },
+        {
+          "student_code": "SV044",
+          "payment_count": 1,
+          "total_amount": "440000.00"
+        },
+        {
+          "student_code": "SV045",
+          "payment_count": 1,
+          "total_amount": "450000.00"
+        },
+        {
+          "student_code": "SV046",
+          "payment_count": 1,
+          "total_amount": "460000.00"
+        },
+        {
+          "student_code": "SV047",
+          "payment_count": 1,
+          "total_amount": "470000.00"
+        },
+        {
+          "student_code": "SV048",
+          "payment_count": 1,
+          "total_amount": "480000.00"
+        },
+        {
+          "student_code": "SV050",
+          "payment_count": 0,
+          "total_amount": "0.00"
+        }
+      ],
+      "total_before": "16310000.00",
+      "total_after": "16310000.00"
+    },
+    "stats": [
+      {
+        "actions": {
+          "inserted": 103,
+          "rejected": 2
+        },
+        "rejected": 17,
+        "clean_payments": 56,
+        "clean_students": 49,
+        "input_payments": 60,
+        "input_students": 60,
+        "target_payments": 54,
+        "target_students": 49
+      },
+      {
+        "actions": {
+          "rejected": 2,
+          "unchanged": 103
+        },
+        "rejected": 17,
+        "clean_payments": 56,
+        "clean_students": 49,
+        "input_payments": 60,
+        "input_students": 60,
+        "target_payments": 54,
+        "target_students": 49
+      }
+    ],
+    "sv001": [
+      [
+        "PAY001",
+        "10000.00"
+      ],
+      [
+        "PAY051",
+        "510000.00"
+      ]
+    ]
+  },
+  "bao_kt3": {
+    "runs": [
+      "2dc22561-75ca-43fe-8742-e86dec8cba68",
+      "7f2e4329-1b12-4293-9a99-a37b2452a931"
+    ],
+    "reported_sha256": {
+      "2dc22561-75ca-43fe-8742-e86dec8cba68": {
+        "extract/students_raw.json": "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3",
+        "extract/payments_raw.json": "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40",
+        "load/target_snapshot.json": "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911"
+      },
+      "7f2e4329-1b12-4293-9a99-a37b2452a931": {
+        "extract/students_raw.json": "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3",
+        "extract/payments_raw.json": "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40",
+        "load/target_snapshot.json": "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911"
+      }
+    },
+    "requested_original_files": [
+      "evidence/member-1/20261204T025427Z-e5eaf8fa/runs/2dc22561-75ca-43fe-8742-e86dec8cba68/extract/students_raw.json",
+      "evidence/member-1/20261204T025427Z-e5eaf8fa/runs/2dc22561-75ca-43fe-8742-e86dec8cba68/extract/payments_raw.json",
+      "evidence/member-1/20261204T025427Z-e5eaf8fa/runs/2dc22561-75ca-43fe-8742-e86dec8cba68/load/target_snapshot.json",
+      "evidence/member-1/20261204T025427Z-e5eaf8fa/runs/7f2e4329-1b12-4293-9a99-a37b2452a931/extract/students_raw.json",
+      "evidence/member-1/20261204T025427Z-e5eaf8fa/runs/7f2e4329-1b12-4293-9a99-a37b2452a931/extract/payments_raw.json",
+      "evidence/member-1/20261204T025427Z-e5eaf8fa/runs/7f2e4329-1b12-4293-9a99-a37b2452a931/load/target_snapshot.json"
+    ],
+    "independent_review": ""
+  },
+  "nam_independent_review": "",
+  "errors": {
+    "D1-05-rollback": {
+      "run_id": "b7bdda60-4821-4ed9-81b2-ef0f11bed121",
+      "status": "failed",
+      "current_step": "load",
+      "actions": 0,
+      "rejections": 15,
+      "listing": 409,
+      "download": 409
+    },
+    "D1-05-source-unavailable": {
+      "run_id": "3890c21a-4b21-4aa0-907b-1f19b970a843",
+      "status": "failed",
+      "current_step": "extract",
+      "actions": 0,
+      "rejections": 0,
+      "listing": 409,
+      "download": 409
+    }
+  },
+  "busy": 409,
+  "runs": {
+    "KT1-KT2": "1be82d72-7269-48ee-b049-a039bb0fb8e4",
+    "KT4a": "e6b804e8-6edc-44b6-b93d-0c12c2aee470",
+    "KT4b": "a8ed3ce3-6cb2-49ad-b677-d83447a56034",
+    "KT4c": "2837629b-967b-4bfa-a5cb-237428742700",
+    "KT4d-version-only": "3c21b392-d7a9-4d78-8ac6-9470828cd2ac",
+    "D1-05-rollback": "b7bdda60-4821-4ed9-81b2-ef0f11bed121",
+    "D1-05-source-unavailable": "3890c21a-4b21-4aa0-907b-1f19b970a843",
+    "D1-05-concurrency": "84754f0d-4648-45c7-85ea-360ba2c57a32"
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "checkout": "4c27b7c94b948ec595328adffe1e5f6c68290521",
+  "python": "3.13.18",
+  "working_file_sha256": {
+    "docs/data-rules.md": "866d3cd5ce82873819e2253a5488bcf13448290d051cad6269b85b8b33e47ca4",
+    "docs/data-mapping.md": "af63374f5d140531cb97d96de59c969fc7b71420364873a97b2900604d8bc3da",
+    "tests/test_transform.py": "a1afc3913a4268a6363434d95a819288ed7d57421c4ff5444d190a48012f2109",
+    "tests/test_api.py": "0d4d439f115d89143beef401f9fe347ec93b69c850275e5ce6f0982e0584f3bc"
+  },
+  "bao_baseline": {
+    "runs": [
+      "2dc22561-75ca-43fe-8742-e86dec8cba68",
+      "7f2e4329-1b12-4293-9a99-a37b2452a931"
+    ],
+    "raw_counts": {
+      "students": 60,
+      "payments": 60
+    },
+    "rejections_match_manifest": 17,
+    "rejection_codes": {
+      "INVALID_DATE": 2,
+      "INVALID_STUDENT_CODE": 1,
+      "INVALID_EMAIL": 1,
+      "INVALID_VERSION": 1,
+      "INVALID_NAME": 1,
+      "DUPLICATE": 2,
+      "SUPERSEDED": 2,
+      "SOURCE_CONFLICT": 2,
+      "INVALID_AMOUNT": 3,
+      "UNKNOWN_STUDENT": 2
+    },
+    "target_counts": {
+      "students": 49,
+      "payments": 54
+    },
+    "total": "16310000.00",
+    "compared_student_groups": 49,
+    "hash_pairs": {
+      "extract/students_raw.json": [
+        "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3",
+        "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3"
+      ],
+      "extract/payments_raw.json": [
+        "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40",
+        "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40"
+      ],
+      "load/target_snapshot.json": [
+        "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911",
+        "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911"
+      ]
+    },
+    "changes": {
+      "students": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "payments": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "trace": {
+      "students": [
+        {
+          "source_row": "3",
+          "data": {
+            "student_code": "SV002",
+            "full_name": "Sinh viên giả lập 002",
+            "birth_date": "03/01/2004",
+            "email": "sv002@example.test",
+            "updated_at": "2026-01-01T00:00:00Z"
+          }
+        },
+        {
+          "source_row": "53",
+          "data": {
+            "student_code": " sv002 ",
+            "full_name": " Sinh viên  giả lập 002 ",
+            "birth_date": "03/01/2004",
+            "email": "sv002@example.test",
+            "updated_at": "2026-01-01T00:00:00Z"
+          }
+        }
+      ],
+      "payments": [
+        {
+          "source_row": "PAY040",
+          "data": {
+            "payment_id": "PAY040",
+            "student_code": "SV999",
+            "amount": "400000",
+            "payment_date": "01/03/2026",
+            "updated_at": "2026-03-01T00:00:00Z"
+          }
+        },
+        {
+          "source_row": "PAY049",
+          "data": {
+            "payment_id": "PAY049",
+            "student_code": " sv049 ",
+            "amount": "490000",
+            "payment_date": "01/03/2026",
+            "updated_at": "2026-03-01T00:00:00Z"
+          }
+        }
+      ]
+    }
+  },
+  "nam_contract": {
+    "backend": "isolated SQLite / TestClient, queued lock, no source table",
+    "active_run": "8a87fc98-c9fc-4efc-8cb5-c8ce9c453389",
+    "responses": {
+      "missing_upload": [
+        404,
+        {
+          "detail": "Không tìm thấy CSV đã tải lên."
+        }
+      ],
+      "invalid_uuid": [
+        422,
+        {
+          "detail": [
+            {
+              "type": "uuid_parsing",
+              "loc": [
+                "body",
+                "upload_id"
+              ],
+              "msg": "Input should be a valid UUID, invalid character: found `x` at 0",
+              "input": "x",
+              "ctx": {
+                "error": "invalid character: found `x` at 0"
+              }
+            }
+          ]
+        }
+      ],
+      "oversize": [
+        413,
+        {
+          "detail": "CSV vượt quá giới hạn dung lượng."
+        }
+      ],
+      "invalid_csv": [
+        422,
+        {
+          "detail": "CSV thiếu cột: birth_date, email, full_name, student_code, updated_at"
+        }
+      ],
+      "source_table_missing": [
+        503,
+        {
+          "detail": "Database chưa sẵn sàng. Kiểm tra MySQL và khởi tạo schema theo README."
+        }
+      ],
+      "start_busy": [
+        409,
+        {
+          "detail": "Đang có một lượt ETL hoạt động."
+        }
+      ],
+      "artifacts_unready": [
+        409,
+        {
+          "detail": "Tệp kết quả chưa sẵn sàng cho lượt chạy này."
+        }
+      ],
+      "download_unready": [
+        409,
+        {
+          "detail": "Tệp kết quả chưa sẵn sàng cho lượt chạy này."
+        }
+      ]
+    },
+    "openapi": {
+      "/api/health": {
+        "get": [
+          "200"
+        ]
+      },
+      "/api/uploads/students": {
+        "post": [
+          "201",
+          "422"
+        ]
+      },
+      "/api/sources/payments": {
+        "get": [
+          "200"
+        ]
+      },
+      "/api/runs": {
+        "post": [
+          "202",
+          "422"
+        ],
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/runs/{run_id}": {
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/overview": {
+        "get": [
+          "200"
+        ]
+      },
+      "/api/runs/{run_id}/rejections": {
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/runs/{run_id}/actions": {
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/runs/{run_id}/artifacts": {
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/runs/{run_id}/artifacts/{name}": {
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/students": {
+        "get": [
+          "200",
+          "422"
+        ]
+      },
+      "/api/payments": {
+        "get": [
+          "200",
+          "422"
+        ]
+      }
+    }
+  }
+}
