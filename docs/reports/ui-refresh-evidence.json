@@ -1,0 +1,224 @@
+{
+  "recorded_at": "2026-12-05T02:38:21.704953+00:00",
+  "version": {
+    "branch": "B24DCCC033-Bao",
+    "base_commit": "c28f80f",
+    "uncommitted_ui_changes": true,
+    "sha256": {
+      "app/templates/index.html": "78dfc35b96bacce95857f6d8523441f5b2675fb5915d80cb41fb35dea4188269",
+      "app/static/app.css": "81343ac2a86463abc32f660c4a3b8e9236980070b7e4e938afe91dbd1c46f825",
+      "app/static/app.js": "343c80f28b916af96f1f7e6f2df3960bd42309e694eff6bdee73d13880c6f689",
+      "app/static/icons.svg": "51a0f099018b2ab9d00d8b605e8ec0bb9a35620c48fa71509db81dfa184d5cf6",
+      "app/static/LUCIDE-LICENSE.txt": "94610e0469a6fd16ea0d4ab3932e1d40dcaa9fb23b9abd065042928fdef5e821",
+      "pyproject.toml": "6fbba685f199be780e32b9ff1159311f552941de35aa951539cfa590b0d5fe93"
+    },
+    "line_endings": "LF"
+  },
+  "operator": "Automated Playwright on Microsoft Edge headless; no human member sign-off",
+  "library": {
+    "name": "Lucide Static",
+    "version": "0.468.0",
+    "local_icons": 29,
+    "license_file": "app/static/LUCIDE-LICENSE.txt",
+    "runtime_external_requests_required": false
+  },
+  "test_suites": {
+    "local": {
+      "file": "test-results/ui-redesign-local.xml",
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 32
+    },
+    "sqlite_mysql": {
+      "file": "test-results/ui-redesign-mysql.xml",
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 47
+    }
+  },
+  "isolated_sqlite_browser": {
+    "passed": true,
+    "backend": "Isolated SQLite source/target, actual API and ETL; no demo database modified",
+    "firstId": "3e623a06-695a-49a7-a76e-c54d527b8e15",
+    "secondId": "191f7461-fbca-4c65-858b-b4f0e6fb9c9c",
+    "checks": [
+      "Empty state; actual DB health; start disabled without an accepted CSV",
+      "Invalid header is rejected through the real upload API",
+      "Native file input, upload and source preview read 60 real rows each",
+      "Real ETL completed: 120 input rows, 17 rejections",
+      "Field comparison preserves raw whitespace and shows actual normalized/target values",
+      "Rejections tab shows 17 rows and expandable original data",
+      "Keyboard tab navigation; 105 actual Load actions",
+      "Eight real artifacts, JSON preview and snapshot download",
+      "Desktop overview has no document overflow",
+      "Second UI run preserves all 103 business entities",
+      "Refresh restores selected run and the results view",
+      "History search and changing run clears old previews",
+      "Selecting a replacement file invalidates the previously accepted upload",
+      "Actual source-table failure shows the failed step and blocks incomplete artifacts",
+      "Target search returns one student and two distinct payments",
+      "390px overview: no document overflow",
+      "390px results: no document overflow",
+      "390px target: no document overflow",
+      "768px overview: no document overflow",
+      "768px results: no document overflow",
+      "768px target: no document overflow",
+      "No JavaScript page errors or external network requests"
+    ]
+  },
+  "real_mysql_browser": {
+    "passed": true,
+    "backend": "Real MySQL sandbox etl-member1-bao-20261204-103130",
+    "version": "Working tree based on c28f80f; UI changes not committed",
+    "runs": [
+      "e9465ea6-eef7-44e8-9b0a-a45206bc8c68",
+      "885ac0d4-b0e5-4714-b8a4-d26ec7e48637"
+    ],
+    "students": 49,
+    "payments": 54,
+    "total": "16312345.00",
+    "checks": [
+      "Docker runtime serves the redesigned page, local SVG sprite and license",
+      "Native CSV upload, MySQL source preview and two actual browser ETL runs; no business writes",
+      "Old real MySQL failure shows the Load step and unavailable artifacts",
+      "All student/payment business fields match pre-deployment snapshot; total 16312345.00; mobile has no document overflow; no JS errors"
+    ]
+  },
+  "business_snapshot_matches_before_deployment": true,
+  "images_sha256": {
+    "docs/reports/ui-refresh-overview.png": "f734934a943e2222575df0348f1716589565904505eac29a8e4a0af355defa93",
+    "docs/reports/ui-refresh-lineage.png": "283782cf282aa3e5622a344358803529a50110b1e36f7b4ea6223e0af9b0ff09",
+    "docs/reports/ui-refresh-mobile.png": "359fd78223c5a22eac00e1c9700b70e7e339bcb36918b0d69c84c7c7e12c6e36"
+  },
+  "pending": [
+    "Independent member review and manual browser walkthrough",
+    "Two overlapping browser tabs",
+    "Browser refresh during an active ETL run",
+    "Browser warning after artifact export failure following commit",
+    "Full Member 1 acceptance after artifacts API change on a new marked sandbox",
+    "Another physical machine installation"
+  ],
+  "test_artifacts_ignored_by_git": true,
+  "palette_refinement": {
+    "recorded_at": "2026-12-05T02:50:35.911312+00:00",
+    "previous_stylesheet_sha256": "37b7f6f4dd0fe6640b912019c179a68d78c17e9fbd3908d195915cc6f924ef5f",
+    "primary_color": "#1d4ed8",
+    "main_text": "#172033",
+    "secondary_text": "#475569",
+    "larger_table_search_and_comparison_text": true,
+    "computed_contrast_and_layout": {
+      "passed": true,
+      "target_ratio": 4.5,
+      "method": "Computed visible text color against composited ancestor backgrounds; excludes disabled controls; not a complete accessibility audit",
+      "reports": [
+        {
+          "checked": 74,
+          "minimum": 6.14,
+          "failures": [],
+          "width": 1440,
+          "view": "overview"
+        },
+        {
+          "checked": 100,
+          "minimum": 4.55,
+          "failures": [],
+          "width": 1440,
+          "view": "results"
+        },
+        {
+          "checked": 452,
+          "minimum": 6.16,
+          "failures": [],
+          "width": 1440,
+          "view": "target"
+        },
+        {
+          "checked": 60,
+          "minimum": 6.14,
+          "failures": [],
+          "width": 390,
+          "view": "overview"
+        },
+        {
+          "checked": 89,
+          "minimum": 4.55,
+          "failures": [],
+          "width": 390,
+          "view": "results"
+        },
+        {
+          "checked": 443,
+          "minimum": 6.16,
+          "failures": [],
+          "width": 390,
+          "view": "target"
+        }
+      ]
+    },
+    "behavior_suite_note": "Earlier 32/47 behavior suites and ETL runs remain recorded above; this refinement changes CSS only. The latest browser checks are read-only.",
+    "human_sign_off": false
+  },
+  "visual_consistency_refinement": {
+    "recorded_at": "2026-12-05T02:55:30.042908+00:00",
+    "source_icons_same_color_and_background": true,
+    "normalized_values_use_same_color_and_weight_as_other_values": true,
+    "normalization_highlight_hint_removed": false,
+    "read_only_browser_checks": true,
+    "contrast_layout_report": {
+      "passed": true,
+      "target_ratio": 4.5,
+      "method": "Computed visible text color against composited ancestor backgrounds; excludes disabled controls; not a complete accessibility audit",
+      "reports": [
+        {
+          "checked": 74,
+          "minimum": 6.14,
+          "failures": [],
+          "width": 1440,
+          "view": "overview"
+        },
+        {
+          "checked": 100,
+          "minimum": 4.55,
+          "failures": [],
+          "width": 1440,
+          "view": "results"
+        },
+        {
+          "checked": 452,
+          "minimum": 6.16,
+          "failures": [],
+          "width": 1440,
+          "view": "target"
+        },
+        {
+          "checked": 60,
+          "minimum": 6.14,
+          "failures": [],
+          "width": 390,
+          "view": "overview"
+        },
+        {
+          "checked": 89,
+          "minimum": 4.55,
+          "failures": [],
+          "width": 390,
+          "view": "results"
+        },
+        {
+          "checked": 443,
+          "minimum": 6.16,
+          "failures": [],
+          "width": 390,
+          "view": "target"
+        }
+      ]
+    },
+    "normalization_highlight": "Pale blue background and inset indicator; neutral text",
+    "upload_hover_background": "Same pale blue accent",
+    "brand_icon": "User-selected option 4: Lucide combine (data integration)"
+  }
+}

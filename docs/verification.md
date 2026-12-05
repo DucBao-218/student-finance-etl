@@ -1,5 +1,35 @@
 # Kiểm tra nền dùng chung
 
+Mốc cập nhật hồ sơ: **05/12/2026**. Kết quả của từng đợt và máy thực hiện được giữ riêng; không dùng các mục lịch sử bên dưới làm kết quả mới nhất.
+
+## Nâng cấp trải nghiệm web ngày 05/12/2026
+
+Theo yêu cầu người dùng, đã nâng cấp HTML/CSS/JavaScript trên nhánh Bảo: ba khu vực điều hướng, kéo thả CSV, khóa lượt chạy khi chọn tệp mới chưa được kiểm tra, lọc lịch sử đã tải, trạng thái dạng nhãn, lỗi kèm bước dừng, các thẻ kết quả và đối chiếu theo trường. JSON/artifacts vẫn được giữ. Lucide 0.468.0 gồm 28 biểu tượng SVG và giấy phép được lưu cục bộ; package-data đã thêm SVG/giấy phép, không thêm dependency Python hoặc đổi lockfile. Backend ETL, schema và contract API giữ nguyên.
+
+Kết quả mới của đợt này:
+
+- `scripts.check --junitxml=test-results/ui-redesign-local.xml`: **32 passed, 1 skipped**; compile Python/cú pháp JavaScript đạt.
+- `docker compose -p etl-ui-check -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests`: **47 passed, 1 skipped**, exit code 0. Đợt này Docker Engine đã hoạt động; kết quả MySQL trên máy Bảo không còn chỉ dựa vào hồ sơ Nguyên. JUnit được chọn lưu tại `test-results/ui-redesign-mysql.xml`.
+- Edge headless/Playwright: 22 mục kiểm tra trên app/API/ETL thật với SQLite cô lập; gồm trạng thái rỗng, CSV sai/đúng, chuẩn hóa và hai lượt chạy, 17 rejections, 105 actions, 8 artifacts, tải snapshot, đổi lượt/refresh, bàn phím ở thẻ kết quả và lỗi bảng nguồn thật trong database tạm. Không có page error JavaScript hoặc request mạng bên ngoài. Kiểm tra không tràn toàn trang ở 390/768 px và desktop; ảnh đã được xem để chỉnh bố cục.
+- Build lại sandbox MySQL `etl-member1-bao-20261204-103130`, web 18033. Edge thực hiện upload CSV, đọc 60 thanh toán và chạy hai lượt `e9465ea6-eef7-44e8-9b0a-a45206bc8c68` → `885ac0d4-b0e5-4714-b8a4-d26ec7e48637`. Không inserted/updated/version_only; tất cả trường sinh viên/thanh toán khớp snapshot trước deploy, giữ 49/54 và tổng **16.312.345 VND**. Đây là trạng thái sau KT4, không phải baseline mới.
+- Trong browser MySQL, đã mở lại ca lỗi Load cũ và kiểm tra bước lỗi/artifacts bị chặn. Không tạo lỗi mới vào nguồn MySQL. Static SVG/giấy phép được phục vụ thành công từ image cài bằng wheel.
+
+[Minh chứng tuyển chọn](reports/ui-refresh-evidence.json) lưu kết quả và hash mã. Báo cáo/ảnh gốc nằm ở `test-results/ui-browser-report.json`, `test-results/ui-mysql-browser-report.json`, `test-results/ui-mysql-*.png` (Git ignore). Đây là kiểm tra tự động bằng trình duyệt thật, chưa phải thao tác tay hoặc xác nhận độc lập của Nam/Nguyên/Bảo. Chưa chạy lại full collector Member 1 trên đích mới, chưa kiểm chứng đầy đủ hai tab chạy chồng nhau hoặc cảnh báo lỗi xuất tệp sau commit qua browser; các mục này còn chờ.
+
+Tinh chỉnh tiếp theo theo phản hồi người dùng: màu chủ đạo xanh dương, chữ chính/phụ đậm hơn và tăng cỡ chữ bảng/tra cứu/đối chiếu. Edge kiểm tra chỉ đọc trên MySQL ở 1440/390 px cho ba khu vực: không tràn toàn trang, không có page error, các mẫu chữ thông thường đo được đạt mục tiêu 4,5:1 (nhỏ nhất quan sát 4,55:1; không tính disabled, không phải kiểm định accessibility đầy đủ). CSS đang phục vụ khớp SHA-256 nguồn; dữ liệu sinh viên/thanh toán khớp snapshot trước cập nhật. JSON minh chứng và ba ảnh tuyển chọn đã đổi sang bản màu mới. Các bộ nghiệp vụ 32/47 ở trên thuộc lần kiểm tra trước tinh chỉnh CSS, không được ghi thành một lần chạy tests hoặc ETL mới.
+
+Kiểm tra hiển thị cuối còn xác nhận icon CSV/MySQL cùng màu/nền, hover CSV xanh nhạt và highlight giá trị chuẩn hóa bằng nền/vạch trái với chữ trung tính. Các thay đổi cuối gồm CSS và câu chú thích trong JavaScript; không đổi quy tắc chuẩn hóa hoặc ghi thêm ETL. Người dùng đã chốt phần hiển thị, chưa ký nhận thay Nam/Nguyên các ca tích hợp.
+
+Các mục sau đây là lịch sử trước đợt nâng cấp UI; thông tin Docker chưa hoạt động thuộc các lần thử trước, không thay kết quả mới phía trên.
+
+## Rà soát sau gộp vào nhánh Bảo ngày 05/12/2026
+
+Phần mã Member 3 tại `c28f80f` đã được gộp fast-forward vào `B24DCCC033-Bao`; `main` vẫn ở `a066472` tại thời điểm rà soát. Kiểm tra cục bộ sau gộp bằng `python -m scripts.check --junitxml=test-results/bao-member3-local.xml` đạt **32 passed, 1 skipped**, Python compile và cú pháp JavaScript đạt.
+
+Đã thực thi riêng logic JavaScript ghép bằng chứng với artifacts baseline thực tế của lượt `685f80b2-5067-4224-9f5d-3c35814aa602`: đủ 120 dòng, đúng PAY001/PAY051 của SV001 và 17 dòng loại. Kiểm tra nhánh xử lý failed xác nhận hiển thị lỗi/bước và không gọi artifacts bị chặn. Các kiểm tra logic dùng DOM tối giản, không thay thế walkthrough trình duyệt, kiểm tra responsive hoặc xác minh độc lập của thành viên.
+
+Chưa chạy lại bộ MySQL trên máy Bảo sau gộp: Docker Engine không hoạt động, không tìm thấy pipe `dockerDesktopLinuxEngine`. Kết quả **47 passed, 1 skipped** ở mục Member 3 dưới đây là kết quả đã được ghi trong nhánh Nguyên, không phải một lần chạy MySQL mới trên máy Bảo. Full acceptance với API artifacts mới, ảnh trình duyệt và xác minh KT vẫn còn chờ. Đợt đồng bộ tài liệu bàn giao không sửa mã hoặc tạo thêm kết quả kiểm thử nghiệp vụ.
+
 ## Rà soát Member 3 ngày 05/12/2026
 
 Đã rà soát giao diện và contract xuyên suốt `app/static/`, `app/templates/`, `app/api/`, `app/etl/` và mô hình DB. Đã chỉnh ghép bằng chứng trong UI để tránh quét lặp theo từng bản ghi, hiển thị tổng tiền với độ chính xác thập phân của API, và giới hạn chiều cao cả bảng actions/rejections. Results API từ chối liệt kê/tải artifacts bằng HTTP 409 khi run chưa completed hoặc chưa đủ tập tệp bắt buộc; test API kiểm tra cả endpoint và collector Member 1 được bổ sung. Rà soát phát hiện script nghiệm thu MySQL của Member 1 chưa tương thích 409 ở các ca lỗi; script đã được cập nhật để lưu trạng thái artifact bị chặn và tiếp tục thu nhật ký DB.
@@ -14,7 +44,7 @@ docker compose -p etl-codex-mysql-verify -f compose.test.yaml run --rm tests pyt
 docker compose -p etl-codex-mysql-verify -f compose.test.yaml down --volumes
 ```
 
-Thực hiện gần nhất: **04/12/2026**, phần kỹ thuật Member 1 trên nhánh `B24DCCC033-Bao`. Các lượt 30/11 và 01/12 được giữ trong mục lịch sử bên dưới.
+Mốc lịch sử **04/12/2026**: phần kỹ thuật Member 1 trên nhánh `B24DCCC033-Bao`, trước thay đổi Results API của Member 3. Các lượt 30/11 và 01/12 cũng được giữ trong mục lịch sử bên dưới.
 
 ## Kết quả Member 1 ngày 04/12/2026
 

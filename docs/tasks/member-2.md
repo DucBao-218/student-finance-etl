@@ -4,6 +4,16 @@ Người nhận: **Nguyễn Hoài Nam — B24DCCC211, nhóm trưởng**, đượ
 
 Người kiểm tra chéo chính: **Dương Văn Nguyên — Người 3**. Bạn kiểm tra chéo dữ liệu/Extract/Load của **Lâm Đức Bảo — Người 1** và tập hợp sổ minh chứng, không tự xác nhận mọi phần mình viết.
 
+## Đầu vào tiếp nhận ngày 05/12/2026
+
+Đọc [bàn giao bản tích hợp](../handoff.md#người-2-tiếp-nhận-bản-tích-hợp-ngày-05122026) trước khi sửa. Bảo đã gộp mã Member 3 vào nhánh riêng `B24DCCC033-Bao`; nhận đúng nhánh/commit sau khi Bảo commit/push, không mặc định `main` có phần này. Đã có [báo cáo D1](../reports/member-1.md) và [báo cáo D3](../reports/member-3.md); không cần viết lại phần dữ liệu hoặc giao diện từ đầu.
+
+Sau gộp có nâng cấp UX theo yêu cầu người dùng (xem báo cáo D3 mục 13). Kiểm tra cục bộ đạt 32 passed, 1 skipped; bộ gồm MySQL đã chạy lại trên máy Bảo, đạt 47 passed, 1 skipped khi Docker Engine hoạt động. Edge tự động kiểm tra desktop/mobile và hai lượt thật trên sandbox MySQL giữ nguyên dữ liệu; [minh chứng](../reports/ui-refresh-evidence.json) ghi rõ phiên bản làm việc và giới hạn. Các kết quả là đầu vào rà soát, không phải chữ ký nghiệm thu của Nam.
+
+UI cuối đã được người dùng chốt về màu, hover và highlight nền chuẩn hóa; đây là đầu vào nhận việc, không cần thiết kế lại từ đầu. Theo checklist/khởi động ở handoff, dùng môi trường của mình để xác minh. Cổng 18033 và tổng 16.312.345 là sandbox sau KT4 trên máy Bảo; máy mới dùng Compose mặc định ở 8000 và baseline 16.310.000 trên đích rỗng. Nhận cả SVG/giấy phép và các JSON/PNG tuyển chọn cùng mã; dữ liệu MySQL/artifacts cục bộ không đi theo clone.
+
+Ưu tiên D2-01/02 và D2-03/04 trước D2-05/06: rà quy tắc/ca biên, xác nhận trạng thái và contract artifacts, cùng Bảo chạy full acceptance mới rồi phối hợp Nguyên hoàn tất kiểm thử web/KT. Results API trả 409 cả khi artifacts không sẵn sàng, khác 409 khi bắt đầu lượt đang bận. Collector D1 đã đổi theo contract, cần kiểm tra trên sandbox mới; không reset giữa hai lượt KT3. Nguyên vẫn phụ trách thao tác/ảnh D3 và sửa lỗi giao diện, Bảo hỗ trợ dữ liệu/DB và kiểm tra chéo D3; Nam điều phối và tổng hợp.
+
 ## Mục tiêu và phần đã có
 
 Bạn đảm bảo quy tắc dữ liệu rõ ràng, ETL nối đúng các bước, lịch sử chính xác và API có hợp đồng ổn định. Đã có Transform, runner, API, response models, trạng thái, nhật ký và khóa; không cần tạo một backend khác.

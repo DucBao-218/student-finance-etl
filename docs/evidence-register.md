@@ -16,6 +16,10 @@ Không chuyển sang “đã có minh chứng” chỉ vì có chức năng tron
 
 Ngày 04/12/2026: đã thu minh chứng tự động qua HTTP/MySQL trong phần Member 1, xem [báo cáo](reports/member-1.md), [JSON tổng hợp](reports/member-1-evidence.json) và [rerun độc lập](reports/member-1-rerun.json). Danh sách người trong bảng là phân công của ca; không xác nhận Nam/Nguyên đã trực tiếp thao tác hoặc kiểm tra. Ảnh trình duyệt, máy khác và ký nhận độc lập còn chờ, nên giữ mức “đã làm nhưng thiếu minh chứng”.
 
+Ngày **05/12/2026**, phần Member 3 được gộp vào nhánh riêng Bảo để bàn giao Nam. Kết quả triển khai/test được ghi ở [báo cáo D3](reports/member-3.md) và [verification](verification.md); không thay các run_id KT trong bảng hoặc tự chuyển trạng thái nghiệm thu. Bản API mới chặn artifacts của lượt failed/chưa đủ tệp; khi chạy lại ca lỗi, ghi mã HTTP 409 cùng nhật ký DB/log và phiên bản mã. Nguyên bổ sung ảnh/thao tác bản UI mới; Nam và Bảo xác minh đúng phần đã phân công. Minh chứng sinh ở evidence không tự đi theo Git, cần chọn và gửi kèm đúng phiên bản.
+
+Cùng ngày, sau nâng cấp UX đã có Edge tự động và ảnh desktop/mobile, bộ cục bộ 32/1 và MySQL 47/1 chạy trên máy Bảo. Cặp browser MySQL `e9465ea6-eef7-44e8-9b0a-a45206bc8c68` → `885ac0d4-b0e5-4714-b8a4-d26ec7e48637` giữ nguyên dữ liệu ở trạng thái sau KT4. [JSON tuyển chọn](reports/ui-refresh-evidence.json) ghi scope/phiên bản làm việc; đây không phải baseline mới, full acceptance hoặc xác nhận độc lập. Giữ nguyên trạng thái các ca bên dưới tới khi người được giao xác minh thực hiện.
+
 | Ca | Phụ trách theo kế hoạch | Người xác minh | run_id / tệp minh chứng | Trạng thái | Nhận xét / việc còn thiếu |
 |---|---|---|---|---|---|
 | KT1 | Lâm Đức Bảo + Nguyễn Hoài Nam | Dương Văn Nguyên | 2dc22561-75ca-43fe-8742-e86dec8cba68; reports/member-1-evidence.json | Đã làm nhưng thiếu minh chứng | Kết quả máy đạt; chờ Nguyên xác minh và ảnh web |

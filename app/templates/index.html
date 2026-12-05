@@ -1,93 +1,95 @@
+{% macro icon(name, extra='') -%}
+<svg class="icon {{ extra }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="{{ url_for('static', path='/icons.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}
 <!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Finance · ETL Workspace</title>
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Student Finance · Không gian dữ liệu</title>
   <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
   <script src="{{ url_for('static', path='/app.js') }}" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
   <aside class="sidebar">
-    <a class="brand" href="#overview"><span class="brand-mark">SF</span><span>Student Finance<small>ETL WORKSPACE</small></span></a>
-    <nav aria-label="Điều hướng chính">
-      <a href="#overview">Tổng quan</a><a href="#sources">Nguồn dữ liệu</a>
-      <a href="#pipeline">Chạy ETL</a><a href="#results">Kết quả & lịch sử</a>
-      <a href="#target">Dữ liệu tổng hợp</a>
+    <a class="brand" href="#overview" aria-label="Student Finance, trang đồng bộ"><span class="brand-mark">{{ icon('combine') }}</span><span>Student Finance<small>Không gian dữ liệu</small></span></a>
+    <div class="workspace-label"><span class="workspace-avatar">03</span><span>Dự án nhóm<small>Chủ đề 02 · Python ETL</small></span></div>
+    <p class="nav-label">Không gian làm việc</p>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#overview" data-view-link="overview" aria-current="page">{{ icon('layout-dashboard') }}<span>Đồng bộ dữ liệu</span></a>
+      <a href="#results" data-view-link="results">{{ icon('history') }}<span>Lịch sử & đối soát</span><span id="nav-run-count" class="nav-count" hidden></span></a>
+      <a href="#target" data-view-link="target">{{ icon('database') }}<span>Dữ liệu tổng hợp</span></a>
     </nav>
-    <div class="sidebar-note">CHỦ ĐỀ 02<p>Tích hợp và chuẩn hóa<br>dữ liệu bằng Python</p><span>Dữ liệu demo giả lập</span></div>
+    <div class="sidebar-bottom"><a href="/docs" target="_blank" rel="noopener">{{ icon('external-link') }}<span>Tài liệu API</span>{{ icon('arrow-up-right', 'icon-small') }}</a><div class="demo-note"><span class="status-dot"></span><span>Dữ liệu thử nghiệm<small>Không sử dụng thông tin thật</small></span></div></div>
   </aside>
-  <main>
-    <header id="overview">
-      <div><p class="eyebrow">KHÔNG GIAN LÀM VIỆC NHÓM</p><h1>Từ dữ liệu rời rạc<br>đến kết quả thống nhất.</h1>
-        <p class="subtitle">CSV sinh viên và MySQL thanh toán · Theo dõi từng bước xử lý.</p></div>
-      <span class="environment">Môi trường cục bộ</span>
-    </header>
-    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
-    <section class="metrics" aria-label="Thống kê dữ liệu đích">
-      <article><span>Sinh viên ở đích</span><strong id="student-count">—</strong><small>Sau các lần nạp thành công</small></article>
-      <article><span>Giao dịch ở đích</span><strong id="payment-count">—</strong><small>Mỗi mã giao dịch là duy nhất</small></article>
-      <article><span>Tổng đã thanh toán</span><strong id="total-amount">—</strong><small>Đơn vị VND · Không tính nghĩa vụ học phí</small></article>
-    </section>
+  <div class="app-shell">
+    <header class="topbar"><div class="breadcrumb"><span>Không gian nhóm</span>{{ icon('chevron-right', 'icon-small') }}<strong id="page-location">Đồng bộ dữ liệu</strong></div><div class="topbar-actions"><span id="health" class="connection" role="status">Đang kết nối…</span><span class="avatar" title="Môi trường cục bộ">SF</span></div></header>
+    <main id="main-content" tabindex="-1">
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden>{{ icon('circle-alert') }}<span id="notice-message"></span><button id="notice-close" class="icon-button" type="button" aria-label="Đóng thông báo">{{ icon('x') }}</button></div>
+      <noscript><p class="notice">Bật JavaScript để tải dữ liệu và chạy quy trình ETL.</p></noscript>
 
-    <section id="sources" class="section">
-      <div class="section-title"><div><p class="eyebrow">ĐẦU VÀO</p><h2>Hai nguồn, một quy trình</h2></div><span id="health" class="tag">Đang kiểm tra kết nối…</span></div>
-      <div class="source-grid">
-        <article class="card"><span class="source-label">NGUỒN 01 · CSV</span><h3>Danh sách sinh viên</h3>
-          <p>Chọn tệp có student_code, full_name, birth_date, email, updated_at. Tối đa 2 MB.</p>
-          <form id="upload-form"><label for="csv-file">Tệp CSV sinh viên</label><input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
-            <button type="submit">Tải lên & kiểm tra</button></form><p id="upload-info" class="muted">Có sẵn tệp mẫu tại data/samples/students.csv.</p>
-        </article>
-        <article class="card"><span class="source-label">NGUỒN 02 · MYSQL</span><h3>Giao dịch thanh toán</h3>
-          <p>Đọc trực tiếp bảng payments_source trong database finance_source.</p>
-          <dl><dt>Khóa giao dịch</dt><dd>payment_id</dd><dt>Liên kết sinh viên</dt><dd>student_code</dd></dl>
-          <button id="preview-payments" class="secondary" type="button">Xem dữ liệu nguồn</button>
-        </article>
-      </div>
-      <details class="card preview"><summary>Xem trước dữ liệu nguồn</summary><div id="source-preview" class="table-wrap"><p>Chọn tệp hoặc xem MySQL để tải dữ liệu.</p></div></details>
-    </section>
-
-    <section id="pipeline" class="section card pipeline">
-      <div class="section-title"><div><p class="eyebrow">ĐIỀU PHỐI</p><h2>Chạy quy trình ETL</h2></div><button id="run-button" type="button" disabled>Chạy ETL</button></div>
-      <p>Mỗi lượt có mã riêng, bản chụp nguồn và kết quả được lưu để kiểm tra lại.</p>
-      <ol class="steps"><li data-step="extract"><b>Extract</b><span>Đọc hai nguồn</span></li><li data-step="transform"><b>Transform</b><span>Chuẩn hóa & kiểm tra</span></li><li data-step="load"><b>Load</b><span>Nạp MySQL tổng hợp</span></li></ol>
-      <p id="run-status" class="muted" aria-live="polite">Tải CSV lên để bắt đầu. Không cần xóa dữ liệu đích khi chạy lại.</p>
-    </section>
-
-    <section id="results" class="section">
-      <div class="section-title"><div><p class="eyebrow">TRUY VẾT</p><h2>Kết quả & lịch sử</h2></div><button id="refresh" type="button" class="secondary">Làm mới dữ liệu</button></div>
-      <div class="card"><div id="history" class="table-wrap"><p>Đang tải lịch sử…</p></div></div>
-      <article id="run-detail" class="card detail" hidden>
-        <h3 id="detail-title">Chi tiết lượt chạy</h3><p id="detail-status" aria-live="polite"></p><pre id="run-stats" aria-label="Thống kê lượt chạy"></pre>
-        <section class="evidence-section" aria-labelledby="lineage-title">
-          <h3 id="lineage-title">Đối chiếu một bản ghi</h3>
-          <p id="lineage-state" class="muted" aria-live="polite">Chọn lượt đã hoàn tất để xem dữ liệu theo đúng run_id.</p>
-          <label for="lineage-search">Tìm theo mã sinh viên, mã giao dịch hoặc dòng nguồn</label>
-          <input id="lineage-search" type="search" placeholder="Ví dụ: SV001 hoặc PAY001" disabled>
-          <label for="lineage-record">Bản ghi trong lượt này</label>
-          <select id="lineage-record" disabled><option>Chưa có dữ liệu</option></select>
-          <div id="lineage-compare" class="compare-grid" hidden>
-            <section><h4>Nguồn gốc</h4><p id="lineage-source" class="muted"></p><pre id="lineage-raw"></pre></section>
-            <section><h4>Sau chuẩn hóa</h4><pre id="lineage-clean"></pre></section>
-            <section><h4>Trong snapshot đích</h4><pre id="lineage-target"></pre></section>
-          </div>
-          <p id="lineage-outcome" class="lineage-outcome" aria-live="polite"></p>
+      <section id="overview" class="view" data-view="overview" aria-labelledby="overview-title">
+        <div class="page-heading"><div><p class="overline">Quản lý tích hợp</p><h1 id="overview-title">Đồng bộ dữ liệu</h1><p class="page-description">Nhận dữ liệu từ hai nguồn, chuẩn hóa và nạp vào kho tổng hợp.</p></div><a class="button secondary" href="#results">{{ icon('history') }}Xem lịch sử</a></div>
+        <section class="metrics" aria-label="Dữ liệu hiện có trong kho tổng hợp">
+          <article><div class="metric-label">Sinh viên {{ icon('users') }}</div><strong id="student-count">—</strong><span class="metric-caption">Hồ sơ trong kho tổng hợp</span></article>
+          <article><div class="metric-label">Giao dịch {{ icon('receipt') }}</div><strong id="payment-count">—</strong><span class="metric-caption">Theo mã giao dịch duy nhất</span></article>
+          <article class="metric-money"><div class="metric-label">Tổng thanh toán <span class="unit">VND</span></div><strong id="total-amount">—</strong><span class="metric-caption">Tổng tiền đã nạp vào kho</span></article>
         </section>
-        <h3>Kết quả từng bước</h3><p class="muted">Chọn tệp để xem bản chụp trước/sau hoặc tải JSON về máy.</p><div id="artifact-links" class="artifact-links"></div>
-        <pre id="artifact-preview" hidden></pre>
-        <h3>Hành động nạp</h3><div id="actions" class="table-wrap" role="region" aria-label="Nhật ký hành động nạp"></div>
-        <h3>Bản ghi bị loại</h3><div id="rejections" class="table-wrap" role="region" aria-label="Nhật ký dòng bị loại"></div>
-      </article>
-    </section>
+        <div class="activity-line"><span class="status-dot neutral"></span><span id="latest-run">Đang tải lượt gần nhất…</span><span id="last-refreshed"></span></div>
+        <section id="sources" aria-labelledby="sources-title">
+          <div class="section-heading"><div><h2 id="sources-title">Nguồn dữ liệu</h2><p>Chuẩn bị CSV sinh viên và kiểm tra nguồn thanh toán.</p></div><span class="subtle-label">2 nguồn đầu vào</span></div>
+          <div class="source-grid">
+            <article class="panel source-card">
+              <div class="source-card-heading"><span class="source-icon csv-icon">{{ icon('file-spreadsheet') }}</span><div><h3>Danh sách sinh viên</h3><p>Tệp CSV · UTF-8</p></div><span id="csv-state" class="badge muted-badge">Chưa tải tệp</span></div>
+              <form id="upload-form"><div class="upload-zone" id="upload-zone"><input id="csv-file" name="file" type="file" accept=".csv,text/csv" required aria-label="Chọn tệp CSV sinh viên" aria-describedby="upload-info"><span class="upload-symbol">{{ icon('upload') }}</span><strong id="file-name">Chọn tệp hoặc kéo thả vào đây</strong><span>Định dạng .csv, tối đa 2 MB</span></div><div class="source-card-footer"><p id="upload-info">Chưa có tệp được chọn.</p><button type="submit" class="button secondary">{{ icon('upload') }}<span class="button-label">Tải lên & kiểm tra</span></button></div></form>
+              <details class="field-help"><summary>{{ icon('circle-alert', 'icon-small') }}Cột dữ liệu cần có</summary><p><code>student_code, full_name, birth_date, email, updated_at</code></p><p>Tệp mẫu: <code>data/samples/students.csv</code></p></details>
+            </article>
+            <article class="panel source-card">
+              <div class="source-card-heading"><span class="source-icon mysql-icon">{{ icon('database') }}</span><div><h3>Thanh toán sinh viên</h3><p>MySQL · Nguồn chỉ đọc</p></div><span id="mysql-state" class="badge muted-badge">Đang kiểm tra</span></div>
+              <div class="database-visual"><div class="database-node">{{ icon('database') }}</div><div><strong>finance_source</strong><span>Bảng payments_source</span></div><span class="readonly-label">Chỉ đọc</span></div>
+              <dl class="source-facts"><div><dt>Mã giao dịch</dt><dd>payment_id</dd></div><div><dt>Liên kết sinh viên</dt><dd>student_code</dd></div></dl>
+              <div class="source-card-footer"><p id="source-payment-info">Xem trước dữ liệu trước khi chạy.</p><button id="preview-payments" class="button secondary" type="button">{{ icon('search') }}<span class="button-label">Xem dữ liệu nguồn</span></button></div>
+            </article>
+          </div>
+          <details class="panel preview"><summary><span>{{ icon('file-spreadsheet') }}<span id="preview-title">Xem trước dữ liệu nguồn</span></span>{{ icon('chevron-down', 'disclosure-icon') }}</summary><div id="source-preview" class="table-wrap"><p class="empty-text">Tải CSV hoặc xem nguồn MySQL để đọc dữ liệu.</p></div></details>
+        </section>
+        <section id="pipeline" class="panel pipeline" aria-labelledby="pipeline-title">
+          <div class="section-heading"><div><h2 id="pipeline-title">Chạy đồng bộ</h2><p id="run-hint">Tải lên và kiểm tra CSV để bắt đầu.</p></div><button id="run-button" class="button primary" type="button" disabled>{{ icon('play') }}<span class="button-label">Chạy ETL</span></button></div>
+          <ol class="steps"><li data-step="extract"><span class="step-number">1</span><div><b>Đọc nguồn</b><span>Extract · CSV & MySQL</span></div></li><li data-step="transform"><span class="step-number">2</span><div><b>Chuẩn hóa</b><span>Transform · Kiểm tra dữ liệu</span></div></li><li data-step="load"><span class="step-number">3</span><div><b>Nạp dữ liệu</b><span>Load · MySQL tổng hợp</span></div></li></ol>
+          <p id="run-status" class="pipeline-status" aria-live="polite">Mỗi lượt lưu kết quả và nhật ký riêng. Chạy lại giữ nguyên dữ liệu đích.</p>
+        </section>
+      </section>
 
-    <section id="target" class="section">
-      <div class="section-title"><div><p class="eyebrow">ĐẦU RA</p><h2>Dữ liệu tổng hợp</h2></div></div>
-      <div class="card"><form id="search-form" class="search"><label for="student-search">Tra cứu theo mã sinh viên</label><div><input id="student-search" placeholder="Ví dụ: SV001"><button type="submit" class="secondary">Tra cứu</button></div></form>
-        <h3>Sinh viên</h3><div id="students" class="table-wrap"></div><h3>Thanh toán</h3><div id="payments" class="table-wrap"></div>
-        <p class="muted">Hiển thị tối đa 100 bản ghi mỗi bảng. Mã sinh viên lọc gần đúng; danh sách thanh toán lọc chính xác theo mã đã nhập.</p>
-      </div>
-    </section>
-    <footer>Student Finance ETL · Khung dự án nhóm 3 thành viên · <a href="/docs">Tài liệu API</a></footer>
-  </main>
+      <section id="results" class="view" data-view="results" aria-labelledby="results-title" hidden>
+        <div class="page-heading"><div><p class="overline">Theo dõi & kiểm chứng</p><h1 id="results-title">Lịch sử & đối soát</h1><p class="page-description">Theo dõi từng bản ghi từ nguồn đến đích, theo đúng lượt chạy.</p></div><button id="refresh" type="button" class="button secondary">{{ icon('refresh-cw') }}<span class="button-label">Làm mới dữ liệu</span></button></div>
+        <div class="panel history-panel"><div class="table-toolbar"><label class="search-box" for="history-search">{{ icon('search') }}<input id="history-search" type="search" placeholder="Tìm mã lượt chạy…" aria-label="Tìm trong các lượt đã tải"></label><div class="filter-group"><label class="sr-only" for="history-status">Lọc trạng thái</label><select id="history-status"><option value="">Tất cả trạng thái</option><option value="completed">Hoàn tất</option><option value="failed">Thất bại</option><option value="running">Đang chạy</option><option value="queued">Chờ xử lý</option><option value="interrupted">Bị gián đoạn</option></select><span id="history-count" class="subtle-label">Đang tải…</span></div></div><div id="history" class="table-wrap"><p class="empty-text">Đang tải lịch sử…</p></div></div>
+        <div id="run-placeholder" class="selection-placeholder">{{ icon('arrow-left-right') }}<h2>Chọn lượt cần kiểm tra</h2><p>Bấm “Xem” để đối chiếu dữ liệu, hành động nạp và bản ghi bị loại.</p></div>
+        <article id="run-detail" class="panel detail" hidden>
+          <div class="detail-heading"><div><p class="overline">Chi tiết lượt chạy</p><div class="run-title"><h2 id="detail-title">Lượt chạy</h2><button id="copy-run-id" class="icon-button" type="button" aria-label="Sao chép mã lượt chạy">{{ icon('copy') }}</button></div><p id="detail-status" aria-live="polite"></p></div><span id="detail-step" class="badge muted-badge">—</span></div>
+          <div id="run-error" class="run-error" role="status" hidden>{{ icon('circle-alert') }}<div><strong id="run-error-title"></strong><p id="run-error-message"></p></div></div>
+          <div class="run-summary"><div><span>Dòng nguồn</span><strong id="run-input">—</strong></div><div><span>Qua chuẩn hóa</span><strong id="run-clean">—</strong></div><div><span>Bản ghi ở đích</span><strong id="run-target">—</strong></div><div><span>Dòng bị loại</span><strong id="run-rejected">—</strong></div></div>
+          <div class="detail-tabs" role="tablist" aria-label="Nội dung lượt chạy">
+            <button id="tab-lineage" type="button" role="tab" data-result-tab="lineage" aria-selected="true" aria-controls="panel-lineage" tabindex="0">{{ icon('arrow-left-right') }}Đối chiếu bản ghi</button>
+            <button id="tab-rejections" type="button" role="tab" data-result-tab="rejections" aria-selected="false" aria-controls="panel-rejections" tabindex="-1">{{ icon('circle-alert') }}Bản ghi bị loại<span id="rejection-count" class="tab-count">—</span></button>
+            <button id="tab-actions" type="button" role="tab" data-result-tab="actions" aria-selected="false" aria-controls="panel-actions" tabindex="-1">{{ icon('layers') }}Hành động nạp<span id="action-count" class="tab-count">—</span></button>
+            <button id="tab-files" type="button" role="tab" data-result-tab="files" aria-selected="false" aria-controls="panel-files" tabindex="-1">{{ icon('folder-open') }}Tệp kết quả</button>
+          </div>
+          <section id="panel-lineage" role="tabpanel" aria-labelledby="tab-lineage"><p id="lineage-state" class="context-note" aria-live="polite">Chọn lượt đã hoàn tất để xem dữ liệu.</p><div class="lineage-controls"><label class="search-box" for="lineage-search">{{ icon('search') }}<input id="lineage-search" type="search" aria-label="Tìm bản ghi theo mã hoặc dòng nguồn" placeholder="Mã sinh viên, giao dịch hoặc dòng nguồn…" disabled></label><div><label class="sr-only" for="lineage-record">Bản ghi trong lượt này</label><select id="lineage-record" disabled><option>Chưa có dữ liệu</option></select></div></div><p id="lineage-source" class="record-location"></p><div id="lineage-compare" class="compare-grid" hidden><section><h3><span class="column-number">01</span>Nguồn gốc<span class="subtle-label">Raw</span></h3><dl id="lineage-raw" class="record-fields"></dl></section><section><h3><span class="column-number">02</span>Sau chuẩn hóa<span class="subtle-label">Clean</span></h3><dl id="lineage-clean" class="record-fields"></dl></section><section><h3><span class="column-number">03</span>Trong kho tổng hợp<span class="subtle-label">Snapshot</span></h3><dl id="lineage-target" class="record-fields"></dl></section></div><p id="lineage-outcome" class="lineage-outcome" aria-live="polite"></p></section>
+          <section id="panel-rejections" role="tabpanel" aria-labelledby="tab-rejections" hidden><p class="context-note">Dữ liệu bị loại, vị trí nguồn và lý do của lượt đang chọn.</p><div id="rejections" class="table-wrap" role="region" aria-label="Nhật ký dòng bị loại" tabindex="0"></div></section>
+          <section id="panel-actions" role="tabpanel" aria-labelledby="tab-actions" hidden><p class="context-note">Kết quả xử lý từng khóa nghiệp vụ khi nạp dữ liệu.</p><div id="actions" class="table-wrap" role="region" aria-label="Nhật ký hành động nạp" tabindex="0"></div></section>
+          <section id="panel-files" role="tabpanel" aria-labelledby="tab-files" hidden><p class="context-note">Bản lưu theo từng bước. Chọn tệp để xem hoặc tải JSON về máy.</p><div id="artifact-links" class="artifact-links"></div><pre id="artifact-preview" hidden></pre></section>
+          <details class="technical-details"><summary>Thống kê JSON của lượt chạy</summary><pre id="run-stats" aria-label="Thống kê lượt chạy"></pre></details>
+        </article>
+      </section>
+
+      <section id="target" class="view" data-view="target" aria-labelledby="target-title" hidden>
+        <div class="page-heading"><div><p class="overline">Kho dữ liệu</p><h1 id="target-title">Dữ liệu tổng hợp</h1><p class="page-description">Hồ sơ và thanh toán đã được nạp vào MySQL.</p></div><a class="button secondary" href="#overview">{{ icon('play') }}Chạy đồng bộ mới</a></div>
+        <div class="panel target-panel"><div class="table-toolbar"><form id="search-form" class="target-search"><label class="search-box" for="student-search">{{ icon('search') }}<input id="student-search" aria-label="Tra cứu mã sinh viên" placeholder="Nhập mã sinh viên, ví dụ SV001" autocomplete="off"></label><button type="submit" class="button secondary">Tra cứu</button></form></div><p class="table-note">Hồ sơ sinh viên lọc gần đúng theo mã; thanh toán lọc theo mã chính xác. Hiển thị tối đa 100 dòng mỗi bảng.</p><div class="data-heading"><h2>{{ icon('users') }}Sinh viên</h2><span id="students-shown" class="subtle-label"></span></div><div id="students" class="table-wrap" tabindex="0" role="region" aria-label="Dữ liệu sinh viên"></div><div class="data-heading"><h2>{{ icon('receipt') }}Thanh toán</h2><span id="payments-shown" class="subtle-label"></span></div><div id="payments" class="table-wrap" tabindex="0" role="region" aria-label="Dữ liệu thanh toán"></div></div>
+      </section>
+      <footer><span>Student Finance <span class="footer-divider">/</span> Tích hợp CSV & MySQL</span><span>Dữ liệu giả lập phục vụ học tập</span></footer>
+    </main>
+  </div>
 </body>
 </html>

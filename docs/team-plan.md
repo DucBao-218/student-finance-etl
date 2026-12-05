@@ -21,7 +21,9 @@ Chốt phân công ngày **04/12/2026**: **Nguyễn Hoài Nam — B24DCCC211** l
 | Người 2 — Nhóm trưởng | Nguyễn Hoài Nam | B24DCCC211 | Transform, runner, API điều phối, tổng hợp và chốt bản bàn giao | [D2-01 đến D2-06](tasks/member-2.md) |
 | Người 3 | Dương Văn Nguyên | B24DCCC219 | Web, API kết quả, trải nghiệm và demo | [D3-01 đến D3-06](tasks/member-3.md) |
 
-Hạn nộp: **chưa có**. Mốc ghép lần đầu: **chưa có**. Mốc chốt mã và diễn tập: **chưa có**. Cả nhóm điền trước khi triển khai phần tiếp theo; không tự coi lịch 14 ngày trong bối cảnh cũ là hạn thật.
+Hạn nộp: **chưa có**. Mã Member 1 đã gộp vào main ngày **04/12/2026**; mã Member 3 đã gộp vào nhánh riêng Bảo ngày **05/12/2026** để chuẩn bị bàn giao Nam. Mốc gộp Member 3/D2 vào main, chốt mã và diễn tập: **chưa thống nhất**. Cả nhóm điền trước phần tiếp theo; không tự coi lịch 14 ngày trong bối cảnh cũ là hạn thật.
+
+Ở mốc 05/12, Nam nhận bản tích hợp theo [handoff](handoff.md), tiếp tục D2 và tổ chức nghiệm thu; Nguyên giữ các việc walkthrough/ảnh D3 và xác minh D2 theo phân công, Bảo hỗ trợ DB/collector và kiểm tra chéo giao diện. Các mục nghiệm thu ở bảng mốc dưới đây vẫn là điều kiện cần kiểm chứng, không tự đạt vì mã đã được gộp.
 
 ## Thứ tự triển khai và phụ thuộc
 
@@ -109,5 +111,7 @@ Nhóm trưởng chốt bản chung sau khi các phần được bàn giao và ki
 | 04/12/2026 | Gán Người 2 và D2-01…D2-06 cho nhóm trưởng; xác định người chốt bản tích hợp/báo cáo/bàn giao | Người dùng xác nhận nhóm trưởng nhận nhiệm vụ 2; giữ nguyên nhiệm vụ Người 1/3 và kiểm tra chéo | Người 2 chưa gán → Nhóm trưởng | Đã xác nhận vai trò; tên thật và lịch còn chờ |
 | 04/12/2026 | Điền họ tên/MSV: Người 1 Lâm Đức Bảo — B24DCCC033; Người 2 Nguyễn Hoài Nam — B24DCCC211; Người 3 Dương Văn Nguyên — B24DCCC219 | Người dùng cung cấp danh sách và xác nhận nhận Người 1; giữ nguyên phạm vi công việc, ca kiểm thử và kiểm tra chéo | Các vai trò đã gán cho thành viên cụ thể | Đã xác nhận danh sách; lịch và minh chứng còn chờ |
 | 04/12/2026 | Bảo bàn giao phần kỹ thuật D1: đối soát, manifest 120 dòng, sandbox, HTTP KT1–KT4 và lỗi, báo cáo/ERD | 30 bài cục bộ và 43 bài trong bộ MySQL đạt; xem reports/member-1.md | Bảo → Nam rà D1/KT3; Nguyên xác minh KT1/KT4 | Kết quả máy đã có; xác nhận độc lập, trình duyệt và máy khác còn chờ |
+| 05/12/2026 | Gộp mã D3 tại c28f80f vào nhánh riêng Bảo, đồng bộ tài liệu để Nam tiếp tục D2 và tích hợp | Có đối chiếu bản ghi, actions và contract 409 artifacts; cục bộ sau gộp 32 passed, 1 skipped. MySQL 47/1 là kết quả trong hồ sơ Nguyên, chưa chạy lại trên máy Bảo | Bảo/Nguyên → Nam nhận tích hợp; Bảo vẫn rà D3, Nguyên tiếp tục walkthrough/ảnh và xác minh theo phân công | Chưa xác nhận Nam đã nhận/duyệt; full acceptance sau đổi API và nghiệm thu độc lập còn chờ; cần commit/push bản bàn giao |
+| 05/12/2026 | Người dùng yêu cầu nâng cấp UX trên nhánh Bảo; giữ chủ trì D3 là Nguyên | Ba khu vực, kéo thả CSV, lọc lịch sử, đối chiếu trường, Lucide cục bộ; Edge tự động và MySQL chạy lại 47/1. Hai lượt MySQL giữ nguyên 49/54 và 16.312.345 | Bảo hỗ trợ UI theo yêu cầu → Nguyên tiếp tục D3; Nam nhận tích hợp | Mã/tài liệu chưa commit/push; kiểm tra tự động không thay walkthrough tay, full acceptance hoặc xác minh độc lập |
 
 Các lần sau thêm dòng, không ghi đè lịch sử. Đổi chính sách phải ghi ví dụ bị ảnh hưởng và cập nhật mapping, dataset/đáp án, mã, tests, API/README trước khi nghiệm thu lại.

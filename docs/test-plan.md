@@ -24,10 +24,13 @@ KT1/KT2 dùng baseline; hoàn tất KT3 trước khi tạo biến thể KT4. Kh�
 - Lỗi sau Load nhưng trước commit: rollback toàn bộ dữ liệu nghiệp vụ, audit Transform còn lại.
 - Khóa lượt chạy và phục hồi trạng thái interrupted.
 - Web/static, upload, start, lịch sử, nhật ký, tải artifacts, tra cứu và giới hạn upload.
+- Results API trả 409 cho cả liệt kê/tải artifacts khi lượt chưa completed hoặc chưa đủ tệp; collector Member 1 ghi nhận artifacts bị chặn ở ca failed và vẫn thu actions/rejections từ DB.
 
 Các bài tích hợp mặc định dùng SQLite tạm. `compose.test.yaml` chạy lại các bài có fixture tích hợp trên MySQL riêng và thêm ca cạnh tranh SELECT FOR UPDATE. Các bài bổ sung kiểm tra migration, schema readiness và restart trong khi xuất minh chứng. Không có số liệu mock thay thế MySQL trong giao diện sản phẩm.
 
 Bổ sung Member 1 ngày 04/12: giữ nguyên raw sau ETL, đối chiếu 120 dòng/17 lỗi với manifest độc lập, conflict/version_only, lỗi kết nối nguồn giữ đích, đối soát từng sinh viên có cả trường hợp 0 giao dịch, phát hiện thay khóa dù số dòng/tổng tiền bằng nhau. Kết quả mới: 30 bài cục bộ và 43 bài trong bộ gồm MySQL đạt, mỗi bộ 1 skipped. Ca HTTP với trigger/khóa bảng được lưu riêng trong reports/member-1-evidence.json, không cộng vào số test pytest.
+
+Bổ sung Member 3 và UX ngày 05/12: cục bộ đạt 32 passed, 1 skipped; sau nâng cấp UI, bộ gồm MySQL đã chạy lại trên máy Bảo khi Docker Engine hoạt động, đạt 47 passed, 1 skipped. Edge tự động có 22 mục kiểm tra trên SQLite cô lập và hai lượt ETL trên sandbox MySQL giữ nguyên dữ liệu sau KT4. Các ca đã thử và giới hạn nằm ở [verification](verification.md). Vẫn cần full acceptance trên sandbox mới sau thay đổi contract artifacts, thao tác tay, hai tab/refresh khi đang chạy, lỗi xuất tệp sau commit và xác minh độc lập; không dùng ảnh/test phiên bản cũ làm xác nhận cho UI mới.
 
 ## Nghiệm thu bắt buộc trên MySQL thật
 
@@ -41,6 +44,7 @@ Bổ sung Member 1 ngày 04/12: giữ nguyên raw sau ETL, đối chiếu 120 d�
 | Hai yêu cầu bắt đầu cùng lúc | Một 202, một 409, không chạy cạnh tranh | Request/response và etl_locks | Người 2/3, D2-03/D3-03 |
 | Restart giữa tác vụ | queued/running cũ thành interrupted, có thể tạo lượt mới | Lịch sử trước/sau | Người 2, D2-03 |
 | Dừng sau commit, trước xuất đủ tệp | Giữ completed, cảnh báo thiếu minh chứng; không báo rollback | Lịch sử, artifacts_ready, log | Người 2/3, D2-03/D3-03 |
+| Xem/tải artifacts khi chưa sẵn sàng hoặc lượt failed | GET artifacts trả 409; UI không mở tệp một phần, vẫn xem được nhật ký DB. Completed chưa đủ tệp có thể chờ; failed không chờ tự hoàn tất | Mã HTTP, trạng thái/cảnh báo UI, DB/log và tệp đã ghi trên đĩa nếu có | Người 2/3; Người 1 rà collector |
 | Refresh trình duyệt | Dữ liệu/lịch sử còn nguyên | Thao tác web | Người 3, D3-03 |
 | Cài trên máy khác | Chạy lại đúng README | Nhật ký cài đặt | Cả nhóm, Người 1 tập hợp |
 

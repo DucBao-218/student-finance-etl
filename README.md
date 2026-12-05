@@ -10,20 +10,22 @@ Nhóm trưởng nhận mã xem [ghi chú bàn giao](docs/handoff.md) để biế
 
 ## Tiến độ hiện tại
 
-Cập nhật: **04/12/2026**, sau khi thực hiện phần kỹ thuật Member 1 trên nhánh `B24DCCC033-Bao`. Trạng thái dựa trên mã, kết quả kiểm tra và hồ sơ đã lưu; xác minh của thành viên khác được ghi riêng.
+Cập nhật: **05/12/2026**, sau khi gộp phần Member 3 và nâng cấp trải nghiệm web trên nhánh riêng `B24DCCC033-Bao` để chuẩn bị bàn giao Người 2. Bản nâng cấp giao diện và tài liệu chưa commit/push tại thời điểm ghi nhận. Cách nhận đúng bản tích hợp ở [ghi chú bàn giao](docs/handoff.md); không mặc định `main` đã có các thay đổi này. Trạng thái triển khai, kiểm thử và xác minh độc lập được ghi riêng.
 
 | Phần việc | Trạng thái ghi nhận |
 |---|---|
 | Nền dùng chung và luồng web → API → ETL → MySQL | Đã có mã thực thi, dữ liệu mẫu, migration và lưu kết quả từng bước |
-| Kiểm tra cục bộ ngày 04/12/2026 | 30 bài đạt, 1 bỏ qua; Python và cú pháp JavaScript đạt |
-| Kiểm tra MySQL ngày 04/12/2026 | Bộ gồm SQLite + MySQL biệt lập: 43 bài đạt, 1 bỏ qua. Chi tiết trong [verification](docs/verification.md) |
+| Kiểm tra cục bộ ngày 05/12/2026 | Bản tích hợp Member 1 + 3: 32 bài đạt, 1 bỏ qua; Python và cú pháp JavaScript đạt |
+| Kiểm tra MySQL ngày 05/12/2026 | Đã chạy lại sau nâng cấp UI trên máy Bảo: bộ gồm SQLite + MySQL biệt lập đạt 47 bài, 1 bỏ qua. Edge tự động chạy hai lượt ETL trên sandbox MySQL hiện có; toàn bộ dữ liệu nghiệp vụ giữ nguyên. Chi tiết trong [verification](docs/verification.md) |
 | Kế hoạch kết hợp với nhóm trưởng | Đã cập nhật phân công, kiểm tra chéo, bàn giao và KT1–KT4 ngày 01/12/2026 |
 | Phần kỹ thuật Member 1 | Có sandbox, đối soát từng sinh viên, đáp án từng dòng, ERD/báo cáo và [minh chứng HTTP/MySQL](docs/reports/member-1.md) |
+| Phần triển khai Member 3 và nâng cấp UI | Ba khu vực làm việc, kéo thả CSV, lọc lịch sử, đối chiếu trường dữ liệu và các thẻ nhật ký/tệp; biểu tượng Lucide cục bộ. Có kiểm tra Edge tự động desktop/mobile; [báo cáo D3](docs/reports/member-3.md) vẫn chờ nghiệm thu và xác minh độc lập |
+| Người 2 nhận tích hợp | Nam tiếp tục D2-01…D2-06, rà contract artifacts/collector, tổ chức kiểm tra chéo và tổng hợp báo cáo; Người 1/3 vẫn phụ trách sửa lỗi và minh chứng phần mình |
 | Hồ sơ nghiệm thu KT1–KT4 của nhóm | Đã có kết quả tự động qua HTTP/MySQL trong phần Member 1; [sổ minh chứng](docs/evidence-register.md) còn chờ Nam/Nguyên xác minh và thao tác trình duyệt |
 | Trình duyệt, cài trên máy khác, báo cáo và bảo vệ | Còn cần hoàn thiện/thu minh chứng theo [trạng thái dự án](docs/project-status.md) |
 | Người nhận việc, hạn nộp và mốc ghép mã | Đã gán đủ ba thành viên: Lâm Đức Bảo (Người 1), Nguyễn Hoài Nam — nhóm trưởng (Người 2), Dương Văn Nguyên (Người 3); hạn nộp và mốc ghép mã còn chờ trong [kế hoạch nhóm](docs/team-plan.md) |
 
-Hai số 30 và 43 là hai bộ chạy, không cộng thành số ca độc lập. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời; biến thể MySQL đã đạt. Các ca HTTP/MySQL trong báo cáo Member 1 là minh chứng bổ sung, không cộng vào số bài pytest và không tự đánh dấu toàn bộ nghiệm thu nhóm hoàn tất.
+Hai số 32 và 47 thuộc hai bộ chạy, không cộng thành số ca độc lập. Các kết quả 30/43 ngày 04/12 được giữ làm lịch sử trong verification và báo cáo Member 1. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời. Các ca HTTP/MySQL của Member 1 không cộng vào số bài pytest; kết quả cũ chưa chứng minh full acceptance đã chạy lại với Results API mới.
 
 ## Chức năng đã có
 
@@ -31,6 +33,8 @@ Hai số 30 và 43 là hai bộ chạy, không cộng thành số ca độc lậ
 - Upload/kiểm tra cấu trúc CSV, xem trước MySQL nguồn, chạy ETL và xem dữ liệu đích.
 - Chuẩn hóa, kiểm tra dữ liệu, chọn phiên bản, cách ly xung đột và chính sách cập nhật.
 - Transaction cho Load, lịch sử DB và artifacts theo `run_id`, nhật ký dòng loại.
+- Đối chiếu một bản ghi từ raw qua clean tới snapshot đích, kèm hành động nạp/lý do loại; dữ liệu lấy theo đúng lượt đang xem.
+- Điều hướng ba khu vực, tìm/lọc các lượt đã tải, kéo thả CSV, thông báo bước lỗi và bảng đối chiếu theo trường. SVG Lucide 0.468.0 và giấy phép được lưu cục bộ; không cần CDN hoặc cài thêm thư viện Python để dùng giao diện.
 - Khóa lượt chạy tại database; nhận diện lượt bị gián đoạn khi khởi động lại.
 - 60 dòng sinh viên + 60 giao dịch, đáp án độc lập và kiểm thử tự động.
 - Docker Compose, `uv.lock`, tài liệu thiết kế và phân công.
@@ -43,7 +47,7 @@ Hai số 30 và 43 là hai bộ chạy, không cộng thành số ca độc lậ
 1. Cả ba đối chiếu tên/vai trò đã chốt và thống nhất lịch trong [team-plan](docs/team-plan.md). Mỗi người đọc [phiếu công việc](docs/README.md#phiếu-công-việc), tự chạy demo và rà quy tắc dữ liệu.
 2. Thực hiện/xác minh [KT1–KT4](docs/acceptance-cases.md): liên kết/trùng, dòng lỗi, chạy lại và cập nhật/xung đột. Hoàn tất hai lượt KT3 trước khi đổi nguồn cho KT4.
 3. Ghi đúng người thực hiện, người xác minh, run_id, kết quả và nhận xét vào [sổ minh chứng](docs/evidence-register.md); không chỉ lưu ảnh thành công.
-4. Hoàn thiện trải nghiệm trước/sau, thử trình duyệt/máy khác, soạn báo cáo/so sánh giải pháp và diễn tập; đối chiếu [checklist đề](docs/requirements-checklist.md) trước khi nộp.
+4. Nam nhận các báo cáo Member 1/3, rà D2 và contract tích hợp; Nguyên tiếp tục kiểm tra trình duyệt/đối chiếu, Bảo hỗ trợ MySQL và collector. Cả nhóm thử máy khác, hoàn thiện báo cáo/so sánh giải pháp và diễn tập theo [checklist đề](docs/requirements-checklist.md).
 
 Kế hoạch vẫn theo **web + MySQL đích, dataset 60 + 60 dòng và chính sách updated_at**. Các điểm khác trong bản nhóm trưởng đã được ghi rõ ở team-plan, không tự chuyển thành thay đổi schema/quy tắc.
 
@@ -67,9 +71,9 @@ docker compose up --build -d web
 
 Các thay đổi chỉ trong tài liệu Markdown không cần build lại để đọc. Lệnh Docker ở đây là hướng dẫn, không phải xác nhận container trên máy đang dùng image mới nhất.
 
-1. Chọn `data/samples/students.csv`, bấm **Tải lên & kiểm tra**.
+1. Vào **Đồng bộ dữ liệu**, chọn hoặc kéo thả `data/samples/students.csv`, bấm **Tải lên & kiểm tra**.
 2. Xem nguồn MySQL rồi bấm **Chạy ETL**.
-3. Xem lịch sử, các tệp kết quả từng bước và bản ghi loại.
+3. Vào **Lịch sử & đối soát**, chọn **Xem**; dùng các thẻ **Đối chiếu bản ghi**, **Bản ghi bị loại**, **Hành động nạp**, **Tệp kết quả**. JSON đầy đủ vẫn xem/tải được ở thẻ tệp; thống kê JSON nằm trong mục thu gọn.
 4. Chạy lại cùng CSV, giữ nguyên database đích, đối chiếu hai lượt.
 
 Theo cổng mặc định, MySQL được công bố ở `127.0.0.1:3307`; hai database là `finance_source` và `integration_target`. Có thể đổi MYSQL_PORT/WEB_PORT như ví dụ cuối tài liệu.
@@ -193,6 +197,7 @@ Phiếu riêng: [Người 1](docs/tasks/member-1.md), [Người 2](docs/tasks/me
 - Chưa có đăng nhập, lịch tự động, xóa đồng bộ, hoàn tiền hoặc nghiệp vụ tính nợ học phí.
 - Schema đích được nâng bằng Alembic qua `scripts.init_db`. Database cũ chưa có phiên bản được đối chiếu với schema 0001 trước khi nhận diện; nếu khác thì dừng để giữ dữ liệu. Thay đổi schema tiếp theo cần revision mới, không sửa migration đã dùng.
 - `/api/health` kiểm tra kết nối, bảng/cột nguồn và khởi tạo schema đích; `artifacts_ready` trong lịch sử cho biết kết quả tệp đã xuất đủ. Nó không thay thế nghiệm thu nghiệp vụ.
+- API chỉ cho liệt kê/tải artifacts khi `artifacts_ready=true`; lượt failed/interrupted hoặc xuất tệp chưa đủ nhận HTTP 409. Với lượt lỗi, web vẫn xem được trạng thái, bước và nhật ký database; tệp từng bước đã ghi trên đĩa và log máy chủ dùng để chẩn đoán. Không chờ lượt failed tự có đủ artifacts.
 
 ## Dừng và tạo lại dữ liệu
 

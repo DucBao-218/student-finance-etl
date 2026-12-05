@@ -31,7 +31,7 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 - [Sổ minh chứng và bàn giao](evidence-register.md): trạng thái, hai run_id khi chạy lại, mẫu phiếu và xác nhận độc lập.
 - [Kết quả kiểm tra nền](verification.md): kết quả đã chạy, giới hạn chưa kiểm chứng.
 - [Báo cáo bàn giao Member 1](reports/member-1.md): phần Bảo đã triển khai, ERD, HTTP/MySQL thật, kết quả đo và phần chờ Nam/Nguyên xác minh.
-- [Báo cáo Member 3](reports/member-3.md): giao diện, Results API, kiểm tra đối chiếu theo run_id, kết quả SQLite cục bộ và phần trình duyệt/MySQL còn chờ.
+- [Báo cáo Member 3](reports/member-3.md): giao diện, Results API, đối chiếu theo run_id, kiểm tra SQLite/MySQL đã ghi nhận và phần trình duyệt/full acceptance/xác minh còn chờ.
 - [Đáp án bộ mẫu](../data/expected/README.md): lý do 49 sinh viên, 54 giao dịch và 17 dòng loại.
 - [Checklist yêu cầu](requirements-checklist.md): đối chiếu việc bàn giao với đề gốc.
 - [Bối cảnh ban đầu](project-context.md): lịch sử phân tích, không phải danh sách việc hiện tại.
@@ -43,3 +43,5 @@ Kế hoạch cập nhật 01/12/2026 đã kết hợp cách phân công/bàn gia
 Ngày 04/12/2026 đã xác nhận họ tên/MSV và gán đủ ba vai trò theo danh sách trên; lịch còn chờ thống nhất trong team-plan. Kết quả kiểm thử và trạng thái nghiệm thu giữ nguyên cho tới khi có lần thực hiện mới.
 
 Sau phân công, phần kỹ thuật Member 1 đã có kết quả thực hiện ngày 04/12/2026: 30/43 bài kiểm thử đạt và hồ sơ HTTP/MySQL ở docs/reports. Kết quả máy chưa thay thế thao tác trình duyệt, máy khác hay xác nhận độc lập của các thành viên.
+
+Ngày **05/12/2026**, phần Member 3 được gộp vào nhánh riêng `B24DCCC033-Bao` để bàn giao Nam; `main` chưa nhận phần này tại thời điểm rà soát. Sau đó UI được nâng cấp theo yêu cầu người dùng. Kiểm tra cục bộ đạt 32 passed, 1 skipped; bộ gồm MySQL đã chạy lại trên máy Bảo và đạt 47 passed, 1 skipped khi Docker Engine hoạt động. Có kiểm tra Edge tự động desktop/mobile và hai lượt ETL trên sandbox MySQL giữ nguyên dữ liệu; [minh chứng UI](reports/ui-refresh-evidence.json) ghi rõ môi trường/giới hạn. Nam bắt đầu tại [bàn giao Người 2](handoff.md#người-2-tiếp-nhận-bản-tích-hợp-ngày-05122026), rồi đọc [phiếu D2](tasks/member-2.md), báo cáo Member 1/3 và [verification](verification.md). Bản nâng cấp/tài liệu cần commit/push trước khi gửi. Phân công và người xác minh vẫn giữ nguyên; kiểm tra tự động chưa thay nghiệm thu toàn nhóm.

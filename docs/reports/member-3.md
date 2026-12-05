@@ -2,6 +2,8 @@
 
 Cập nhật: **05/12/2026**. Phần này mô tả lựa chọn giao diện của nhóm, cách UI nối với API và kết quả công việc Member 3. Báo cáo tách riêng bằng chứng kiểm tra cục bộ trên SQLite, kiểm tra giao diện đã quan sát và các phần vẫn cần xác minh trên MySQL/trình duyệt bởi nhóm.
 
+**Nam đọc nhanh:** trạng thái D3 hiện tại ở mục 9; bản UI cuối, ảnh, minh chứng và giới hạn ở mục 13; thứ tự nhận việc ở [handoff](../handoff.md). Các mục 8, 11, 12 ghi lịch sử những lần kiểm tra trước, nên các câu “chưa chạy lại MySQL/chưa walkthrough” trong đó không phủ nhận kết quả tự động mới ở mục 13. Ngày 05/12 người dùng đã chốt phần màu/hover/highlight; xác minh độc lập và nghiệm thu nhóm còn theo phân công.
+
 ## 1. Mục tiêu giao diện
 
 Ứng dụng dùng một giao diện web tiếng Việt để người xem đi theo luồng CSV sinh viên và MySQL thanh toán qua ETL tới MySQL đích. Giao diện giúp trả lời ba câu hỏi trong lúc demo:
@@ -86,7 +88,7 @@ Hồ sơ máy Member 1 ghi KT1/KT2 trên `run_id` `2dc22561-75ca-43fe-8742-e86de
 
 Các bước trên là hướng dẫn cho luồng sản phẩm. Trong lần kiểm tra hiện tại, upload và run được thực hiện qua API localhost với cùng CSV mẫu; chưa xác nhận bằng thao tác tay rằng toàn bộ chuỗi nút bấm trong trình duyệt hoạt động.
 
-## 8. Kiểm tra đã làm
+## 8. Lịch sử kiểm tra trước nâng cấp UX
 
 - `python -m scripts.check`: kết quả rà soát mới nhất được ghi tại [verification.md](../verification.md); ca concurrency yêu cầu MySQL bị bỏ qua trên SQLite. Có một cảnh báo deprecation Starlette/httpx, không làm suite thất bại.
 - Kiểm tra mới sau chỉnh sửa: `.venv\Scripts\python.exe -m scripts.check` đạt **32 passed, 1 skipped**; `node --check app/static/app.js`, parse HTML template và `git diff --check` đạt. Chi tiết phiên bản Python, cảnh báo và giới hạn MySQL ở [verification.md](../verification.md).
@@ -99,11 +101,11 @@ Các bước trên là hướng dẫn cho luồng sản phẩm. Trong lần ki�
 
 | Mã | Trạng thái hiện tại | Bằng chứng và phần còn lại |
 |---|---|---|
-| D3-01 | Một phần | Giao diện tải được và trạng thái đầu được quan sát; cần rà màn hình hẹp, bàn phím và các trạng thái lỗi/loading trên trình duyệt. |
-| D3-02 | Một phần | API/artifact của run SQLite đã nối được raw, clean, rejection, action và snapshot theo `source_row`/business key; cần xem trực tiếp thao tác đổi run trong UI. |
-| D3-03 | Một phần | Luồng upload và chạy thành công đã xác minh qua API; chưa thử CSV lỗi, chạy hai lần/hai tab, refresh khi đang chạy và cảnh báo export lỗi. |
-| D3-04 | Một phần | API lịch sử, artifacts, rejection, action và tra cứu trả dữ liệu đúng; chưa xác minh bằng tay thao tác refresh/chọn run/tải file trong UI và đối chiếu MySQL. |
-| D3-05 | Chưa nghiệm thu | Giữ nguyên sổ KT1–KT4 hiện có; raw evidence MySQL của Member 1 không có trong checkout và chưa có xác nhận độc lập. Cần phối hợp KT2/KT3 và ghi nhận KT1/KT4 đúng run/biến thể. |
+| D3-01 | Có triển khai/kiểm tra tự động; chưa nghiệm thu | Bản UX mới ở mục 13 đã được kiểm tra Edge ở desktop, 390/768 px và bàn phím ở thẻ kết quả; cần walkthrough tay và xác minh độc lập. |
+| D3-02 | Có triển khai/kiểm tra tự động; chưa nghiệm thu | Đối chiếu raw/clean/rejection/action/snapshot, đổi lượt và xóa preview cũ đã được thử bằng Edge; có hai lượt MySQL thật. Cần Bảo xác minh độc lập. |
+| D3-03 | Một phần | Edge tự động đã thử CSV lỗi/đúng, chạy hai lượt, refresh sau hoàn tất và lỗi nguồn; hai tab chạy chồng nhau, refresh khi đang chạy và cảnh báo export lỗi vẫn cần bổ sung. |
+| D3-04 | Có triển khai/kiểm tra tự động; chưa nghiệm thu | Có tìm/lọc lượt, dữ liệu gốc mở rộng, thẻ nhật ký/tải JSON và tra cứu đích; đã kiểm tra tự động trên SQLite và một phần trên MySQL. Còn kiểm tra tay/xác minh. |
+| D3-05 | Chưa nghiệm thu | Giữ nguyên sổ KT1–KT4. Hai lượt browser MySQL mới ở mục 13 là đối soát trên trạng thái sau KT4, không thay baseline hoặc chữ ký KT1/KT4. Cần phối hợp theo phân công. |
 | D3-06 | Đang cập nhật | Báo cáo và hướng dẫn demo đã có trong file này. Chưa tạo slide vì quy cách nộp của nhóm chưa nêu yêu cầu slide riêng. |
 
 ## 10. Còn lại trước khi đánh dấu D3 đã nghiệm thu
@@ -113,10 +115,32 @@ Các bước trên là hướng dẫn cho luồng sản phẩm. Trong lần ki�
 3. Phối hợp Người 2 cho KT2 và Người 1 cho KT3; xác minh KT1/KT4 theo đúng biến thể/run ID. Không dùng run SQLite này thay cho bằng chứng MySQL.
 4. Thay đổi HTTP 409 trong Results API đã được đối chiếu với response `artifacts_ready` và test API trong lần rà soát này; vẫn cần Người 2 xác nhận độc lập trước khi nhóm chốt tích hợp.
 
-Phiếu `docs/tasks/member-3.md` giữ nguyên vì đó là phạm vi phân công theo tài liệu ban đầu/yêu cầu giảng viên. Báo cáo này tổng hợp kết quả cho D3-01 đến D3-06; tài liệu review ở nguồn khác chỉ dùng làm tham khảo và không tự thay đổi nhiệm vụ được giao. Member 1 có thêm JSON baseline/rerun/environment để lưu bằng chứng máy; Member 3 vẫn có thể dùng một báo cáo tổng hợp, miễn là báo cáo ghi rõ từng mã việc, kết quả, run ID và phần chưa xác minh.
+Yêu cầu D3-01…D3-06 trong `docs/tasks/member-3.md` giữ nguyên; mục tiến độ bàn giao bổ sung chỉ dẫn tới báo cáo này, không thay đổi phạm vi phân công. Báo cáo tổng hợp kết quả cho D3-01 đến D3-06; tài liệu review ở nguồn khác chỉ dùng làm tham khảo và không tự thay đổi nhiệm vụ được giao. Member 1 có thêm JSON baseline/rerun/environment để lưu bằng chứng máy; Member 3 vẫn có thể dùng một báo cáo tổng hợp, miễn là báo cáo ghi rõ từng mã việc, kết quả, run ID và phần chưa xác minh.
 
-## 11. Kết quả rà soát tích hợp toàn dự án
+## 11. Lịch sử rà soát tích hợp trên nhánh Nguyên
 
 Đã đối chiếu URL/field giữa UI, `api-contract.md`, schemas, API kết quả, artifacts và các endpoint chạy/nguồn; sau chỉnh sửa không thấy xung đột còn lại về `run_id`, trạng thái, entity, business key hay cách biểu diễn rejection/action. Một xung đột đã tìm thấy và xử lý: script `scripts/member1_acceptance.py` trước đó luôn tải artifacts kể cả trong ca rollback/lỗi nguồn, trong khi Results API mới trả 409 khi lượt thất bại/chưa đủ tệp. Collector nay ghi trạng thái HTTP của cả listing/download cùng lý do bị chặn và vẫn thu actions/rejections từ DB. Bộ Compose MySQL 8.4.13 sau chỉnh sửa đạt **47 passed, 1 skipped**, và test collector 409 với fixture MySQL cũng pass; full `scripts.member1_acceptance` trên sandbox đánh dấu riêng chưa được chạy nên bằng chứng KT1–KT4 của Member 1 vẫn là lần chạy trước.
 
 Không phát hiện thêm va chạm contract ở các caller artifacts: UI chỉ tải sau `artifacts_ready`; `scripts.verify_rerun` chờ cờ sẵn sàng trước khi tải snapshot. Biến thể MySQL của test concurrency được chạy riêng và đạt **1 passed, 0 skipped**. Walkthrough trình duyệt và xác minh độc lập vẫn chưa thực hiện.
+
+## 12. Lịch sử chuẩn bị bàn giao trước nâng cấp UX
+
+Ngày 05/12/2026, mã Member 3 tại `c28f80f` được gộp vào `B24DCCC033-Bao`; `main` vẫn ở `a066472` tại thời điểm rà soát. Kiểm tra cục bộ sau gộp đạt **32 passed, 1 skipped**. Rà riêng logic JavaScript với artifacts baseline trên máy Bảo đối chiếu đủ 120 dòng, PAY001/PAY051 và 17 dòng loại; nhánh failed hiển thị lỗi/bước mà không tải artifacts bị chặn. Kiểm tra logic này không thay cho thao tác trình duyệt thật hoặc chữ ký xác minh của Bảo/Nam.
+
+Bộ MySQL 47/1 ở mục 11 là kết quả đã ghi trong nhánh Nguyên; chưa chạy lại được trên máy Bảo vì Docker Engine chưa hoạt động. Bản đồng bộ tài liệu không bổ sung một lượt acceptance, walkthrough hoặc xác minh KT mới. Nam nhận mã theo [handoff](../handoff.md), tiếp tục D2 và rà contract/backend; Nguyên tiếp tục các mục 9–10, Bảo kiểm tra chéo giao diện và hỗ trợ DB/collector. Chỉ chốt D3 hoàn thành sau khi các phần còn chờ có kết quả/minh chứng đúng phiên bản.
+
+## 13. Nâng cấp trải nghiệm trên nhánh Bảo theo yêu cầu người dùng
+
+Sau mục 12, ngày 05/12/2026 người dùng yêu cầu cải thiện giao diện để bớt cứng và dễ thao tác. Đã thay phần giới thiệu lớn bằng màn hình làm việc với ba khu vực **Đồng bộ dữ liệu**, **Lịch sử & đối soát**, **Dữ liệu tổng hợp**; dùng Lucide 0.468.0 dạng sprite SVG cục bộ, có giấy phép đi kèm và được đóng gói cùng app. Không thêm framework/build frontend vào cách chạy của nhóm.
+
+Các thay đổi thao tác: kéo thả/chọn CSV; chọn tệp mới làm mất hiệu lực upload cũ cho tới khi kiểm tra thành công; nút có trạng thái chờ và thông báo cập nhật khi lượt kết thúc; lịch sử lọc theo mã/trạng thái trong danh sách đã tải; sao chép run_id; lỗi ghi rõ bước dừng; bốn thẻ đối chiếu, dòng loại, hành động nạp và tệp kết quả. Raw/clean/snapshot được trình bày bằng nhãn trường, giữ giá trị gốc để đối chiếu trực tiếp. Dữ liệu gốc của rejection có thể mở rộng, JSON đầy đủ vẫn ở artifacts/thống kê thu gọn. Các thẻ hỗ trợ phím mũi tên/Home/End; giao diện có bố cục màn hình nhỏ.
+
+Đã kiểm tra Edge headless với app/API/ETL thật trên SQLite cô lập (22 mục kiểm tra), sau đó trên sandbox MySQL hiện có: upload, đọc nguồn, hai lượt ETL, lỗi Load cũ và bố cục mobile. Hai lượt mới `e9465ea6-eef7-44e8-9b0a-a45206bc8c68` → `885ac0d4-b0e5-4714-b8a4-d26ec7e48637` giữ nguyên toàn bộ dữ liệu nghiệp vụ trước cập nhật, 49 sinh viên/54 giao dịch/tổng **16.312.345 VND** sau KT4. Bộ cục bộ đạt 32/1, bộ gồm MySQL chạy lại trên máy Bảo đạt 47/1. [Verification](../verification.md) và [JSON minh chứng](ui-refresh-evidence.json) phân biệt rõ từng môi trường.
+
+Ảnh tuyển chọn trên MySQL thật được lưu cùng Git: [màn hình đồng bộ](ui-refresh-overview.png), [đối chiếu bản ghi](ui-refresh-lineage.png), [màn hình hẹp 390 px](ui-refresh-mobile.png). Ảnh và báo cáo phản ánh bản làm việc chưa commit, không phải xác nhận nghiệm thu của thành viên.
+
+Sau phản hồi chữ mờ và màu chủ đạo chưa nổi bật, đã chuyển màu nhấn sang xanh dương `#1d4ed8`, chữ chính `#172033`, chữ phụ `#475569`; tăng cỡ chữ ở bảng, ô tìm kiếm và phần đối chiếu. Màu thành công/lỗi/cảnh báo vẫn có ý nghĩa riêng. Đã đo màu chữ hiển thị trên nền kết hợp của các phần tử cha ở ba khu vực, hai độ rộng 1440/390 px: không có mẫu chữ thông thường dưới mục tiêu 4,5:1, giá trị nhỏ nhất quan sát là 4,55:1. Phép đo loại trừ điều khiển disabled, không phải kiểm định khả năng tiếp cận đầy đủ. Không tràn toàn trang và không có lỗi JavaScript trong các màn hình đã kiểm tra. Ảnh/JSON phía trên được cập nhật theo bản màu mới; đợt tinh chỉnh màu chỉ sửa CSS, không chạy lại hay ghi thêm ETL.
+
+Tiếp tục đồng bộ theo phản hồi: logo dùng Lucide `combine` (mẫu số 4 người dùng chọn), biểu thị hợp nhất dữ liệu; sprite hiện có 29 biểu tượng. Icon CSV/MySQL dùng cùng màu và nền xanh dương; nền rê chuột/kéo thả CSV cũng dùng xanh dương nhạt. Giá trị đã chuẩn hóa giữ cùng màu chữ/độ đậm với các trường khác; highlight dùng nền xanh nhạt và vạch nhỏ bên trái, có chú thích rõ. Giá trị gốc và giá trị chuẩn hóa vẫn khác định dạng khi cần (ví dụ 02/01/2004 → 2004-01-02); dữ liệu ETL không đổi. Edge đã kiểm tra màu hai icon, nền hover và nền highlight/chữ trong cột clean ở desktop/mobile; ảnh và hash minh chứng được cập nhật.
+
+Đây là bản làm việc chưa commit/push, dựa trên mã D3 c28f80f. Những câu “chưa chạy lại MySQL trên máy Bảo” trong mục 12 thuộc lần thử trước. Các mục tiến độ 9–10 vẫn cần xác minh độc lập: kiểm tra tự động không ký nhận thay thành viên, không thay full acceptance trên đích rỗng, kiểm tra hai tab chạy chồng nhau hoặc cảnh báo sau commit. Nguyên vẫn chủ trì D3; Bảo hỗ trợ nâng cấp theo yêu cầu, Nam nhận tích hợp và tổng hợp.

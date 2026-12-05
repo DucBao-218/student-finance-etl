@@ -13,6 +13,8 @@ const state = {
   busy: false,
   polling: false,
   evidenceRows: [],
+  runs: [],
+  uploading: false,
 };
 const labels = {
   queued: "Chờ xử lý", running: "Đang chạy", completed: "Hoàn tất",
@@ -29,6 +31,90 @@ const rejectionColumns = [
   ["source", "Nguồn"], ["source_row", "Dòng / ID"], ["error_code", "Mã lỗi"],
   ["reason", "Lý do"], ["raw_data", "Dữ liệu gốc"],
 ];
+
+const stepLabels = { queued: "Chờ xử lý", extract: "Đọc nguồn", transform: "Chuẩn hóa", load: "Nạp dữ liệu", completed: "Hoàn tất" };
+const fieldLabels = { student_code: "Mã sinh viên", full_name: "Họ tên", birth_date: "Ngày sinh", email: "Email", updated_at: "Phiên bản nguồn", source_updated_at: "Phiên bản nguồn", payment_id: "Mã giao dịch", amount: "Số tiền", payment_date: "Ngày thanh toán" };
+
+function icon(name) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [key, value] of Object.entries({ class: "icon", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) element.setAttribute(key, value);
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `/static/icons.svg#${name}`);
+  element.append(use);
+  return element;
+}
+
+function badge(text, kind = "muted-badge") {
+  const element = document.createElement("span");
+  element.className = `badge ${kind}`;
+  element.textContent = text;
+  return element;
+}
+
+function formatMoney(value) {
+  const match = /^(-?)(\d+)(?:\.(\d+))?$/.exec(String(value));
+  if (!match) return String(value);
+  const whole = new Intl.NumberFormat("vi-VN").format(BigInt(match[2]));
+  const fraction = (match[3] || "").padEnd(2, "0").slice(0, 2);
+  const parts = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", minimumFractionDigits: 2 }).formatToParts(0);
+  return (match[1] || "") + parts.map(part => part.type === "integer" ? whole : part.type === "fraction" ? fraction : part.value).join("");
+}
+
+function setButtonLoading(button, busy, text) {
+  button.classList.toggle("is-loading", busy);
+  button.setAttribute("aria-busy", String(busy));
+  button.disabled = busy;
+  if (text) button.querySelector(".button-label").textContent = text;
+}
+
+function applyView() {
+  const requested = window.location.hash.slice(1) || "overview";
+  if (requested === "main-content") return;
+  const key = ["overview", "results", "target"].includes(requested) ? requested : "overview";
+  document.querySelectorAll("[data-view]").forEach(element => { element.hidden = element.dataset.view !== key; });
+  document.querySelectorAll("[data-view-link]").forEach(element => {
+    if (element.dataset.viewLink === key) element.setAttribute("aria-current", "page");
+    else element.removeAttribute("aria-current");
+  });
+  $("#page-location").textContent = { overview: "Đồng bộ dữ liệu", results: "Lịch sử & đối soát", target: "Dữ liệu tổng hợp" }[key];
+  document.title = `${$("#page-location").textContent} · Student Finance`;
+}
+
+function resultTab(key, focus = false) {
+  document.querySelectorAll("[data-result-tab]").forEach(button => {
+    const selected = button.dataset.resultTab === key;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+    if (selected && focus) button.focus();
+  });
+}
+
+function renderRecordFields(selector, record, empty, original = null) {
+  const host = $(selector);
+  host.replaceChildren();
+  if (!record) {
+    const message = document.createElement("p");
+    message.className = "field-empty";
+    message.textContent = empty;
+    host.append(message);
+    return;
+  }
+  for (const [key, value] of Object.entries(record)) {
+    const row = document.createElement("div");
+    const label = document.createElement("dt");
+    const content = document.createElement("dd");
+    label.textContent = fieldLabels[key] || key;
+    label.title = key;
+    content.textContent = value === null || value === "" ? "(trống)" : String(value);
+    if (original && key in original && String(original[key]) !== String(value)) {
+      row.className = "changed";
+      content.title = "Giá trị đã được chuẩn hóa so với nguồn";
+    }
+    row.append(label, content);
+    host.append(row);
+  }
+}
 
 async function api(path, options = {}) {
   const response = await fetch(`/api${path}`, options);
@@ -53,9 +139,11 @@ function artifactPath(runId, name) {
 function notice(message, kind = "success") {
   const element = $("#notice");
   element.hidden = false;
-  element.textContent = message;
+  $("#notice-message").textContent = message;
+  element.dataset.runId = "";
   element.classList.toggle("error", kind === "error");
   element.classList.toggle("warning", kind === "warning");
+  element.classList.toggle("info", kind === "info");
 }
 
 function table(selector, rows, columns) {
@@ -63,7 +151,7 @@ function table(selector, rows, columns) {
   host.replaceChildren();
   if (!rows.length) {
     const p = document.createElement("p");
-    p.className = "muted";
+    p.className = "empty-text";
     p.textContent = "Chưa có dữ liệu.";
     host.append(p);
     return;
@@ -79,18 +167,39 @@ function table(selector, rows, columns) {
   const body = element.createTBody();
   for (const item of rows) {
     const row = body.insertRow();
+    if (item._runId) row.setAttribute("aria-selected", String(state.selectedRun === item._runId));
     for (const [key] of columns) {
       const cell = row.insertCell();
       const value = item[key];
       if (value instanceof Node) cell.append(value);
-      else cell.textContent = typeof value === "object" && value !== null ? JSON.stringify(value) : String(value ?? "—");
+      else if (typeof value === "object" && value !== null) {
+        const details = document.createElement("details");
+        details.className = "raw-details";
+        const summary = document.createElement("summary");
+        summary.textContent = "Xem dữ liệu gốc";
+        const content = document.createElement("pre");
+        content.textContent = JSON.stringify(value, null, 2);
+        details.append(summary, content);
+        cell.append(details);
+      } else if (key === "amount") {
+        cell.textContent = formatMoney(value);
+        cell.className = "numeric";
+      } else if (key === "error_code") {
+        const code = document.createElement("span");
+        code.className = "error-code";
+        code.textContent = String(value);
+        cell.append(code);
+      } else cell.textContent = String(value ?? "—");
     }
   }
   host.append(element);
 }
 
 function runButton() {
-  $("#run-button").disabled = state.busy || !state.uploadId;
+  const button = $("#run-button");
+  setButtonLoading(button, state.busy, state.busy ? "Đang xử lý…" : "Chạy ETL");
+  button.disabled = state.busy || state.uploading || !state.uploadId;
+  $("#run-hint").textContent = state.busy ? "Một lượt đang hoạt động. Đợi hoàn tất trước khi chạy tiếp." : state.uploadId ? "CSV đã sẵn sàng. Dữ liệu đích được giữ khi chạy lại." : "Tải lên và kiểm tra CSV để bắt đầu.";
 }
 
 function paintSteps(run) {
@@ -101,29 +210,22 @@ function paintSteps(run) {
     if (run.status === "completed" || index < current) element.classList.add("done");
     else if (index === current) element.classList.add(["failed", "interrupted"].includes(run.status) ? "failed" : "active");
     if (["failed", "interrupted"].includes(run.status) && index === current) element.classList.add("failed");
+    if (index === current) element.setAttribute("aria-current", "step");
+    else element.removeAttribute("aria-current");
   });
   const status = labels[run.status] || run.status;
   const warning = run.status === "completed" && run.error
     ? ` · Dữ liệu đã commit; cảnh báo: ${run.error}`
     : run.error ? ` · ${run.error}` : "";
-  $("#run-status").textContent = `${status} · ${run.run_id} · Bước: ${run.current_step}${warning}`;
+  $("#run-status").textContent = `${status} · ${run.run_id.slice(0, 8)} · ${stepLabels[run.current_step] || run.current_step}${warning}`;
 }
 
 async function overview() {
   const data = await api("/overview");
   $("#student-count").textContent = data.students;
   $("#payment-count").textContent = data.payments;
-  const [whole = "0", fraction = ""] = String(data.total_amount).split(".");
-  const formatter = new Intl.NumberFormat("vi-VN", {
-    style: "currency", currency: "VND", minimumFractionDigits: 2, maximumFractionDigits: 2,
-  });
-  const exactWhole = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(BigInt(whole || "0"));
-  const exactFraction = fraction.padEnd(2, "0").slice(0, 2);
-  $("#total-amount").textContent = formatter.formatToParts(0).map((part) => {
-    if (part.type === "integer") return exactWhole;
-    if (part.type === "fraction") return exactFraction;
-    return part.value;
-  }).join("");
+  $("#total-amount").textContent = formatMoney(data.total_amount);
+  $("#latest-run").textContent = data.latest_run ? `Lượt gần nhất: ${labels[data.latest_run.status] || data.latest_run.status} · ${new Date(data.latest_run.started_at).toLocaleString("vi-VN")}` : "Chưa có lượt đồng bộ. Bắt đầu bằng việc tải CSV sinh viên.";
 }
 
 async function target() {
@@ -132,8 +234,11 @@ async function target() {
     api(`/students?q=${encodeURIComponent(query)}`),
     api(`/payments${query ? `?student_code=${encodeURIComponent(query)}` : ""}`),
   ]);
+  if ($("#student-search").value.trim() !== query) return;
   table("#students", students, [["student_code", "Mã sinh viên"], ["full_name", "Họ tên"], ["birth_date", "Ngày sinh"], ["email", "Email"]]);
   table("#payments", payments, [["payment_id", "Giao dịch"], ["student_code", "Sinh viên"], ["amount", "Số tiền (VND)"], ["payment_date", "Ngày thanh toán"]]);
+  $("#students-shown").textContent = `${students.length} dòng đang hiển thị`;
+  $("#payments-shown").textContent = `${payments.length} dòng đang hiển thị`;
 }
 
 function isPending(run) {
@@ -142,24 +247,37 @@ function isPending(run) {
 
 async function history() {
   const runs = await api("/runs");
+  state.runs = runs;
   state.busy = runs.some(isPending);
   runButton();
-  table("#history", runs.map((run) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "secondary";
-    button.textContent = "Xem";
-    button.setAttribute("aria-pressed", String(state.selectedRun === run.run_id));
-    button.addEventListener("click", () => selectRun(run.run_id).catch((error) => notice(error.message, "error")));
-    return {
-      id: run.run_id.slice(0, 8), started: new Date(run.started_at).toLocaleString("vi-VN"),
-      status: labels[run.status] || run.status, rejected: run.stats.rejected ?? "—", button,
-    };
-  }), [["id", "Mã lượt"], ["started", "Bắt đầu"], ["status", "Trạng thái"], ["rejected", "Bị loại"], ["button", "Chi tiết"]]);
+  renderHistory();
+  $("#nav-run-count").hidden = !runs.length;
+  $("#nav-run-count").textContent = String(runs.length);
   const active = runs.find(isPending);
   if (active) paintSteps(active);
   else if (runs.length && !state.selectedRun) paintSteps(runs[0]);
   return runs;
+}
+
+function renderHistory() {
+  const query = $("#history-search").value.trim().toLowerCase();
+  const status = $("#history-status").value;
+  const runs = state.runs.filter(run => (!query || run.run_id.toLowerCase().includes(query)) && (!status || run.status === status));
+  $("#history-count").textContent = `${runs.length}/${state.runs.length} lượt đã tải`;
+  table("#history", runs.map((run) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button secondary";
+    button.textContent = "Xem";
+    button.append(icon("arrow-up-right"));
+    button.setAttribute("aria-label", `Xem lượt ${run.run_id}`);
+    button.setAttribute("aria-pressed", String(state.selectedRun === run.run_id));
+    button.addEventListener("click", () => selectRun(run.run_id).catch((error) => notice(error.message, "error")));
+    return {
+      _runId: run.run_id, id: run.run_id.slice(0, 8), started: new Date(run.started_at).toLocaleString("vi-VN"),
+      status: badge(labels[run.status] || run.status, run.status === "completed" ? "success" : run.status === "failed" ? "danger" : isPending(run) ? "info" : "warning"), rejected: run.stats.rejected ?? "—", button,
+    };
+  }), [["id", "Mã lượt"], ["started", "Bắt đầu"], ["status", "Trạng thái"], ["rejected", "Bị loại"], ["button", "Chi tiết"]]);
 }
 
 function clearSelectedRunData() {
@@ -179,6 +297,9 @@ function clearSelectedRunData() {
   $("#lineage-target").textContent = "";
   $("#lineage-outcome").textContent = "";
   state.evidenceRows = [];
+  $("#rejection-count").textContent = "—";
+  $("#action-count").textContent = "—";
+  $("#run-error").hidden = true;
 }
 
 function renderArtifacts(runId, artifacts) {
@@ -187,6 +308,7 @@ function renderArtifacts(runId, artifacts) {
   for (const name of artifacts) {
     const wrap = document.createElement("span");
     wrap.className = "artifact-item";
+    wrap.append(icon("file-json"));
     const path = artifactPath(runId, name);
     const view = document.createElement("button");
     view.type = "button";
@@ -258,13 +380,9 @@ function renderEvidenceRecord(index) {
   if (!row) return;
   $("#lineage-compare").hidden = false;
   $("#lineage-source").textContent = `${sourceLabels[row.entity]} · dòng/ID nguồn ${row.sourceRow} · khóa ${row.key || "chưa xác định"}`;
-  $("#lineage-raw").textContent = JSON.stringify(row.raw.data, null, 2);
-  $("#lineage-clean").textContent = row.clean
-    ? JSON.stringify({ source_row: row.clean.source_row, data: row.clean.data }, null, 2)
-    : "Không có bản ghi clean trong lượt này.";
-  $("#lineage-target").textContent = row.target
-    ? JSON.stringify(row.target, null, 2)
-    : "Không có bản ghi tương ứng trong snapshot đích của lượt này.";
+  renderRecordFields("#lineage-raw", row.raw.data, "Không có dữ liệu nguồn.");
+  renderRecordFields("#lineage-clean", row.clean?.data, "Dòng này không được giữ sau bước chuẩn hóa.", row.raw.data);
+  renderRecordFields("#lineage-target", row.target, "Không có bản đích để đối chiếu từ dòng này.");
   const outcomes = [];
   if (row.action) outcomes.push(`Hành động Load: ${actionLabels[row.action.action] || row.action.action}.`);
   if (row.rejections.length) {
@@ -305,11 +423,13 @@ function renderEvidenceSelector() {
 }
 
 function renderRunTables(rejections, actions) {
+  $("#rejection-count").textContent = String(rejections.length);
+  $("#action-count").textContent = String(actions.length);
   table("#rejections", rejections, rejectionColumns);
   table("#actions", actions.map((item) => ({
     ...item,
     entity: item.entity === "students" ? "Sinh viên" : "Thanh toán",
-    action_label: actionLabels[item.action] || item.action,
+    action_label: badge(actionLabels[item.action] || item.action, ["inserted", "updated"].includes(item.action) ? "success" : ["conflict", "rejected"].includes(item.action) ? "warning" : "muted-badge"),
   })), actionColumns);
 }
 
@@ -342,7 +462,7 @@ async function showCompletedEvidence(runId) {
   state.evidenceRows = buildEvidenceRows({ studentsRaw, paymentsRaw, studentsClean, paymentsClean, snapshot, rejections, actions });
   $("#lineage-search").disabled = false;
   $("#lineage-record").disabled = false;
-  $("#lineage-state").textContent = `${state.evidenceRows.length} bản ghi nguồn của lượt ${runId} · dữ liệu artifacts và nhật ký cùng run_id.`;
+  $("#lineage-state").textContent = `${state.evidenceRows.length} dòng nguồn trong lượt này. Nền xanh nhạt đánh dấu giá trị đã chuẩn hóa so với nguồn.`;
   renderEvidenceSelector();
 }
 
@@ -351,21 +471,43 @@ async function selectRun(id) {
     state.selectedRun = id;
     writeStorage("etlSelectedRunId", id);
     clearSelectedRunData();
+    resultTab("lineage");
   }
   $("#run-detail").hidden = false;
-  $("#detail-title").textContent = `Lượt chạy ${id.slice(0, 8)}`;
+  $("#run-placeholder").hidden = true;
+  $("#detail-title").textContent = id.slice(0, 8);
+  $("#detail-title").title = id;
+  renderHistory();
   $("#detail-status").textContent = "Đang tải trạng thái lượt chạy…";
   $("#run-stats").textContent = "";
   $("#lineage-state").textContent = "Chỉ đọc artifacts khi backend báo đã sẵn sàng.";
 
   const run = await api(`/runs/${encodeURIComponent(id)}`);
   if (state.selectedRun !== id) return;
-  $("#detail-status").textContent = `${labels[run.status] || run.status} · ${run.run_id}${run.error ? ` · ${run.status === "completed" ? "Dữ liệu đã commit; " : ""}${run.error}` : ""}`;
+  $("#detail-status").textContent = `${labels[run.status] || run.status} · ${new Date(run.started_at).toLocaleString("vi-VN")}`;
+  $("#detail-step").textContent = stepLabels[run.current_step] || run.current_step;
+  $("#detail-step").className = `badge ${run.status === "failed" ? "danger" : run.status === "completed" ? "success" : "info"}`;
+  const stats = run.stats || {};
+  const sum = (a, b) => Number.isFinite(stats[a]) && Number.isFinite(stats[b]) ? String(stats[a] + stats[b]) : "—";
+  $("#run-input").textContent = sum("input_students", "input_payments");
+  $("#run-clean").textContent = sum("clean_students", "clean_payments");
+  $("#run-target").textContent = sum("target_students", "target_payments");
+  $("#run-rejected").textContent = String(stats.rejected ?? "—");
+  $("#run-error").hidden = !run.error;
+  $("#run-error").classList.toggle("warning", run.status === "completed");
+  $("#run-error-title").textContent = run.status === "completed" ? "Dữ liệu đã nạp, tệp kết quả chưa đầy đủ" : `Lượt dừng tại bước ${stepLabels[run.current_step] || run.current_step}`;
+  $("#run-error-message").textContent = run.error || "";
   $("#run-stats").textContent = JSON.stringify(run.stats, null, 2);
   paintSteps(run);
+  if ($("#notice").dataset.runId === id) {
+    if (run.status === "completed" && run.artifacts_ready) notice(`Lượt ${id.slice(0, 8)} đã hoàn tất. ${run.stats.rejected ?? 0} dòng bị loại; xem chi tiết để đối soát.`);
+    else if (["failed", "interrupted"].includes(run.status)) notice(`Lượt ${id.slice(0, 8)} dừng tại bước ${stepLabels[run.current_step] || run.current_step}. Xem lỗi và nhật ký bên dưới.`, "error");
+    else if (run.status === "completed" && run.error) notice(`Lượt ${id.slice(0, 8)} đã nạp dữ liệu nhưng chưa xuất đủ tệp kết quả.`, "warning");
+  }
 
   if (["failed", "interrupted"].includes(run.status)) {
-    $("#lineage-state").textContent = "Lượt chưa hoàn tất; chỉ có thể xem nhật ký database đã ghi nhận.";
+    $("#lineage-state").textContent = "Lượt chưa hoàn tất. Xem bước lỗi ở trên và nhật ký đã ghi nhận ở các thẻ bên cạnh.";
+    $("#artifact-links").textContent = "Tệp của lượt này chưa sẵn sàng để xem hoặc tải. Xem nhật ký máy chủ để chẩn đoán.";
     await showPartialDatabaseResults(id);
     return;
   }
@@ -389,14 +531,18 @@ async function selectRun(id) {
 
 async function checkHealth() {
   const health = await api("/health");
-  $("#health").textContent = health.ready ? "Nguồn và đích đã sẵn sàng" : "Kiểm tra kết nối hoặc khởi tạo schema";
+  $("#health").textContent = health.ready ? "Nguồn & đích sẵn sàng" : "Kết nối chưa sẵn sàng";
   $("#health").classList.toggle("good", health.ready);
   $("#health").classList.toggle("bad", !health.ready);
+  const sourceReady = health.databases.source === "connected" && health.schema.source === "ready";
+  $("#mysql-state").textContent = sourceReady ? "Đã kết nối" : "Chưa sẵn sàng";
+  $("#mysql-state").className = `badge ${sourceReady ? "success" : "warning"}`;
 }
 
 async function refresh() {
   const results = await Promise.allSettled([overview(), history(), target(), checkHealth()]);
   for (const result of results) if (result.status === "rejected") notice(result.reason.message, "error");
+  if (results.every(result => result.status === "fulfilled")) $("#last-refreshed").textContent = `Cập nhật ${new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}`;
   if (state.selectedRun) {
     try { await selectRun(state.selectedRun); }
     catch (error) { notice(error.message, "error"); }
@@ -406,27 +552,49 @@ async function refresh() {
 $("#upload-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = event.submitter;
-  button.disabled = true;
+  const file = $("#csv-file").files[0];
+  if (!file) return;
+  state.uploading = true;
+  $("#csv-file").disabled = true;
+  setButtonLoading(button, true, "Đang kiểm tra…");
+  runButton();
   try {
     const form = new FormData(event.currentTarget);
+    // Disabled inputs are not included by FormData. Capture this selected file.
+    form.set("file", file, file.name);
     const data = await api("/uploads/students", { method: "POST", body: form });
     state.uploadId = data.upload_id;
     writeStorage("etlUploadId", data.upload_id);
+    writeStorage("etlUploadName", file.name);
     runButton();
-    $("#upload-info").textContent = `${data.rows} dòng đã nhận · Tệp ${data.upload_id.slice(0, 8)}`;
+    $("#upload-info").textContent = `${data.rows} dòng đã nhận. Sẵn sàng đồng bộ.`;
+    $("#csv-state").textContent = `${data.rows} dòng`;
+    $("#csv-state").className = "badge success";
+    $("#preview-title").textContent = `Sinh viên · ${data.preview.length}/${data.rows} dòng xem trước`;
     table("#source-preview", data.preview.map((record) => record.data), [
       ["student_code", "Mã gốc"], ["full_name", "Họ tên"], ["birth_date", "Ngày sinh"],
       ["email", "Email"], ["updated_at", "Phiên bản"],
     ]);
     $("details.preview").open = true;
     notice("Đã kiểm tra cấu trúc CSV. Quy tắc từng bản ghi sẽ được kiểm tra khi chạy ETL.");
-  } catch (error) { notice(error.message, "error"); }
-  finally { button.disabled = false; }
+  } catch (error) {
+    state.uploadId = null;
+    writeStorage("etlUploadId", "");
+    $("#csv-state").textContent = "Cần kiểm tra lại";
+    $("#csv-state").className = "badge danger";
+    $("#upload-info").textContent = "Tệp chưa được chấp nhận. Chỉnh lại hoặc chọn tệp khác.";
+    notice(error.message, "error");
+  } finally {
+    state.uploading = false;
+    $("#csv-file").disabled = false;
+    setButtonLoading(button, false, "Tải lên & kiểm tra");
+    runButton();
+  }
 });
 
 $("#preview-payments").addEventListener("click", async () => {
   const button = $("#preview-payments");
-  button.disabled = true;
+  setButtonLoading(button, true, "Đang đọc…");
   try {
     const data = await api("/sources/payments");
     table("#source-preview", data.preview.map((record) => record.data), [
@@ -434,9 +602,11 @@ $("#preview-payments").addEventListener("click", async () => {
       ["payment_date", "Ngày"], ["updated_at", "Phiên bản"],
     ]);
     $("details.preview").open = true;
+    $("#source-payment-info").textContent = `${data.rows} giao dịch đã đọc từ nguồn.`;
+    $("#preview-title").textContent = `Thanh toán · ${data.preview.length}/${data.rows} dòng xem trước`;
     notice(`Đã đọc ${data.rows} giao dịch từ MySQL nguồn.`);
   } catch (error) { notice(error.message, "error"); }
-  finally { button.disabled = false; }
+  finally { setButtonLoading(button, false, "Xem dữ liệu nguồn"); }
 });
 
 $("#run-button").addEventListener("click", async () => {
@@ -451,17 +621,22 @@ $("#run-button").addEventListener("click", async () => {
     writeStorage("etlSelectedRunId", run.run_id);
     clearSelectedRunData();
     $("#artifact-preview").hidden = true;
-    notice(`Backend đã nhận lượt ${run.run_id.slice(0, 8)} (HTTP 202). Đang chờ kết quả thực tế.`);
+    notice(`Đã tiếp nhận lượt ${run.run_id.slice(0, 8)}. Đang xử lý dữ liệu…`, "info");
+    $("#notice").dataset.runId = run.run_id;
+    window.location.hash = "results";
     await selectRun(run.run_id);
     await history();
   } catch (error) {
     notice(error.message, "error");
-    state.busy = false;
-    runButton();
+    try { await history(); } catch { state.busy = false; runButton(); }
   }
 });
 
-$("#refresh").addEventListener("click", () => refresh());
+$("#refresh").addEventListener("click", async () => {
+  const button = $("#refresh");
+  setButtonLoading(button, true, "Đang tải…");
+  try { await refresh(); } finally { setButtonLoading(button, false, "Làm mới dữ liệu"); }
+});
 $("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   target().catch((error) => notice(error.message, "error"));
@@ -469,8 +644,64 @@ $("#search-form").addEventListener("submit", (event) => {
 $("#lineage-search").addEventListener("input", renderEvidenceSelector);
 $("#lineage-record").addEventListener("change", (event) => renderEvidenceRecord(Number(event.currentTarget.value)));
 
-if (state.uploadId) $("#upload-info").textContent = `Đang chọn tệp đã tải: ${state.uploadId.slice(0, 8)}. Có thể tải tệp khác để thay thế.`;
-if (state.selectedRun) $("#run-detail").hidden = false;
+$("#history-search").addEventListener("input", renderHistory);
+$("#history-status").addEventListener("change", renderHistory);
+$("#notice-close").addEventListener("click", () => { $("#notice").hidden = true; $("#notice").dataset.runId = ""; });
+$("#copy-run-id").addEventListener("click", async () => {
+  if (!state.selectedRun) return;
+  try { await navigator.clipboard.writeText(state.selectedRun); notice("Đã sao chép mã lượt chạy."); }
+  catch { notice(`Mã lượt chạy: ${state.selectedRun}`, "info"); }
+});
+
+function fileSelected() {
+  if (state.uploading) return;
+  const file = $("#csv-file").files[0];
+  if (!file) return;
+  state.uploadId = null;
+  writeStorage("etlUploadId", "");
+  $("#file-name").textContent = file.name;
+  $("#upload-info").textContent = "Tải lên & kiểm tra tệp mới trước khi đồng bộ.";
+  $("#csv-state").textContent = "Chưa kiểm tra";
+  $("#csv-state").className = "badge muted-badge";
+  runButton();
+}
+$("#csv-file").addEventListener("change", fileSelected);
+const uploadZone = $("#upload-zone");
+uploadZone.addEventListener("dragover", event => { event.preventDefault(); if (!state.uploading) uploadZone.classList.add("dragging"); });
+uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragging"));
+uploadZone.addEventListener("drop", event => {
+  event.preventDefault();
+  uploadZone.classList.remove("dragging");
+  if (state.uploading || !event.dataTransfer?.files.length) return;
+  const transfer = new DataTransfer();
+  transfer.items.add(event.dataTransfer.files[0]);
+  $("#csv-file").files = transfer.files;
+  fileSelected();
+});
+
+const resultTabs = [...document.querySelectorAll("[data-result-tab]")];
+for (const [index, button] of resultTabs.entries()) {
+  button.addEventListener("click", () => resultTab(button.dataset.resultTab));
+  button.addEventListener("keydown", event => {
+    let next;
+    if (event.key === "ArrowRight") next = (index + 1) % resultTabs.length;
+    if (event.key === "ArrowLeft") next = (index - 1 + resultTabs.length) % resultTabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = resultTabs.length - 1;
+    if (next === undefined) return;
+    event.preventDefault();
+    resultTab(resultTabs[next].dataset.resultTab, true);
+  });
+}
+window.addEventListener("hashchange", applyView);
+applyView();
+if (state.uploadId) {
+  $("#file-name").textContent = readStorage("etlUploadName") || "CSV đã tải lên";
+  $("#upload-info").textContent = `Đang dùng tệp đã nhận · ${state.uploadId.slice(0, 8)}`;
+  $("#csv-state").textContent = "Đã tải lên";
+  $("#csv-state").className = "badge success";
+}
+if (state.selectedRun) { $("#run-detail").hidden = false; $("#run-placeholder").hidden = true; }
 runButton();
 refresh();
 

@@ -4,6 +4,14 @@ Người nhận: **Dương Văn Nguyên — B24DCCC219**, được xác nhận n
 
 Người kiểm tra chéo chính: **Lâm Đức Bảo — Người 1**. Bạn kiểm tra chéo Transform/backend của **Nguyễn Hoài Nam — Người 2, nhóm trưởng** qua dữ liệu, API và giao diện; không chỉ chụp ảnh trạng thái thành công.
 
+## Trạng thái bàn giao ngày 05/12/2026
+
+Đã có phần triển khai đối chiếu raw → clean → snapshot theo run_id, nhật ký hành động nạp và xử lý trạng thái artifacts; xem [báo cáo D3](../reports/member-3.md#9-tiến-độ-theo-mã-d3). Mã đã gộp vào nhánh riêng Bảo để chuẩn bị [bàn giao Nam](../handoff.md), chưa tự xác nhận đã lên main hoặc toàn bộ D3 hoàn thành.
+
+Sau gộp, theo yêu cầu người dùng đã nâng cấp bố cục và thao tác trên nhánh Bảo; báo cáo D3 mục 13 ghi kết quả Edge tự động, SQLite/MySQL và ảnh. Nguyên nhận cả phần UI mới khi cập nhật bản tích hợp, tiếp tục kiểm tra tay và hoàn thiện minh chứng; không coi các phép thử tự động là chữ ký của mình hoặc của Bảo.
+
+Còn cần tự kiểm tra trình duyệt desktop/màn hình hẹp/bàn phím, upload lỗi/hai tab/refresh/chuyển lượt, phối hợp KT và bổ sung ảnh/báo cáo. Bảo kiểm tra chéo giao diện; Nam rà backend/contract và tổng hợp. Các yêu cầu D3-01…D3-06 và người xác minh giữ nguyên. Không đánh dấu checklist dưới đây chỉ dựa trên test API hoặc việc merge mã.
+
 ## Mục tiêu và phần đã có
 
 Người xem phải thao tác được, hiểu dữ liệu đã thay đổi thế nào và truy vết kết quả thật. Đã có trang web, upload, preview, nút chạy, trạng thái, lịch sử, xem/tải JSON, tra cứu đích. Nhiệm vụ tiếp theo là cải thiện trải nghiệm và kiểm chứng trên trình duyệt.

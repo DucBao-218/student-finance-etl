@@ -12,6 +12,18 @@ Sau phân công, ngày **04/12/2026** đã triển khai phần kỹ thuật Memb
 
 Ngày **05/12/2026**: rà soát phần Member 3 và các điểm nối UI–API–ETL. Đã sửa cách ghép bằng chứng để tra cứu theo khóa tuyến tính thay vì quét lặp, giữ chính xác hai số lẻ của tổng tiền dashboard, và giới hạn chiều cao nhật ký. Results API chỉ cho liệt kê/tải artifacts khi run completed và đủ tệp; có test API cho HTTP 409 trước khi sẵn sàng. Đã cập nhật script nghiệm thu MySQL của Member 1 để xử lý 409 artifacts trong ca thất bại. Sau đó bộ Compose MySQL 8.4.13 đạt **47 passed, 1 skipped**; test concurrency MySQL chạy riêng đạt **1 passed, 0 skipped**. Stack cô lập đã được dọn. Walkthrough trình duyệt, acceptance sandbox Member 1 và xác minh độc lập vẫn còn chờ. Báo cáo [Member 3](reports/member-3.md) và [verification](verification.md) ghi chi tiết.
 
+**Chuẩn bị bàn giao Người 2 ngày 05/12/2026:** mã Member 3 ở `c28f80f` đã gộp vào nhánh riêng `B24DCCC033-Bao`; tại thời điểm rà soát, `main` vẫn ở `a066472`. Sau đó người dùng yêu cầu nâng cấp trải nghiệm web: đã có ba khu vực, kéo thả CSV, bộ lọc lịch sử và thẻ đối chiếu/nhật ký/tệp, dùng Lucide SVG cục bộ. Kiểm tra cục bộ đạt **32 passed, 1 skipped**; khi Docker Engine hoạt động trở lại đã chạy bộ gồm MySQL trên máy Bảo, đạt **47 passed, 1 skipped**. Edge tự động kiểm tra desktop/mobile và chạy hai lượt trên sandbox MySQL hiện có, giữ nguyên toàn bộ dữ liệu nghiệp vụ 49/54, tổng 16.312.345 VND. Xem [verification](verification.md) và [minh chứng UI](reports/ui-refresh-evidence.json). Đây chưa phải nghiệm thu độc lập; bản nâng cấp/tài liệu cần commit/push trước khi Nam nhận theo [bàn giao](handoff.md).
+
+| Người tiếp tục | Trọng tâm tiếp theo | Điều kiện chốt |
+|---|---|---|
+| Nam — Người 2 | D2-01…D2-06, xác nhận contract artifacts/collector, tích hợp và báo cáo chung | Kết quả kiểm tra, nhận xét độc lập và gói nộp khớp phiên bản mã |
+| Nguyên — Người 3 | Walkthrough, kiểm tra ngoại lệ trên web, minh chứng KT và hoàn thiện báo cáo D3 | Các việc D3 còn chờ trong báo cáo có kết quả/ảnh đúng run_id, được kiểm tra chéo |
+| Bảo — Người 1 | Hỗ trợ MySQL/full acceptance sau đổi API và kiểm tra chéo giao diện | Đối chiếu dữ liệu/ảnh/snapshot, ghi nhận lỗi hoặc kết quả thực tế |
+
+Phần triển khai D3 đã có, chưa đồng nghĩa toàn bộ D3 đã nghiệm thu. Đợt bàn giao không chuyển các việc giao diện/ảnh của Nguyên sang Nam và không xác nhận thay thành viên.
+
+Người dùng đã chốt phần màu, hover và highlight nền của bản UX ngày 05/12. Hồ sơ bàn giao hiện chỉ rõ thứ tự Nam nhận bản tích hợp, dựng trên máy riêng, tiếp tục D2 và phối hợp các ca còn thiếu; xem checklist trong [handoff](handoff.md). Phần đã chốt là trải nghiệm hiển thị, các mục nghiệm thu độc lập bên dưới vẫn giữ đúng trạng thái.
+
 ## Đã có, không cần viết lại từ đầu
 
 | Phần | Vị trí | Việc tiếp theo |
@@ -22,7 +34,7 @@ Ngày **05/12/2026**: rà soát phần Member 3 và các điểm nối UI–API�
 | Contract ETL và response API | contracts.py, api/schemas.py | Giữ tương thích, bổ sung khi có nhu cầu cụ thể |
 | Extract–Transform–Load cơ bản | app/etl/ | Đọc hiểu, bổ sung ca kiểm thử, sửa lỗi tìm thấy |
 | Lịch sử, dòng loại, artifacts và khóa | runner.py, models.py, artifacts.py | Kiểm chứng thao tác ngoài bộ test và thu minh chứng |
-| Web upload/chạy/xem dữ liệu | templates/, static/, api/ | Cải thiện đối chiếu trước/sau và kiểm thử trình duyệt |
+| Web upload/chạy/xem dữ liệu và đối chiếu bản ghi | templates/, static/, api/ | Kiểm chứng đối chiếu đúng run_id trên trình duyệt, kiểm tra ngoại lệ và sửa lỗi phát hiện |
 | Dataset/đáp án độc lập | data/, sql/ | Giải thích và kiểm tra được kết quả |
 | Kiểm tra cục bộ/MySQL/CI | scripts/check.py, compose.test.yaml, .github/ | Chạy cùng quy trình trên máy thành viên và khi ghép mã |
 
@@ -42,7 +54,7 @@ Xem [verification.md](verification.md) để biết số bài và môi trường
 - [ ] Lưu minh chứng hai lượt qua HTTP/web thật, không reset giữa hai lượt.
 - [ ] Thực hiện/xác minh KT1–KT4 theo [acceptance-cases.md](acceptance-cases.md), điền [sổ minh chứng](evidence-register.md); không tự coi kết quả test nền là bộ ca mới đã đạt.
 - [ ] Thử lỗi/ngoại lệ có chủ đích và ghi nhận hành vi trên MySQL.
-- [ ] Hoàn thiện đối chiếu trước/sau dễ hiểu, thông báo và thao tác web.
+- [ ] Kiểm chứng phần đối chiếu trước/sau, thông báo và thao tác web đã triển khai; sửa lỗi nếu có và lưu ảnh.
 - [ ] Soạn báo cáo, phần so sánh script/tại chỗ/cloud, nhận xét và tài liệu tham khảo.
 - [ ] Cài trên máy khác, diễn tập bảo vệ và kiểm tra gói nộp.
 
