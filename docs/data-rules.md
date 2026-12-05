@@ -8,8 +8,8 @@ Các quy tắc này là lựa chọn khởi đầu của dự án, không phải
 | Mã sinh viên | Trim, chữ hoa, mẫu `SV` + 3–8 chữ số; giữ số 0 đầu |
 | Họ tên | Bắt buộc, gộp khoảng trắng, giữ dấu, tối đa 200 ký tự |
 | Email | Bắt buộc, trim, chữ thường; kiểm tra cấu trúc cơ bản, tối đa 254 ký tự |
-| Ngày | `DD/MM/YYYY` hoặc `YYYY-MM-DD`; phải là ngày tồn tại |
-| Phiên bản nguồn | `updated_at` ISO 8601 có múi giờ; chuyển về UTC; thiếu/sai thì loại |
+| Ngày | Chấp nhận ngày tồn tại theo `DD/MM/YYYY` hoặc `YYYY-MM-DD`. Ví dụ `03/04/2026` → `2026-04-03` (ngày 3 tháng 4). |
+| Phiên bản nguồn | `updated_at` phải là ISO 8601 có múi giờ và được chuyển về UTC trước khi so sánh. Ví dụ `2026-04-01T07:00:00+07:00` và `2026-04-01T00:00:00Z` là cùng phiên bản. Giá trị thiếu hoặc sai bị loại. |
 | Mã giao dịch | Giữ định danh gồm 1–40 ký tự chữ hoa, số, `_`, `-`; trim |
 | Tiền | Decimal/DECIMAL(15,2), dương, tối đa 2 chữ số lẻ; demo dùng VND |
 | Quan hệ | Thanh toán phải liên kết được với sinh viên hợp lệ trong đích sau nạp sinh viên |
@@ -17,7 +17,10 @@ Các quy tắc này là lựa chọn khởi đầu của dự án, không phải
 
 ## Trùng và cập nhật
 
-Chuẩn hóa và kiểm tra trước khi nhóm theo khóa. Bản không hợp lệ được loại riêng; trong các bản hợp lệ cùng khóa, chọn phiên bản mới nhất. Trùng chuẩn hóa ở phiên bản mới nhất giữ một bản. Nếu các bản mới nhất cùng phiên bản mà khác nội dung, cách ly cả nhóm khóa; không tùy ý chọn một bản.
+Transform chuẩn hóa và kiểm tra từng dòng trước khi nhóm theo khóa đã chuẩn hóa. Dòng không hợp lệ bị loại riêng với mã lỗi tương ứng. Trong mỗi nhóm bản hợp lệ, Transform xét phiên bản mới nhất theo `source_updated_at`.
+
+- Nếu các bản mới nhất có cùng nội dung sau chuẩn hóa, giữ bản gặp trước trong thứ tự đầu vào Transform. Các bản trùng còn lại ở cùng phiên bản nhận `DUPLICATE`. Các bản hợp lệ cũ hơn nhận `SUPERSEDED`. Xem [ví dụ truy vết](data-mapping.md#truy-vết-dòng-nguồn).
+- Nếu các bản mới nhất khác nội dung sau chuẩn hóa, cả nhóm bản hợp lệ nhận `SOURCE_CONFLICT`, kể cả bản hợp lệ cũ hơn. Khi đảo thứ tự đầu vào, nhóm vẫn bị cách ly, không sinh bản clean và tập `source_row` nhận `SOURCE_CONFLICT` giữ nguyên.
 
 | So với đích | Hành động |
 |---|---|
