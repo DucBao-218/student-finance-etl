@@ -309,7 +309,9 @@ def main():
         with httpx.Client(base_url=args.base_url, timeout=15, trust_env=False) as client:
             acceptance = Acceptance(client, engines, output, args.timeout)
             acceptance.execute()
-            print(f"PASS Member 1 machine checks: {output / 'report.json'}")
+            # Keep the CLI success line printable even on Windows CP1252 when
+            # the checkout's parent directory contains Vietnamese characters.
+            print(f"PASS Member 1 machine checks: {(output / 'report.json').relative_to(PROJECT_ROOT).as_posix()}")
     finally:
         for engine in engines.values():
             engine.dispose()

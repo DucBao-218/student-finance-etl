@@ -1,5 +1,13 @@
 # Kiểm tra nền dùng chung
 
+## Kết quả mới nhất — hoàn thiện tích hợp 05/12/2026
+
+Sau nhận Member 2 tới 209fc69 và hoàn thiện working tree: **42 passed/1 skipped** cục bộ, **60 passed/1 skipped** bộ SQLite/MySQL, exit 0. Full acceptance mới **11/11**; Edge **8 nhóm fixture + 9 nhóm MySQL** đạt, gồm hai tab/409, lỗi disk sau commit, source failure/recovery, chuyển lượt/download và 390/768/1440 px. Đã đọc lại raw/manifest/snapshot bằng stdlib không gọi ETL/reconcile. OpenAPI đã sửa để khai báo lỗi thực tế.
+
+Nguồn hiện hành: [nghiệm thu kỹ thuật](technical-acceptance.md), [sổ ca](evidence-register.md), [index/JUnit/ZIP/ảnh](evidence/integration-20261205/index.json). Codex thực thi ba góc nhìn theo ủy quyền, không ghi thành ba chữ ký. Build sạch container trên cùng host không phải máy vật lý thứ hai. Còn cảnh báo Starlette/httpx và JUnit record_property/xunit2, tests vẫn đạt. Báo cáo cuối hoãn đến khi chốt.
+
+**Các mục tiếp theo là lịch sử**, gồm các số 30/43, 32/47 và các câu chờ full acceptance/browser/Member 2; không phải trạng thái bản hiện tại.
+
 Mốc cập nhật hồ sơ: **05/12/2026**. Kết quả của từng đợt và máy thực hiện được giữ riêng; không dùng các mục lịch sử bên dưới làm kết quả mới nhất.
 
 ## Nâng cấp trải nghiệm web ngày 05/12/2026

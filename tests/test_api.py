@@ -3,7 +3,9 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
+from app.api.schemas import ErrorResponse
 from app.contracts import RunStatus, Step
 from app.db.models import ETLRun, PipelineLock
 from app.etl import runner
@@ -179,3 +181,45 @@ def test_upload_size_and_missing_file(environment):
     with TestClient(create_app(settings, db)) as client:
         assert client.post("/api/uploads/students", files={"file": ("large.csv", b"x" * 11)}).status_code == 413
         assert client.post("/api/runs", json={"upload_id": "00000000-0000-0000-0000-000000000000"}).status_code == 404
+
+
+def test_openapi_declares_actual_error_responses(environment):
+    settings, db = environment
+    with TestClient(create_app(settings, db)) as client:
+        paths = client.get("/openapi.json").json()["paths"]
+
+        def check(method, route, expected, path=None, **kwargs):
+            response = client.request(method, path or route, **kwargs)
+            assert response.status_code == expected
+            declared = paths[route][method.lower()]["responses"]
+            assert str(expected) in declared, (method, route, expected)
+            ErrorResponse.model_validate(response.json())
+            return response
+
+        check("POST", "/api/runs", 404, json={"upload_id": str(uuid4())})
+        check("POST", "/api/runs", 422, json={"upload_id": "invalid"})
+        check("POST", "/api/uploads/students", 422)
+        check("POST", "/api/uploads/students", 422, files={"file": ("bad.csv", b"code\n1\n")})
+        settings.max_upload_bytes = 10
+        check("POST", "/api/uploads/students", 413, files={"file": ("large.csv", b"x" * 11)})
+
+        run_id = runner.create_run(db, str(uuid4()))
+        route = "/api/runs/{run_id}"
+        check("GET", route, 404, f"/api/runs/{uuid4()}")
+        for suffix in ("/actions", "/rejections", "/artifacts", "/artifacts/{name}"):
+            check("GET", route + suffix, 404,
+                  f"/api/runs/{uuid4()}" + suffix.replace("{name}", "summary.json"))
+        for suffix in ("/artifacts", "/artifacts/{name}"):
+            check("GET", route + suffix, 409,
+                  f"/api/runs/{run_id}" + suffix.replace("{name}", "summary.json"))
+
+        settings.max_upload_bytes = 100000
+        uploaded = client.post("/api/uploads/students", files={
+            "file": ("students.csv", Path("data/samples/students.csv").read_bytes()),
+        })
+        assert uploaded.status_code == 201
+        check("POST", "/api/runs", 409, json={"upload_id": uploaded.json()["upload_id"]})
+
+        with db.source.begin() as connection:
+            connection.execute(text("DROP TABLE payments_source"))
+        check("GET", "/api/sources/payments", 503)

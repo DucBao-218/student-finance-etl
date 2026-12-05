@@ -517,6 +517,9 @@ async function selectRun(id) {
   }
   if (!run.artifacts_ready) {
     await showPartialDatabaseResults(id);
+    $("#artifact-links").textContent = run.error
+      ? "Tệp kết quả chưa được xuất đầy đủ sau khi commit. Xem nhật ký database ở các thẻ bên cạnh; dữ liệu đã nạp vẫn được giữ."
+      : "Backend đang xuất kết quả sau khi commit. Vui lòng chờ đủ tệp trước khi xem hoặc tải.";
     if (run.error) {
       $("#lineage-state").textContent = "Dữ liệu nghiệp vụ đã commit nhưng xuất artifacts chưa hoàn tất; chưa thể xem/tải tệp.";
       notice(`Lượt ${id.slice(0, 8)} đã commit dữ liệu. Cảnh báo xuất artifacts: ${run.error}`, "warning");

@@ -1,5 +1,11 @@
 # Kế hoạch phối hợp 3 thành viên
 
+## Điều chỉnh thực hiện 05/12/2026
+
+Người dùng ủy quyền Codex hoàn thiện kỹ thuật và kiểm tra theo cả ba vai trò, rồi đồng bộ tiến độ; **báo cáo học phần chỉ viết sau khi nhóm chốt dự án**. Chủ trì Bảo/Nam/Nguyên giữ nguyên. Kiểm tra D2→D1, D1→D3, D3→D2 đã thực hiện với bằng chứng thật, không ghi thành ba thành viên đã tự ký/diễn tập. [Kết quả](technical-acceptance.md), [sổ minh chứng](evidence-register.md).
+
+Phần kỹ thuật D1/D3 và D2-01…D2-04 đạt. D2-05 có bản thảo được Nam duyệt. D2-06 còn chờ chốt phiên bản/báo cáo/bộ nộp. Hạn nộp và lịch diễn tập do nhóm quyết định. Các mốc dưới là kế hoạch gốc/lịch sử; không cần lặp mọi ca đã đạt chỉ để đổi tên người ghi.
+
 Bắt đầu tại [mục lục tài liệu](README.md). Khung đã có nhiều chức năng; đọc [trạng thái](project-status.md) trước khi nhận việc để tránh viết lại. Tệp chung và chủ trì nằm ở [shared-files.md](shared-files.md).
 
 Cập nhật 01/12/2026: kết hợp cách nghiệm thu, kiểm tra chéo và bàn giao từ kế hoạch của nhóm trưởng. Giữ web, MySQL đích, dataset 120 dòng và chính sách phiên bản hiện có. Đây là cập nhật kế hoạch; không đánh dấu các ca demo mới là đã chạy.

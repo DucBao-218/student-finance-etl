@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: member1_demo_only
       MYSQL_ROOT_HOST: "%"
     ports:
-      - "127.0.0.1:33033:3306"
+      - "127.0.0.1:${MEMBER1_MYSQL_PORT:-33033}:3306"
     volumes:
       - member1_mysql:/var/lib/mysql
       - ./sql/001_databases.sql:/docker-entrypoint-initdb.d/001_databases.sql:ro
@@ -28,10 +28,10 @@ services:
       STORAGE_DIR: /workspace/storage
       ARTIFACTS_DIR: /workspace/artifacts
     ports:
-      - "127.0.0.1:18033:8000"
+      - "127.0.0.1:${MEMBER1_WEB_PORT:-18033}:8000"
     volumes:
-      - ./evidence/member-1/storage:/workspace/storage
-      - ./evidence/member-1/artifacts:/workspace/artifacts
+      - ${MEMBER1_STORAGE_DIR:-./evidence/member-1/storage}:/workspace/storage
+      - ${MEMBER1_ARTIFACTS_DIR:-./evidence/member-1/artifacts}:/workspace/artifacts
     depends_on:
       mysql:
         condition: service_healthy

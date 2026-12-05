@@ -1,5 +1,7 @@
 # Phần báo cáo — Giao diện, Results API và trải nghiệm demo
 
+**Hồ sơ theo mốc thực thi gốc.** Trạng thái kỹ thuật sau tích hợp ở [nghiệm thu 05/12/2026](../technical-acceptance.md). Các ghi chú chờ/B2-C2 dưới đây phải đọc cùng hồ sơ bổ sung và tiến độ mới; không sửa số liệu lịch sử thành số đo lượt mới. Báo cáo học phần cuối vẫn hoãn đến khi nhóm chốt dự án.
+
 Cập nhật: **05/12/2026**. Phần này mô tả lựa chọn giao diện của nhóm, cách UI nối với API và kết quả công việc Member 3. Báo cáo tách riêng bằng chứng kiểm tra cục bộ trên SQLite, kiểm tra giao diện đã quan sát và các phần vẫn cần xác minh trên MySQL/trình duyệt bởi nhóm.
 
 **Nam đọc nhanh:** trạng thái D3 hiện tại ở mục 9; bản UI cuối, ảnh, minh chứng và giới hạn ở mục 13; thứ tự nhận việc ở [handoff](../handoff.md). Các mục 8, 11, 12 ghi lịch sử những lần kiểm tra trước, nên các câu “chưa chạy lại MySQL/chưa walkthrough” trong đó không phủ nhận kết quả tự động mới ở mục 13. Ngày 05/12 người dùng đã chốt phần màu/hover/highlight; xác minh độc lập và nghiệm thu nhóm còn theo phân công.

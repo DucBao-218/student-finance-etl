@@ -22,6 +22,8 @@ Request/response models ở `app/api/schemas.py`; trạng thái/hành động �
 
 Lỗi: 404 không thấy tài nguyên; 409 pipeline bận hoặc artifacts chưa sẵn sàng; 413 upload quá dung lượng; 422 cấu trúc/đầu vào sai; 503 lỗi database. Lỗi từng dòng trong ETL được trả trong lịch sử/rejections, không phải HTTP lỗi cho toàn bộ lượt.
 
+Ngày 05/12/2026 đã đồng bộ các response lỗi vào OpenAPI: POST runs 404/409, upload 413/422, GET run/actions/rejections 404, artifacts 404/409 và 503 dùng chung cho API database. `ErrorResponse.detail` nhận chuỗi lỗi hoặc danh sách lỗi validation; upload CSV lỗi có thể trả chuỗi trong khi thiếu multipart trả danh sách. Các mã/thân response thực tế giữ nguyên. Test đối chiếu response thật với OpenAPI chạy trên cả SQLite/MySQL; `python -m scripts.member2_contract_probe` cũng kiểm tra mã đo được phải có trong schema.
+
 Frontend lấy trạng thái khoảng 1,5 giây khi có lượt hoạt động. Response 202 chỉ xác nhận đã nhận yêu cầu; completed chỉ xuất hiện khi Load commit. Nếu completed nhưng error có nội dung, hiển thị cảnh báo xuất minh chứng sau commit.
 
 `artifacts_ready=true` khi lượt completed không có lỗi và đủ các tệp Extract/Transform/Load/summary. Có khoảng ngắn sau commit mà completed nhưng artifacts_ready=false: tiếp tục chờ xuất tệp, chưa tải snapshot. Trạng thái nghiệp vụ vẫn đã commit.

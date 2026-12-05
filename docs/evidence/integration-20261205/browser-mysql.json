@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "executor": "Codex delegated technical review",
+  "base": "http://127.0.0.1:18035",
+  "backend": "MySQL 8.4.13 via Docker runtime wheel",
+  "uiRuns": [
+    "fa6fba26-756d-4c27-bdaa-5791e2cbce29",
+    "03f20e03-962f-4be6-81f8-854e68e6fc4c"
+  ],
+  "reviewed": [
+    {
+      "name": "KT1-KT2",
+      "run_id": "750a6ade-906b-4752-8c5b-243273682142"
+    },
+    {
+      "name": "KT3",
+      "run_id": "f075ba64-43d4-4272-a9b5-a6baff7f2066"
+    },
+    {
+      "name": "KT4a",
+      "run_id": "645f4480-ac48-4a3b-9940-46789f913180"
+    },
+    {
+      "name": "KT4b",
+      "run_id": "d1c50a49-b1c6-4226-a6d1-5e6e6effdc23"
+    },
+    {
+      "name": "KT4c",
+      "run_id": "90745877-8886-45be-b1eb-9d58d1278189"
+    },
+    {
+      "name": "KT4d",
+      "run_id": "affd3088-9781-4796-ba2a-392851b33d45"
+    }
+  ],
+  "checks": [
+    "KT1-KT2: UI uses correct historical run, PAY001 snapshot and rejection count",
+    "KT3: UI uses correct historical run, PAY001 snapshot and rejection count",
+    "KT4a: UI uses correct historical run, PAY001 snapshot and rejection count",
+    "KT4b: UI uses correct historical run, PAY001 snapshot and rejection count",
+    "KT4c: UI uses correct historical run, PAY001 snapshot and rejection count",
+    "KT4d: UI uses correct historical run, PAY001 snapshot and rejection count",
+    "D1-05-rollback: correct failed step and inaccessible artifacts on real MySQL history",
+    "D1-05-source-unavailable: correct failed step and inaccessible artifacts on real MySQL history",
+    "Two actual UI reruns: 103 unchanged/2 rejected; full snapshot and 49/54/16312345 unchanged; mobile/no JS errors"
+  ],
+  "errors": []
+}

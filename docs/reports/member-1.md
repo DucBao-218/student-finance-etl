@@ -1,5 +1,7 @@
 # Báo cáo phần dữ liệu database Extract và Load của Member 1
 
+**Hồ sơ theo mốc thực thi gốc.** Trạng thái kỹ thuật sau tích hợp ở [nghiệm thu 05/12/2026](../technical-acceptance.md). Các ghi chú chờ/B2-C2 dưới đây phải đọc cùng hồ sơ bổ sung và tiến độ mới; không sửa số liệu lịch sử thành số đo lượt mới. Báo cáo học phần cuối vẫn hoãn đến khi nhóm chốt dự án.
+
 Người phụ trách: **Lâm Đức Bảo — B24DCCC033**. Nhánh thực hiện: `B24DCCC033-Bao`. Ngày thực hiện: **04/12/2026**.
 
 Đã hoàn thiện phần triển khai, đối soát và minh chứng tự động của Member 1 trên HTTP/MySQL thật. Hồ sơ này để Nam/Nguyên kiểm tra chéo và ghép vào báo cáo nhóm. Chưa thay cho xác nhận của hai thành viên, thao tác trực quan trên trình duyệt hoặc cài trên máy khác.

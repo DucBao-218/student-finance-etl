@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "executor": "Codex acting across three review roles; not personal signatures",
+  "backend": "disposable SQLite; real app/API/ETL",
+  "runs": {
+    "first": "5f366384-97a9-434e-92bd-26624532be2e",
+    "second": "58ca2a08-a74e-43bc-80c5-be9b7e023b1f",
+    "concurrent": "81f01aee-6da6-4bca-88da-3e65a5e01a0a",
+    "exportWarning": "4c0b48e3-1ba1-4225-b201-570dfa56af66",
+    "sourceFailure": "55497901-d87f-4a47-ac84-02196259b4d6",
+    "recovery": "84292d43-5203-47d8-903e-7e3cd32f220f"
+  },
+  "checks": [
+    "Empty state and invalid CSV: actual API error, start remains disabled",
+    "KT1/KT2: real raw/clean/snapshot, duplicate lineage, 120 input/17 rejected/105 actions/8 files",
+    "KT3: second UI run unchanged; refresh/run switching; native snapshot download; keyboard tabs",
+    "Two real tabs: double start disabled/busy handled; competing POST 409; only one active run",
+    "Post-commit disk fault: real completed warning, DB audit retained, artifacts blocked, total preserved",
+    "Real source table failure: correct error step, old lineage cleared, partial artifacts inaccessible",
+    "Next run succeeds after both faults; full business snapshot unchanged",
+    "Target search, 1440/768/390px with no document overflow; no JS errors/external requests"
+  ],
+  "errors": [],
+  "external": []
+}

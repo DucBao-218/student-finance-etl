@@ -9,6 +9,7 @@ from app.config import PROJECT_ROOT, Settings
 from app.db.session import Database
 from app.etl.runner import create_run
 from app.main import create_app
+from app.api.schemas import ErrorResponse
 
 
 def main():
@@ -30,6 +31,9 @@ def main():
                 declared = spec[route][method.lower()]["responses"]
                 print(f"{label}: {method} {route} -> {response.status_code}; OpenAPI {list(declared)}")
                 assert response.status_code == expected
+                assert str(expected) in declared, f"HTTP {expected} is missing from OpenAPI for {method} {route}"
+                if expected >= 400:
+                    ErrorResponse.model_validate(response.json())
                 return response
 
             runs, uploads = "/api/runs", "/api/uploads/students"

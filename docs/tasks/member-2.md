@@ -1,5 +1,11 @@
 # Phiếu Người 2 — Nhóm trưởng phụ trách Transform và tích hợp backend
 
+## Tiến độ hiện tại — 05/12/2026
+
+D2-01…D2-04 đạt kiểm tra kỹ thuật; đã bổ sung response OpenAPI thiếu. D2-05 có bản thảo Nam đã duyệt. D2-06 đã tập hợp mã/minh chứng, còn chờ chốt phiên bản rồi viết báo cáo; chưa đánh dấu xong toàn bộ vai trò.
+
+Codex thực thi và rà soát theo ba vai trò **theo ủy quyền mới của người dùng**, với [bằng chứng kỹ thuật](../technical-acceptance.md); không ký tên hoặc xác nhận mức hiểu thay người thật. Mục nhận việc bên dưới là kế hoạch gốc. [Sổ mới](../evidence-register.md) và [tiến độ](../project-status.md) thay các ghi chú chờ kỹ thuật cũ; các ô diễn tập/chốt bản/báo cáo chưa được xác nhận.
+
 Người nhận: **Nguyễn Hoài Nam — B24DCCC211, nhóm trưởng**, được chốt ngày **04/12/2026**. Bạn phụ trách kỹ thuật của vai trò Người 2 và tổng hợp/chốt bản bàn giao cuối. Đọc hướng dẫn chung và trạng thái trước.
 
 Người kiểm tra chéo chính: **Dương Văn Nguyên — Người 3**. Bạn kiểm tra chéo dữ liệu/Extract/Load của **Lâm Đức Bảo — Người 1** và tập hợp sổ minh chứng, không tự xác nhận mọi phần mình viết.
@@ -59,8 +65,8 @@ Chạy kiểm tra nền và bộ MySQL theo CONTRIBUTING. Đọc raw/clean/rejec
 
 - [ ] D2-01 đến D2-06 có đầu ra, phần chưa hoàn tất được ghi rõ.
 - [ ] Đã nhận bàn giao Người 1/3, rà nhận xét kiểm tra chéo và ghi rõ bản mã/tài liệu được chốt cùng các giới hạn còn lại.
-- [ ] Thống kê, log và trạng thái khớp giao diện và dữ liệu đã commit.
-- [ ] Bảng ca ghi kỳ vọng trước khi chạy; người xác minh tra được nguồn gốc từng nhận xét.
+- [x] Thống kê, log và trạng thái khớp giao diện và dữ liệu đã commit.
+- [x] Bảng ca ghi kỳ vọng trước khi chạy; người xác minh tra được nguồn gốc từng nhận xét.
 - [ ] Khi minh họa ngày, giải thích được 03/04/2026 là hợp lệ theo DD/MM/YYYY hiện tại; không nhập kỳ vọng loại từ kế hoạch cũ.
 - [ ] Giải thích được chuẩn hóa trước khử trùng, chọn phiên bản, xử lý cùng phiên bản mâu thuẫn.
 - [ ] Giải thích được 202 khác completed, run mới khác dữ liệu nghiệp vụ mới.

@@ -1,5 +1,11 @@
 # Phiếu Người 1 — Dữ liệu, database, Extract và Load
 
+## Tiến độ hiện tại — 05/12/2026
+
+D1-01…D1-05 đạt kiểm tra kỹ thuật trên MySQL mới; D2→D1 đọc lại raw/manifest/snapshot và hash KT3 bằng cách tính riêng. D1-06 có tài liệu/bằng chứng; báo cáo học phần và diễn tập còn chờ.
+
+Codex thực thi và rà soát theo ba vai trò **theo ủy quyền mới của người dùng**, với [bằng chứng kỹ thuật](../technical-acceptance.md); không ký tên hoặc xác nhận mức hiểu thay người thật. Mục nhận việc bên dưới là kế hoạch gốc. [Sổ mới](../evidence-register.md) và [tiến độ](../project-status.md) thay các ghi chú chờ kỹ thuật cũ; các ô diễn tập/chốt bản/báo cáo chưa được xác nhận.
+
 Người nhận: **Lâm Đức Bảo — B24DCCC033**, được xác nhận ngày **04/12/2026**. Đọc [hướng dẫn chung](../getting-started.md) và [trạng thái dự án](../project-status.md) trước.
 
 Người kiểm tra chéo chính: **Nguyễn Hoài Nam — Người 2, nhóm trưởng**. Bạn kiểm tra chéo web/kết quả của **Dương Văn Nguyên — Người 3**. Mã việc D1-01…D1-06 giữ nguyên; dùng thêm KT1–KT4 để nối công việc với ca và minh chứng.
@@ -62,7 +68,7 @@ Không sửa trực tiếp migration 0001 đã sử dụng. Nếu phát hiện c
 
 - [x] D1-01 đến D1-06 có đầu ra hoặc ghi rõ người/phần còn chờ.
 - [x] Tests liên quan đạt; minh chứng đặt đúng run_id, không chứa mật khẩu thật.
-- [ ] Người nhận kiểm tra đã đối đếm raw, xem các bản sai/trùng còn nguyên và ghi nhận đầu ra nhận được.
+- [x] Người nhận kiểm tra đã đối đếm raw, xem các bản sai/trùng còn nguyên và ghi nhận đầu ra nhận được.
 - [ ] Có thể trình diễn SV001 với PAY001/PAY051 và giải thích vì sao tổng 520.000 VND vẫn giữ qua chạy lại.
 - [ ] Giải thích được vì sao thanh toán dùng payment_id, không dùng student_code làm khóa duy nhất.
 - [ ] Giải thích được vì sao không truncate đích trước mỗi lượt, vì sao Load sinh viên trước.

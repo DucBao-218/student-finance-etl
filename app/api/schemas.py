@@ -8,6 +8,10 @@ from pydantic import BaseModel, Field
 from app.contracts import RunStatus, Step
 
 
+class ErrorResponse(BaseModel):
+    detail: str | list[dict[str, Any]]
+
+
 class RunRequest(BaseModel):
     upload_id: UUID
 

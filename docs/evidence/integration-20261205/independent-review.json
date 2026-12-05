@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "executor": "Codex, delegated technical cross-review; no personal signatures",
+  "method": "Independent stdlib checks; no ETL or reconcile imports; source files reread",
+  "cases": 11,
+  "baseline_runs": [
+    "750a6ade-906b-4752-8c5b-243273682142",
+    "f075ba64-43d4-4272-a9b5-a6baff7f2066"
+  ],
+  "rows": {
+    "raw": [
+      60,
+      60
+    ],
+    "clean": [
+      49,
+      56
+    ],
+    "target": [
+      49,
+      54
+    ],
+    "rejected": 17
+  },
+  "total": "16310000.00",
+  "per_student": {
+    "SV001": {
+      "payment_count": 2,
+      "total": "520000.00"
+    },
+    "SV002": {
+      "payment_count": 2,
+      "total": "540000.00"
+    },
+    "SV003": {
+      "payment_count": 2,
+      "total": "560000.00"
+    },
+    "SV004": {
+      "payment_count": 2,
+      "total": "580000.00"
+    },
+    "SV005": {
+      "payment_count": 2,
+      "total": "600000.00"
+    },
+    "SV006": {
+      "payment_count": 2,
+      "total": "620000.00"
+    },
+    "SV007": {
+      "payment_count": 2,
+      "total": "640000.00"
+    },
+    "SV008": {
+      "payment_count": 2,
+      "total": "660000.00"
+    },
+    "SV009": {
+      "payment_count": 2,
+      "total": "680000.00"
+    },
+    "SV010": {
+      "payment_count": 1,
+      "total": "600000.00"
+    },
+    "SV011": {
+      "payment_count": 1,
+      "total": "110000.00"
+    },
+    "SV012": {
+      "payment_count": 1,
+      "total": "120000.00"
+    },
+    "SV013": {
+      "payment_count": 1,
+      "total": "130000.00"
+    },
+    "SV014": {
+      "payment_count": 1,
+      "total": "140000.00"
+    },
+    "SV015": {
+      "payment_count": 1,
+      "total": "150000.00"
+    },
+    "SV016": {
+      "payment_count": 1,
+      "total": "160000.00"
+    },
+    "SV017": {
+      "payment_count": 1,
+      "total": "170000.00"
+    },
+    "SV018": {
+      "payment_count": 1,
+      "total": "180000.00"
+    },
+    "SV019": {
+      "payment_count": 1,
+      "total": "190000.00"
+    },
+    "SV020": {
+      "payment_count": 0,
+      "total": "0"
+    },
+    "SV021": {
+      "payment_count": 1,
+      "total": "210000.00"
+    },
+    "SV022": {
+      "payment_count": 1,
+      "total": "220000.00"
+    },
+    "SV023": {
+      "payment_count": 1,
+      "total": "230000.00"
+    },
+    "SV024": {
+      "payment_count": 1,
+      "total": "240000.00"
+    },
+    "SV025": {
+      "payment_count": 1,
+      "total": "250000.00"
+    },
+    "SV026": {
+      "payment_count": 1,
+      "total": "260000.00"
+    },
+    "SV027": {
+      "payment_count": 1,
+      "total": "270000.00"
+    },
+    "SV028": {
+      "payment_count": 1,
+      "total": "280000.00"
+    },
+    "SV029": {
+      "payment_count": 1,
+      "total": "290000.00"
+    },
+    "SV030": {
+      "payment_count": 0,
+      "total": "0"
+    },
+    "SV031": {
+      "payment_count": 1,
+      "total": "310000.00"
+    },
+    "SV032": {
+      "payment_count": 1,
+      "total": "320000.00"
+    },
+    "SV033": {
+      "payment_count": 1,
+      "total": "330000.00"
+    },
+    "SV034": {
+      "payment_count": 1,
+      "total": "340000.00"
+    },
+    "SV035": {
+      "payment_count": 1,
+      "total": "350000.00"
+    },
+    "SV036": {
+      "payment_count": 1,
+      "total": "360000.00"
+    },
+    "SV037": {
+      "payment_count": 1,
+      "total": "370000.00"
+    },
+    "SV038": {
+      "payment_count": 1,
+      "total": "380000.00"
+    },
+    "SV039": {
+      "payment_count": 1,
+      "total": "390000.00"
+    },
+    "SV040": {
+      "payment_count": 0,
+      "total": "0"
+    },
+    "SV041": {
+      "payment_count": 1,
+      "total": "410000.00"
+    },
+    "SV042": {
+      "payment_count": 1,
+      "total": "420000.00"
+    },
+    "SV043": {
+      "payment_count": 1,
+      "total": "430000.00"
+    },
+    "SV044": {
+      "payment_count": 1,
+      "total": "440000.00"
+    },
+    "SV045": {
+      "payment_count": 1,
+      "total": "450000.00"
+    },
+    "SV046": {
+      "payment_count": 1,
+      "total": "460000.00"
+    },
+    "SV047": {
+      "payment_count": 1,
+      "total": "470000.00"
+    },
+    "SV048": {
+      "payment_count": 1,
+      "total": "480000.00"
+    },
+    "SV050": {
+      "payment_count": 0,
+      "total": "0"
+    }
+  },
+  "baseline_file_sha256": {
+    "extract/students_raw.json": [
+      "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3",
+      "be7848586fda4ec7fd71458f1c5fe952041cfe010cf8c20c719b52201e8c95a3"
+    ],
+    "extract/payments_raw.json": [
+      "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40",
+      "131824bc2ececd7a93bb256225ee34d848689566f559d50d536d53b755174b40"
+    ],
+    "load/target_snapshot.json": [
+      "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911",
+      "b8792f0269cf2db00e080c5e9f2c1db653223ac53b70e8102f88404de1da2911"
+    ]
+  },
+  "version_cases": [
+    {
+      "case": "KT4a",
+      "run_id": "645f4480-ac48-4a3b-9940-46789f913180",
+      "action": "updated",
+      "payment_version": "2026-04-01T00:00:00"
+    },
+    {
+      "case": "KT4b",
+      "run_id": "d1c50a49-b1c6-4226-a6d1-5e6e6effdc23",
+      "action": "conflict",
+      "payment_version": "2026-04-01T00:00:00"
+    },
+    {
+      "case": "KT4c",
+      "run_id": "90745877-8886-45be-b1eb-9d58d1278189",
+      "action": "stale",
+      "payment_version": "2026-04-01T00:00:00"
+    },
+    {
+      "case": "KT4d-version-only",
+      "run_id": "affd3088-9781-4796-ba2a-392851b33d45",
+      "action": "version_only",
+      "payment_version": "2026-04-02T00:00:00"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Student Finance ETL — Báo cáo kỹ thuật Member 2
 
+**Hồ sơ theo mốc thực thi gốc.** Trạng thái kỹ thuật sau tích hợp ở [nghiệm thu 05/12/2026](../technical-acceptance.md). Các ghi chú chờ/B2-C2 dưới đây phải đọc cùng hồ sơ bổ sung và tiến độ mới; không sửa số liệu lịch sử thành số đo lượt mới. Báo cáo học phần cuối vẫn hoãn đến khi nhóm chốt dự án.
+
 Nguyễn Hoài Nam phụ trách Transform, contract backend và tích hợp. Bản thảo ngày 05/12/2026. Các phép kiểm trên máy Nam do Codex thực thi. Nhận xét cá nhân của người xác minh được dành cho đợt kiểm tra chéo.
 
 ## D2-01/02 và D2-05 · Từ dữ liệu nguồn đến dữ liệu có thể đối soát

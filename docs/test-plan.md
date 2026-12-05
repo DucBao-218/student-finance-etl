@@ -2,6 +2,8 @@
 
 Đây là bảng nghiệm thu sản phẩm của nhóm. Đề giảng viên yêu cầu ít nhất một lỗi/ngoại lệ được kiểm thử; các ca bổ sung dưới đây giúp chứng minh thiết kế đã chọn. Kết quả tự động đã chạy xem verification.md; thao tác trình duyệt và minh chứng nộp cần thực hiện riêng.
 
+**Cập nhật 05/12/2026:** các ca kỹ thuật bên dưới đã được Codex thực hiện/đối chiếu theo ủy quyền cho ba vai trò. Kết quả 42/60 bài pytest, 11 ca HTTP/MySQL và 8 + 9 nhóm Edge ở [nghiệm thu kỹ thuật](technical-acceptance.md). Bộ gốc, ảnh và nhận xét kỹ thuật ở [sổ minh chứng](evidence-register.md); không coi đây là chữ ký cá nhân hoặc bằng chứng diễn tập của ba thành viên.
+
 ## Bốn ca nghiệm thu chính và kiểm tra chéo
 
 Tiếp thu cách đánh mã ca và xác minh độc lập từ kế hoạch nhóm trưởng; kỳ vọng đã điều chỉnh theo mã/dataset và chính sách hiện tại. Xem [hướng dẫn KT1–KT4](acceptance-cases.md) và ghi kết quả tại [sổ minh chứng](evidence-register.md).

@@ -1,5 +1,11 @@
 # Phiếu Người 3 — Giao diện, kết quả và trải nghiệm demo
 
+## Tiến độ hiện tại — 05/12/2026
+
+D3-01…D3-05 đạt kiểm tra kỹ thuật: 8 nhóm Edge fixture + 9 nhóm MySQL, hai tab/409, disk fault sau commit, đổi run/download, KT1–KT4 và mobile. D1→D3 đã đối chiếu dữ liệu. D3-06 có ảnh/tư liệu, còn báo cáo cuối và diễn tập.
+
+Codex thực thi và rà soát theo ba vai trò **theo ủy quyền mới của người dùng**, với [bằng chứng kỹ thuật](../technical-acceptance.md); không ký tên hoặc xác nhận mức hiểu thay người thật. Mục nhận việc bên dưới là kế hoạch gốc. [Sổ mới](../evidence-register.md) và [tiến độ](../project-status.md) thay các ghi chú chờ kỹ thuật cũ; các ô diễn tập/chốt bản/báo cáo chưa được xác nhận.
+
 Người nhận: **Dương Văn Nguyên — B24DCCC219**, được xác nhận ngày **04/12/2026**. Bạn dùng cùng ứng dụng Python, không cần tạo dự án frontend riêng.
 
 Người kiểm tra chéo chính: **Lâm Đức Bảo — Người 1**. Bạn kiểm tra chéo Transform/backend của **Nguyễn Hoài Nam — Người 2, nhóm trưởng** qua dữ liệu, API và giao diện; không chỉ chụp ảnh trạng thái thành công.
@@ -51,9 +57,9 @@ D3-02 là hoàn thiện cách trình bày sản phẩm nhóm đã chọn; giản
 ## Checklist bàn giao và bảo vệ
 
 - [ ] D3-01 đến D3-06 có kết quả/ảnh hoặc ghi rõ phần còn chờ.
-- [ ] Chạy thật trên trình duyệt; kiểm tra ít nhất một màn hình hẹp và thao tác bàn phím.
-- [ ] Xem lịch sử sau refresh, đổi run_id và tải artifacts không bị lẫn lượt.
+- [x] Chạy thật trên trình duyệt; kiểm tra ít nhất một màn hình hẹp và thao tác bàn phím.
+- [x] Xem lịch sử sau refresh, đổi run_id và tải artifacts không bị lẫn lượt.
 - [ ] Trình diễn được một dòng trước/sau, một dòng bị loại và hai giao dịch cùng sinh viên; đối chiếu số tiền từ snapshot/SQL thay vì chỉ tổng dashboard.
-- [ ] Các nhận xét xác minh KT1/KT4 dẫn đúng biến thể nguồn và run_id; phần chưa làm giữ trạng thái chưa đạt/thiếu minh chứng.
+- [x] Các nhận xét xác minh KT1/KT4 dẫn đúng biến thể nguồn và run_id; phần chưa làm giữ trạng thái chưa đạt/thiếu minh chứng.
 - [ ] Giải thích được mỗi màn hình lấy dữ liệu từ endpoint nào.
 - [ ] Giải thích được frontend khóa nút chưa đủ để chống chạy đồng thời và HTTP 202 chưa phải ETL hoàn tất.

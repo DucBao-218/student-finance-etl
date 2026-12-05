@@ -1,5 +1,13 @@
 # Ghi chú bàn giao nền dự án cho nhóm trưởng
 
+## Bản bàn giao hiện tại — 05/12/2026
+
+Đã nhận 6 commit Member 2 tới 209fc69 trên nhánh Bảo; hoàn thiện working tree, chưa tự commit/push/chuyển main. Phần kỹ thuật đã được Codex kiểm tra ba vai trò theo ủy quyền: 42/60 bài pytest (mỗi bộ 1 skipped), 11 ca HTTP/MySQL và 8 + 9 nhóm browser đạt. OpenAPI đầy đủ lỗi thực tế; thẻ tệp giải thích warning sau commit.
+
+Nhận cả mã và docs/evidence/integration-20261205: có ZIP raw kiểm offline bằng scripts.review_evidence, không cần D: trên máy Nam. Sandbox mới project etl-review-20261205-01 ở 18035/33035, khác demo 8000 và sandbox Bảo 18033/33033. Baseline tổng 16.310.000; sau KT4 là 16.312.345. [Lệnh/giới hạn](technical-acceptance.md), [tiến độ](project-status.md), [sổ ca](evidence-register.md).
+
+D2-06 chờ nhóm chốt phiên bản rồi mới viết báo cáo/bộ nộp. Nhóm vẫn tự diễn tập; không coi kiểm tra Codex là ký nhận cá nhân. Các phần dưới giữ hướng dẫn/mốc nhận việc cũ; các ô chờ kỹ thuật của mốc cũ phải đọc cùng trạng thái mới nhất ở đầu tài liệu.
+
 Cập nhật bàn giao: **05/12/2026**; đợt rà soát nền ban đầu là 01/12/2026. Bản giao để Nguyễn Hoài Nam tiếp tục phần Người 2 và tích hợp/nghiệm thu; chưa phải xác nhận sản phẩm nộp cuối đã hoàn tất.
 
 Cập nhật phân công **04/12/2026**: **Nguyễn Hoài Nam — B24DCCC211**, nhóm trưởng, nhận **Người 2**; **Lâm Đức Bảo — B24DCCC033** nhận **Người 1**; **Dương Văn Nguyên — B24DCCC219** nhận **Người 3**. Nhóm trưởng phụ trách Transform, điều phối/backend, tích hợp và tổng hợp/chốt bản bàn giao. Kết quả kiểm tra bên dưới vẫn giữ đúng mốc chạy cũ.

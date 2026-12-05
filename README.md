@@ -10,22 +10,22 @@ Nhóm trưởng nhận mã xem [ghi chú bàn giao](docs/handoff.md) để biế
 
 ## Tiến độ hiện tại
 
-Cập nhật: **05/12/2026**, sau khi gộp phần Member 3 và nâng cấp trải nghiệm web trên nhánh riêng `B24DCCC033-Bao` để chuẩn bị bàn giao Người 2. Bản nâng cấp giao diện và tài liệu chưa commit/push tại thời điểm ghi nhận. Cách nhận đúng bản tích hợp ở [ghi chú bàn giao](docs/handoff.md); không mặc định `main` đã có các thay đổi này. Trạng thái triển khai, kiểm thử và xác minh độc lập được ghi riêng.
+Cập nhật: **05/12/2026**, sau khi nhận 6 commit Member 2 tới `209fc69` trên nhánh `B24DCCC033-Bao` và hoàn thiện bản tích hợp. Các chỉnh sửa hoàn thiện hiện ở working tree; chưa tự commit/push hoặc đổi `main`. Chi tiết và bằng chứng tại [nghiệm thu kỹ thuật](docs/technical-acceptance.md).
 
 | Phần việc | Trạng thái ghi nhận |
 |---|---|
 | Nền dùng chung và luồng web → API → ETL → MySQL | Đã có mã thực thi, dữ liệu mẫu, migration và lưu kết quả từng bước |
-| Kiểm tra cục bộ ngày 05/12/2026 | Bản tích hợp Member 1 + 3: 32 bài đạt, 1 bỏ qua; Python và cú pháp JavaScript đạt |
-| Kiểm tra MySQL ngày 05/12/2026 | Đã chạy lại sau nâng cấp UI trên máy Bảo: bộ gồm SQLite + MySQL biệt lập đạt 47 bài, 1 bỏ qua. Edge tự động chạy hai lượt ETL trên sandbox MySQL hiện có; toàn bộ dữ liệu nghiệp vụ giữ nguyên. Chi tiết trong [verification](docs/verification.md) |
+| Kiểm tra cục bộ ngày 05/12/2026 | 42 bài đạt, 1 bỏ qua; compile Python và cú pháp JavaScript đạt |
+| Kiểm tra MySQL ngày 05/12/2026 | Bộ SQLite + MySQL biệt lập đạt 60 bài, 1 bỏ qua; full acceptance mới đạt 11 ca, có raw/snapshot gốc trong gói minh chứng |
 | Kế hoạch kết hợp với nhóm trưởng | Đã cập nhật phân công, kiểm tra chéo, bàn giao và KT1–KT4 ngày 01/12/2026 |
 | Phần kỹ thuật Member 1 | Có sandbox, đối soát từng sinh viên, đáp án từng dòng, ERD/báo cáo và [minh chứng HTTP/MySQL](docs/reports/member-1.md) |
-| Phần triển khai Member 3 và nâng cấp UI | Ba khu vực làm việc, kéo thả CSV, lọc lịch sử, đối chiếu trường dữ liệu và các thẻ nhật ký/tệp; biểu tượng Lucide cục bộ. Có kiểm tra Edge tự động desktop/mobile; [báo cáo D3](docs/reports/member-3.md) vẫn chờ nghiệm thu và xác minh độc lập |
-| Người 2 nhận tích hợp | Nam tiếp tục D2-01…D2-06, rà contract artifacts/collector, tổ chức kiểm tra chéo và tổng hợp báo cáo; Người 1/3 vẫn phụ trách sửa lỗi và minh chứng phần mình |
-| Hồ sơ nghiệm thu KT1–KT4 của nhóm | Đã có kết quả tự động qua HTTP/MySQL trong phần Member 1; [sổ minh chứng](docs/evidence-register.md) còn chờ Nam/Nguyên xác minh và thao tác trình duyệt |
-| Trình duyệt, cài trên máy khác, báo cáo và bảo vệ | Còn cần hoàn thiện/thu minh chứng theo [trạng thái dự án](docs/project-status.md) |
+| Member 3 / giao diện | Edge kiểm tra 8 nhóm tình huống với fixture thật và 9 nhóm với MySQL: hai tab, lỗi sau commit, lỗi nguồn, raw/clean/snapshot, tải tệp, desktop/mobile |
+| Member 2 / backend | Quy tắc và tests đã rà; OpenAPI đã bổ sung các lỗi thực tế. D2-01…D2-04 đạt kiểm tra kỹ thuật; D2-05 có bản thảo được Nam duyệt |
+| Hồ sơ nghiệm thu KT1–KT4 của nhóm | Có bộ mới, đối chiếu bằng script riêng theo ba vai trò; xem [sổ minh chứng](docs/evidence-register.md). Codex thực hiện theo ủy quyền, không ghi thành chữ ký cá nhân của các thành viên |
+| Chốt phiên bản, báo cáo và bảo vệ | Báo cáo học phần/bộ nộp chờ nhóm chốt dự án theo yêu cầu mới. Các thành viên tự diễn tập; không đánh dấu đã hiểu thay người thật |
 | Người nhận việc, hạn nộp và mốc ghép mã | Đã gán đủ ba thành viên: Lâm Đức Bảo (Người 1), Nguyễn Hoài Nam — nhóm trưởng (Người 2), Dương Văn Nguyên (Người 3); hạn nộp và mốc ghép mã còn chờ trong [kế hoạch nhóm](docs/team-plan.md) |
 
-Hai số 32 và 47 thuộc hai bộ chạy, không cộng thành số ca độc lập. Các kết quả 30/43 ngày 04/12 được giữ làm lịch sử trong verification và báo cáo Member 1. Bài bị bỏ qua là biến thể SQLite của ca khóa đồng thời. Các ca HTTP/MySQL của Member 1 không cộng vào số bài pytest; kết quả cũ chưa chứng minh full acceptance đã chạy lại với Results API mới.
+Hai số 42 và 60 thuộc hai bộ chạy, không cộng thành số ca độc lập. Ca bị bỏ qua là biến thể SQLite của test khóa đồng thời; biến thể MySQL đã đạt. 11 ca HTTP/MySQL và các nhóm browser được ghi riêng. Các mốc 30/43, 32/47 là lịch sử trong verification.
 
 ## Chức năng đã có
 
@@ -40,14 +40,13 @@ Hai số 32 và 47 thuộc hai bộ chạy, không cộng thành số ca độc 
 - Docker Compose, `uv.lock`, tài liệu thiết kế và phân công.
 - Migration Alembic, contract ETL/API, tách router theo trách nhiệm và cấu hình kiểm thử/CI dùng chung.
 
-Đây là nền chạy thật để nhóm tiếp tục rà soát và hoàn thiện. Thao tác ETL đọc CSV/MySQL, ghi MySQL đích và lưu lịch sử; phần giả lập là dữ liệu thử. Báo cáo học phần, minh chứng demo, kiểm tra trình duyệt và cài trên máy khác vẫn cần đầu ra riêng theo kế hoạch.
+Thao tác ETL đọc CSV/MySQL, ghi MySQL đích và lưu lịch sử; phần giả lập là dữ liệu thử. Bản tích hợp đã có kiểm thử kỹ thuật và minh chứng trình duyệt. Build sạch trong container Linux đã đạt; không ghi thành đã cài trên một máy vật lý khác. Báo cáo học phần chưa viết ở đợt này.
 
 ## Việc tiếp theo của nhóm
 
-1. Cả ba đối chiếu tên/vai trò đã chốt và thống nhất lịch trong [team-plan](docs/team-plan.md). Mỗi người đọc [phiếu công việc](docs/README.md#phiếu-công-việc), tự chạy demo và rà quy tắc dữ liệu.
-2. Thực hiện/xác minh [KT1–KT4](docs/acceptance-cases.md): liên kết/trùng, dòng lỗi, chạy lại và cập nhật/xung đột. Hoàn tất hai lượt KT3 trước khi đổi nguồn cho KT4.
-3. Ghi đúng người thực hiện, người xác minh, run_id, kết quả và nhận xét vào [sổ minh chứng](docs/evidence-register.md); không chỉ lưu ảnh thành công.
-4. Nam nhận các báo cáo Member 1/3, rà D2 và contract tích hợp; Nguyên tiếp tục kiểm tra trình duyệt/đối chiếu, Bảo hỗ trợ MySQL và collector. Cả nhóm thử máy khác, hoàn thiện báo cáo/so sánh giải pháp và diễn tập theo [checklist đề](docs/requirements-checklist.md).
+1. Đọc [nghiệm thu kỹ thuật](docs/technical-acceptance.md), [tiến độ](docs/project-status.md) và [checklist đề](docs/requirements-checklist.md); các vai trò đã được Codex kiểm tra theo ủy quyền.
+2. Nhóm chốt phiên bản mã sau khi nhận các chỉnh sửa hiện tại; thống nhất hạn nộp trong [team-plan](docs/team-plan.md).
+3. Sau khi dự án được chốt mới viết báo cáo học phần/hợp nhất các bản thảo và đóng gói bộ nộp. Cả ba tự luyện giải thích và trình diễn toàn luồng.
 
 Kế hoạch vẫn theo **web + MySQL đích, dataset 60 + 60 dòng và chính sách updated_at**. Các điểm khác trong bản nhóm trưởng đã được ghi rõ ở team-plan, không tự chuyển thành thay đổi schema/quy tắc.
 
@@ -141,7 +140,7 @@ docker compose -p etl-member1-bao -f compose.member1.yaml up --build -d
 .venv\Scripts\python.exe -m scripts.member1_acceptance
 ```
 
-Đã chạy thành công trong phiên Member 1; lần hoàn tất để lại trạng thái sau KT4, nên không chạy lại toàn bộ collector trên đích đã có dữ liệu. Cách tạo phiên mới và trạng thái phần còn chờ ở [báo cáo Member 1](docs/reports/member-1.md). JSON tuyển chọn trong docs/reports được gửi cùng mã; raw artifacts trong evidence vẫn là tệp sinh ra.
+Đã chạy thành công trong phiên Member 1 và đợt tích hợp; đích sau KT4 không được dùng chạy lại toàn collector. Cách tạo sandbox mới/đổi cổng ở [nghiệm thu kỹ thuật](docs/technical-acceptance.md). Raw trong evidence là tệp sinh ra; bộ mới đã được tuyển chọn cả raw vào [ZIP đi theo Git](docs/evidence/integration-20261205/collector.zip).
 
 Trên bộ mẫu và đích ban đầu rỗng, đáp án thiết kế là:
 

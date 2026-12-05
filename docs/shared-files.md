@@ -2,6 +2,8 @@
 
 Dùng chung nghĩa là mọi phần dựa vào cùng cấu hình/hợp đồng. Tệp chung vẫn được sửa khi cần, nhưng phải có người chịu trách nhiệm và người kiểm tra tác động.
 
+Ngày 05/12/2026, theo ủy quyền người dùng, Codex đã hoàn thiện và kiểm tra theo cả ba vai trò; kết quả ở [nghiệm thu kỹ thuật](technical-acceptance.md). `docs/evidence/integration-20261205/` là bộ tuyển chọn gửi qua Git, khác các thư mục sinh ra `evidence/`, `test-results/`, `storage/`, `artifacts/`. `review_evidence.py` kiểm ZIP offline; `browser_fixture.py`, `browser_acceptance.cjs`, `browser_mysql.cjs`, `check_browser.ps1` phục vụ tái chạy kiểm thử, không thêm endpoint lỗi vào API sản phẩm. Playwright cài riêng trong test-results, không đổi dependency runtime.
+
 Danh sách đã chốt ngày 04/12/2026: **Người 1 là Lâm Đức Bảo, Người 2 là Nguyễn Hoài Nam (nhóm trưởng), Người 3 là Dương Văn Nguyên**. Mã sinh viên ghi trong [team-plan](team-plan.md). Nhóm trưởng chủ trì tích hợp/chốt bản chung; quyền chỉnh sửa không bị giới hạn bởi bảng này và kiểm tra chéo vẫn thực hiện theo kế hoạch.
 
 ## Bản đồ trách nhiệm

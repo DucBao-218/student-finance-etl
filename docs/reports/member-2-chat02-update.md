@@ -1,5 +1,7 @@
 # Phiếu cập nhật Chat 02 · 05/12/2026
 
+**Hồ sơ theo mốc thực thi gốc.** Trạng thái kỹ thuật sau tích hợp ở [nghiệm thu 05/12/2026](../technical-acceptance.md). Các ghi chú chờ/B2-C2 dưới đây phải đọc cùng hồ sơ bổ sung và tiến độ mới; không sửa số liệu lịch sử thành số đo lượt mới. Báo cáo học phần cuối vẫn hoãn đến khi nhóm chốt dự án.
+
 Gói nền: D:\tích hợp\Member2-Chat02-MySQL-20261205-145540.zip. SHA-256 đã kiểm: eb85699c77da94eb5920aff2181905510eec6e0ba0d7af99a3e8509e360aea97.
 
 ## Đoạn đề nghị đưa vào báo cáo chung

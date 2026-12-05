@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 
 from app.api.common import find_run, serialize_run
-from app.api.schemas import PaymentResponse, StudentResponse
+from app.api.schemas import ErrorResponse, PaymentResponse, StudentResponse
 from app.db.models import ETLRun, LoadResult, Payment, Rejection, Student
 
 router = APIRouter(tags=["Results"])
@@ -24,7 +24,9 @@ def overview(request: Request):
         }
 
 
-@router.get("/runs/{run_id}/rejections")
+@router.get("/runs/{run_id}/rejections", responses={
+    404: {"model": ErrorResponse, "description": "Không tìm thấy lượt chạy."},
+})
 def rejections(run_id: UUID, request: Request):
     with request.app.state.db.sessions() as session:
         find_run(session, run_id)
@@ -33,7 +35,9 @@ def rejections(run_id: UUID, request: Request):
                 for r in session.scalars(select(Rejection).where(Rejection.run_id == str(run_id)).order_by(Rejection.id))]
 
 
-@router.get("/runs/{run_id}/actions")
+@router.get("/runs/{run_id}/actions", responses={
+    404: {"model": ErrorResponse, "description": "Không tìm thấy lượt chạy."},
+})
 def actions(run_id: UUID, request: Request):
     with request.app.state.db.sessions() as session:
         find_run(session, run_id)
@@ -41,7 +45,10 @@ def actions(run_id: UUID, request: Request):
                 for r in session.scalars(select(LoadResult).where(LoadResult.run_id == str(run_id)).order_by(LoadResult.id))]
 
 
-@router.get("/runs/{run_id}/artifacts")
+@router.get("/runs/{run_id}/artifacts", responses={
+    404: {"model": ErrorResponse, "description": "Không tìm thấy lượt chạy."},
+    409: {"model": ErrorResponse, "description": "Tệp kết quả chưa sẵn sàng."},
+})
 def list_artifacts(run_id: UUID, request: Request):
     with request.app.state.db.sessions() as session:
         run = find_run(session, run_id)
@@ -51,7 +58,10 @@ def list_artifacts(run_id: UUID, request: Request):
     return [p.relative_to(root).as_posix() for p in sorted(root.rglob("*.json"))]
 
 
-@router.get("/runs/{run_id}/artifacts/{name:path}")
+@router.get("/runs/{run_id}/artifacts/{name:path}", responses={
+    404: {"model": ErrorResponse, "description": "Không tìm thấy lượt chạy hoặc tệp JSON."},
+    409: {"model": ErrorResponse, "description": "Tệp kết quả chưa sẵn sàng."},
+})
 def download_artifact(run_id: UUID, name: str, request: Request):
     with request.app.state.db.sessions() as session:
         run = find_run(session, run_id)

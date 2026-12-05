@@ -2,6 +2,8 @@
 
 Tài liệu này dành cho cả ba thành viên. Mục tiêu: biết dự án làm gì, phần nào đã có và công việc cụ thể mình cần tiếp tục.
 
+**Trạng thái mới nhất 05/12/2026:** đã tích hợp Member 2 và hoàn tất kiểm tra kỹ thuật theo ba vai trò do Codex thực hiện theo ủy quyền. Bắt đầu từ [nghiệm thu kỹ thuật](technical-acceptance.md), [tiến độ](project-status.md) và [sổ minh chứng](evidence-register.md). Các báo cáo `reports/member-*.md` giữ mốc lịch sử; báo cáo học phần sẽ viết sau khi nhóm chốt dự án.
+
 ## Thứ tự đọc chung
 
 | Bước | Tài liệu | Cần hiểu sau khi đọc |
@@ -30,15 +32,19 @@ Không cần đọc hết mã nguồn trước khi chạy lần đầu. Mỗi ph
 - [Bốn ca KT1–KT4](acceptance-cases.md): cách thực hiện, kỳ vọng theo dataset hiện tại và người xác minh; hoàn tất KT3 trước biến thể KT4.
 - [Sổ minh chứng và bàn giao](evidence-register.md): trạng thái, hai run_id khi chạy lại, mẫu phiếu và xác nhận độc lập.
 - [Kết quả kiểm tra nền](verification.md): kết quả đã chạy, giới hạn chưa kiểm chứng.
-- [Báo cáo bàn giao Member 1](reports/member-1.md): phần Bảo đã triển khai, ERD, HTTP/MySQL thật, kết quả đo và phần chờ Nam/Nguyên xác minh.
-- [Báo cáo Member 3](reports/member-3.md): giao diện, Results API, đối chiếu theo run_id, kiểm tra SQLite/MySQL đã ghi nhận và phần trình duyệt/full acceptance/xác minh còn chờ.
+- [Hồ sơ Member 1](reports/member-1.md): dữ liệu/DB/Extract/Load và số đo theo mốc cũ; kiểm tra chéo mới ở sổ minh chứng.
+- [Hồ sơ Member 2](reports/member-2.md), [bổ sung MySQL](reports/member-2-mysql-20261205-145540.md), [KT3 máy Nam](reports/member-2-kt3.md): tư liệu kỹ thuật/lý thuyết theo từng đợt.
+- [Hồ sơ Member 3](reports/member-3.md): giao diện/Results API theo mốc cũ; browser/full acceptance mới ở nghiệm thu kỹ thuật.
+- [Bộ bằng chứng tích hợp](evidence/integration-20261205/index.json): ZIP raw, JUnit, JSON kiểm riêng và ảnh, gửi cùng Git.
 - [Đáp án bộ mẫu](../data/expected/README.md): lý do 49 sinh viên, 54 giao dịch và 17 dòng loại.
 - [Checklist yêu cầu](requirements-checklist.md): đối chiếu việc bàn giao với đề gốc.
 - [Bối cảnh ban đầu](project-context.md): lịch sử phân tích, không phải danh sách việc hiện tại.
 
 Đề PDF có ưu tiên cao nhất. Thiết kế đã triển khai và trạng thái hiện tại đọc ở các tài liệu mới; ví dụ trong cuộc trao đổi ban đầu không tự trở thành yêu cầu bắt buộc của giảng viên.
 
-Kế hoạch cập nhật 01/12/2026 đã kết hợp cách phân công/bàn giao và nghiệm thu của nhóm trưởng. Các lựa chọn khác với mã hiện tại được ghi trong team-plan, không tự chuyển đích sang SQLite hay thay đổi chính sách dữ liệu.
+## Các mốc lịch sử
+
+Kế hoạch cập nhật 01/12/2026 đã kết hợp cách phân công/bàn giao và nghiệm thu của nhóm trưởng. Các lựa chọn khác với mã hiện tại được ghi trong team-plan, không tự chuyển đích sang SQLite hay thay đổi chính sách dữ liệu. Những đoạn tiếp theo mô tả mốc trước đợt hoàn thiện, không phải danh sách việc kỹ thuật còn thiếu hiện nay.
 
 Ngày 04/12/2026 đã xác nhận họ tên/MSV và gán đủ ba vai trò theo danh sách trên; lịch còn chờ thống nhất trong team-plan. Kết quả kiểm thử và trạng thái nghiệm thu giữ nguyên cho tới khi có lần thực hiện mới.
 
